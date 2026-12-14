@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Word &amp; Character Counter - Live Text &amp; Keyword Analyzer | OptiFile</title>
+
+    <!-- SEO & Social Meta Tags -->
+    <meta name="description" content="Free 100% client-side Word & Character Counter by OptiFile. Count words, characters (with and without spaces), sentences, paragraphs, reading time, speaking time, and top keywords instantly in your browser.">
+    <meta name="keywords" content="word counter online, character counter with spaces, character counter without spaces, sentence counter, reading time calculator, keyword density checker, essay word count tool, optifile word counter">
+    <meta name="author" content="Rajveer Singh">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://optifile.online/word-counter">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Word &amp; Character Counter - Instant Text Analyzer | OptiFile">
+    <meta property="og:description" content="Type, paste, or drop a TXT, Markdown, CSV, or HTML file to count words, characters, sentences, reading time, and repeated keywords. 100% Client-Side with zero uploads.">
+    <meta property="og:url" content="https://optifile.online/word-counter">
+    <meta property="og:site_name" content="OptiFile">
+    <meta property="og:image" content="https://optifile.online/logo.png">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Word &amp; Character Counter - Instant Text Analyzer | OptiFile">
+    <meta name="twitter:description" content="Real-time word, character, sentence, paragraph, reading time, and keyword frequency analyzer. 100% Client-Side and free.">
+    <meta name="twitter:image" content="https://optifile.online/logo.png">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "OptiFile Word & Character Counter",
+      "url": "https://optifile.online/word-counter",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "description": "Free 100% client-side word and character counter with sentence, paragraph, reading time, speaking time, target word limit tracker, and keyword frequency analysis."
+    }
+    </script>
+
+    <meta name="application-name" content="OptiFile">
+    <meta name="theme-color" content="#0F172A">
+    <meta name="copyright" content="© 2026 OptiFile UtilityHub. All Rights Reserved.">
+
+    <!-- Favicons -->
+    <link rel="shortcut icon" type="image/png" href="/logo.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/logo.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/logo.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/logo.png">
+
+    <script defer src="/optifile-shield.js"></script>
+
+    <style>
+        :root {
+            --bg-base: #F8FAFC;
+            --surface-card: #FFFFFF;
+            --primary: #9333EA;
+            --primary-hover: #7E22CE;
+            --primary-light: #F3E8FF;
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            --border-light: #E2E8F0;
+            --grid-line: rgba(147, 51, 234, 0.04);
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-sans); }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-dark);
+            background-image:
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 20px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Unified Header */
+        header {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            gap: 12px;
+        }
+
+        .header-left { flex: 1; display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; min-width: 195px; }
+        .brand-logo-img { width: 44px; height: 44px; object-fit: contain; border-radius: 10px; flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(2, 132, 199, 0.2)); }
+        .brand-text-wrap { display: flex; flex-direction: column; line-height: 1.1; }
+        .brand-main-name { font-weight: 800; font-size: 20px; letter-spacing: -0.5px; color: #0F172A; }
+        .brand-main-name span { background: linear-gradient(90deg, #0284C7, #0D9488); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .brand-sub-tag { font-size: 9.5px; font-weight: 700; letter-spacing: 1.6px; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; }
+
+        .header-center { flex: 2; display: flex; justify-content: center; }
+        .header-right { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+
+        nav { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        .nav-pill {
+            padding: 8px 15px; border-radius: 50px; font-size: 12.5px; font-weight: 700;
+            text-decoration: none; transition: all 0.2s; border: 1px solid transparent;
+            display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;
+        }
+        .pill-home { color: #334155; background: #F1F5F9; border-color: #CBD5E1; }
+        .pill-home:hover { background: #E2E8F0; transform: translateY(-1px); }
+        .pill-kb { color: #4F46E5; background: rgba(79, 70, 229, 0.07); border-color: rgba(79, 70, 229, 0.2); }
+        .pill-kb:hover { background: rgba(79, 70, 229, 0.14); transform: translateY(-1px); }
+        .pill-img { color: #059669; background: rgba(5, 150, 105, 0.07); border-color: rgba(5, 150, 105, 0.2); }
+        .pill-img:hover { background: rgba(5, 150, 105, 0.14); transform: translateY(-1px); }
+        .pill-pdf { color: #0284C7; background: rgba(2, 132, 199, 0.07); border-color: rgba(2, 132, 199, 0.2); }
+        .pill-pdf:hover { background: rgba(2, 132, 199, 0.14); transform: translateY(-1px); }
+        .pill-type { color: #D97706; background: rgba(217, 119, 6, 0.08); border-color: rgba(217, 119, 6, 0.24); }
+        .pill-type:hover { background: rgba(217, 119, 6, 0.15); transform: translateY(-1px); }
+
+        .zero-signup-pill {
+            background: #ECFDF5; color: #047857; border: 1.5px solid #A7F3D0;
+            padding: 7px 14px; border-radius: 50px; font-size: 12px; font-weight: 800;
+            display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+        }
+
+        .secure-banner {
+            background-color: #F3E8FF; border-bottom: 1px solid #E9D5FF; color: #581C87;
+            font-size: 13px; font-weight: 600; text-align: center; padding: 10px 16px;
+        }
+
+        main { max-width: 1120px; margin: 32px auto 60px; padding: 0 20px; width: 100%; flex-grow: 1; }
+
+        .tool-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+        .tool-title h1 { font-size: 27px; font-weight: 800; color: var(--text-dark); margin-bottom: 4px; letter-spacing: -0.4px; }
+        .tool-title p { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+
+        .btn-back {
+            background: #111827; color: #FFFFFF; padding: 10px 20px; border-radius: 10px;
+            font-weight: 700; font-size: 13px; text-decoration: none; display: inline-flex;
+            align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(17, 24, 39, 0.18); transition: 0.2s;
+        }
+        .btn-back:hover { background: #000000; transform: translateY(-1px); }
+
+        /* Top 6 Live Metrics */
+        .metrics-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-bottom: 24px; }
+        .metric-card {
+            background: var(--surface-card); border: 1.5px solid var(--border-light);
+            border-radius: 14px; padding: 16px 12px; text-align: center;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03); transition: transform 0.15s, border-color 0.15s;
+        }
+        .metric-card:hover { border-color: #D8B4FE; transform: translateY(-1px); }
+        .metric-val { font-size: 26px; font-weight: 800; color: var(--primary); display: block; margin-bottom: 4px; line-height: 1.15; }
+        .metric-label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .workspace-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 24px; align-items: start; }
+
+        .panel {
+            background: var(--surface-card); border: 1.5px solid var(--border-light);
+            border-radius: 16px; padding: 24px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+        }
+        .panel-top {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border-light);
+            flex-wrap: wrap; gap: 10px;
+        }
+        .panel-title { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--text-dark); }
+        .file-badge {
+            font-size: 11px; font-weight: 700; background: var(--primary-light); color: var(--primary-hover);
+            padding: 4px 10px; border-radius: 12px; display: none; max-width: 240px;
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+
+        /* File Dropzone */
+        .universal-upload-bar {
+            position: relative; border: 2px dashed #D8B4FE; background: #FAF5FF; border-radius: 12px;
+            padding: 13px 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 10px; transition: all 0.2s; cursor: pointer;
+        }
+        .universal-upload-bar:hover,
+        .universal-upload-bar.is-dragging { background: #F3E8FF; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(147, 51, 234, 0.08); }
+        .universal-upload-bar input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+        .u-info { display: flex; align-items: center; gap: 12px; }
+        .u-icon {
+            width: 38px; height: 38px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E9D5FF;
+            display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+        }
+        .u-text strong { display: block; font-size: 13px; color: #581C87; }
+        .u-text span { font-size: 11.5px; color: #7E22CE; font-weight: 500; }
+        .btn-u-browse {
+            background: var(--primary); color: #FFFFFF; border: none; padding: 8px 14px;
+            border-radius: 8px; font-size: 12px; font-weight: 700; pointer-events: none;
+        }
+
+        /* Target Word Limit Bar */
+        .target-bar {
+            background: #F8FAFC; border: 1px solid var(--border-light); border-radius: 10px;
+            padding: 10px 14px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px;
+        }
+        .target-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+        .target-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; color: #334155; }
+        .target-input {
+            width: 96px; padding: 5px 9px; border: 1.5px solid #CBD5E1; border-radius: 7px;
+            font-size: 12.5px; font-weight: 700; color: var(--text-dark); background: #FFFFFF; outline: none;
+        }
+        .target-input:focus { border-color: var(--primary); }
+        .target-status { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+        .target-status.ok { color: #059669; }
+        .target-status.over { color: #DC2626; }
+        .progress-track { width: 100%; height: 6px; background: #E2E8F0; border-radius: 99px; overflow: hidden; display: none; }
+        .progress-fill { height: 100%; width: 0%; background: var(--primary); border-radius: 99px; transition: width 0.2s, background 0.2s; }
+        .progress-fill.ok { background: #10B981; }
+        .progress-fill.over { background: #EF4444; }
+
+        .btn-mini {
+            background: #F1F5F9; border: 1px solid #CBD5E1; color: var(--text-dark);
+            padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.15s;
+        }
+        .btn-mini:hover { background: #E2E8F0; }
+        .btn-mini-danger { color: #DC2626; border-color: #FECACA; background: #FEF2F2; }
+        .btn-mini-danger:hover { background: #FEE2E2; }
+
+        textarea {
+            width: 100%; min-height: 310px; padding: 16px; border: 1.5px solid #CBD5E1; border-radius: 12px;
+            font-size: 14.5px; line-height: 1.65; color: var(--text-dark); background: #F8FAFC;
+            resize: vertical; outline: none; transition: 0.2s;
+        }
+        textarea:focus { border-color: var(--primary); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.12); }
+
+        .bottom-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; flex-wrap: wrap; gap: 10px; }
+        .bottom-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--primary); color: #FFFFFF; border: none; padding: 10px 18px;
+            border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.2s;
+        }
+        .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+        .btn-dark {
+            background: var(--text-dark); color: #FFFFFF; border: none; padding: 10px 16px;
+            border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.2s;
+        }
+        .btn-dark:hover { background: #1E293B; transform: translateY(-1px); }
+
+        /* Right Sidebar Metrics & Keywords */
+        .info-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+        .info-row {
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            background: #F8FAFC; padding: 11px 14px; border-radius: 10px;
+            border: 1px solid var(--border-light); font-size: 13px; font-weight: 600; color: #334155;
+        }
+        .info-badge {
+            background: var(--primary-light); color: var(--primary-hover);
+            padding: 4px 10px; border-radius: 20px; font-weight: 800; font-size: 12px; white-space: nowrap;
+        }
+
+        .kw-box { background: #F8FAFC; border: 1px solid var(--border-light); border-radius: 12px; padding: 14px; }
+        .kw-header {
+            font-size: 11.5px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px;
+            text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .kw-item {
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            font-size: 12.5px; padding: 7px 0; border-bottom: 1px dashed #E2E8F0; color: #334155;
+        }
+        .kw-item:last-child { border-bottom: none; }
+        .kw-word { font-weight: 700; color: var(--text-dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 145px; }
+        .kw-meta { font-size: 12px; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+
+        /* Guide Section */
+        .guide-box {
+            margin-top: 28px; background: #FFFFFF; border: 1.5px solid var(--border-light);
+            border-radius: 16px; padding: 24px;
+        }
+        .guide-box h2 { font-size: 18px; font-weight: 800; color: var(--text-dark); margin-bottom: 12px; }
+        .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .guide-card { background: #F8FAFC; border: 1px solid var(--border-light); border-radius: 12px; padding: 14px; }
+        .guide-card h3 { font-size: 13.5px; font-weight: 800; color: var(--text-dark); margin-bottom: 5px; }
+        .guide-card p { font-size: 12.5px; color: var(--text-muted); line-height: 1.55; }
+
+        /* Unified Mega Footer */
+        .mega-footer {
+            background: #111827; color: #F8FAFC; padding: 52px 5% 30px;
+            position: relative; z-index: 2; border-top: 4px solid #0284C7; margin-top: auto;
+        }
+        .mega-footer-container { max-width: 1140px; margin: 0 auto; }
+        .mega-footer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; padding-bottom: 36px; border-bottom: 1px solid #1E293B; }
+        .footer-col h5 { font-size: 12.5px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #FFFFFF; margin-bottom: 16px; }
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .footer-col ul li a { color: #94A3B8; text-decoration: none; font-size: 13.5px; font-weight: 500; cursor: pointer; transition: 0.2s; }
+        .footer-col ul li a:hover { color: #38BDF8; padding-left: 3px; }
+        .mega-footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-top: 22px; }
+        .lang-selector-btn {
+            background: transparent; border: 1.5px solid #334155; color: #E2E8F0;
+            padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+
+        /* Legal Modal */
+        #legalModal {
+            display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(6px); z-index: 9999; align-items: center; justify-content: center; padding: 20px;
+        }
+        .legal-modal-card {
+            background: #FFFFFF; width: 100%; max-width: 760px; max-height: 86vh; border-radius: 20px;
+            border: 1px solid var(--border-light); display: flex; flex-direction: column; overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+        .legal-modal-header {
+            padding: 18px 24px; background: #0F172A; color: #FFFFFF;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .legal-modal-tabs {
+            display: flex; gap: 8px; padding: 12px 24px; background: #F1F5F9;
+            border-bottom: 1px solid #E2E8F0; overflow-x: auto;
+        }
+        .legal-tab-pill {
+            padding: 7px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700;
+            border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155;
+            cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
+        }
+        .legal-tab-pill.active { background: #0284C7; color: #FFFFFF; border-color: #0284C7; }
+        .legal-modal-body { padding: 24px; overflow-y: auto; text-align: left; font-size: 13.5px; color: #334155; line-height: 1.7; }
+        .legal-modal-body h4 { font-size: 16px; font-weight: 800; color: #0F172A; margin: 12px 0 8px; }
+        .legal-modal-body p { margin-bottom: 10px; }
+        .legal-modal-body ul { padding-left: 20px; margin-bottom: 14px; }
+        .legal-modal-body li { margin-bottom: 6px; }
+        .legal-modal-body a { color: #0284C7; font-weight: 700; text-decoration: none; }
+        .legal-modal-body a:hover { text-decoration: underline; }
+
+        .toast {
+            position: fixed; bottom: 24px; right: 24px; background: #0F172A; color: #FFFFFF;
+            padding: 12px 20px; border-radius: 12px; font-size: 13px; font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25); display: none; z-index: 10005;
+            border: 1px solid #334155; max-width: 340px;
+        }
+
+        @media (max-width: 960px) {
+            .metrics-grid { grid-template-columns: repeat(3, 1fr); }
+            .mega-footer-grid { grid-template-columns: repeat(3, 1fr); }
+            .guide-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 860px) {
+            .workspace-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 820px) {
+            header { flex-wrap: wrap; gap: 10px; padding: 10px 4%; }
+            .header-left, .header-center { flex: 1 1 100%; }
+            .header-center { justify-content: flex-start; }
+            .header-right { display: none; }
+            nav { justify-content: flex-start; }
+        }
+        @media (max-width: 600px) {
+            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+            .mega-footer-grid { grid-template-columns: repeat(2, 1fr); }
+            .panel { padding: 16px; }
+            .mega-footer-bottom > div { text-align: left !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Inline SVG Fallback Symbol Matching OptiFile Brand -->
+    <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+        <defs>
+            <linearGradient id="uh-grad-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0F172A" />
+                <stop offset="50%" stop-color="#0284C7" />
+                <stop offset="100%" stop-color="#0D9488" />
+            </linearGradient>
+            <linearGradient id="uh-grad-cyan" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#1E3A8A" />
+                <stop offset="60%" stop-color="#06B6D4" />
+                <stop offset="100%" stop-color="#F59E0B" />
+            </linearGradient>
+            <symbol id="utilityhub-logo" viewBox="0 0 120 120">
+                <path d="M22 18 L48 18 L60 30 L60 80 L22 65 Z" fill="#FFFFFF" stroke="url(#uh-grad-blue)" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M46 18 L46 31 L60 31" fill="none" stroke="#0284C7" stroke-width="4" stroke-linejoin="round"/>
+                <polyline points="29,36 33,40 40,32" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="45" y1="36" x2="54" y2="36" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round"/>
+                <polyline points="29,49 33,53 40,45" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="45" y1="49" x2="54" y2="49" stroke="#0D9488" stroke-width="3.5" stroke-linecap="round"/>
+                <rect x="68" y="18" width="30" height="26" rx="4" fill="#FFFFFF" stroke="url(#uh-grad-cyan)" stroke-width="4.5"/>
+                <circle cx="89" cy="26" r="3" fill="#F59E0B"/>
+                <path d="M71 41 L79 31 L86 38 L91 34 L96 41 Z" fill="#0D9488"/>
+                <path d="M20 55 C20 92, 55 104, 78 78 C90 65, 96 52, 96 45" fill="none" stroke="url(#uh-grad-blue)" stroke-width="10" stroke-linecap="round"/>
+                <path d="M30 68 C45 96, 86 92, 86 45" fill="none" stroke="url(#uh-grad-cyan)" stroke-width="8" stroke-linecap="round"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <header>
+        <a href="/" class="header-left" title="Go to OptiFile UtilityHub Home">
+            <img src="/logo.png" alt="OptiFile UtilityHub Logo" class="brand-logo-img" width="44" height="44" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='logo.png';}else{this.style.display='none';document.getElementById('svgHeaderLogo').style.display='block';}">
+            <svg id="svgHeaderLogo" class="brand-logo-img" style="display:none;" viewBox="0 0 120 120" aria-hidden="true"><use href="#utilityhub-logo"></use></svg>
+            <div class="brand-text-wrap">
+                <div class="brand-main-name">Opti<span>File</span></div>
+                <div class="brand-sub-tag">UTILITYHUB</div>
+            </div>
+        </a>
+
+        <div class="header-center">
+            <nav aria-label="Primary Navigation">
+                <a href="/" class="nav-pill pill-home">← HOME</a>
+                <a href="/compress-image-to-50kb" class="nav-pill pill-kb">KB MANAGER</a>
+                <a href="/image-tools" class="nav-pill pill-img">IMG TOOLS</a>
+                <a href="/pdf-tools" class="nav-pill pill-pdf">PDF TOOLS</a>
+                <a href="/typing-test-simulator" class="nav-pill pill-type">TYPING LAB</a>
+            </nav>
+        </div>
+
+        <div class="header-right">
+            <div class="zero-signup-pill">No Sign-Up • 100% Free</div>
+        </div>
+    </header>
+
+    <div class="secure-banner">
+        🔒 100% Client-Side Text Analyzer: All counting and keyword analysis run locally in your browser RAM — zero server uploads.
+    </div>
+
+    <main>
+        <div class="tool-header">
+            <div class="tool-title">
+                <h1>Word &amp; Character Counter</h1>
+                <p>Count words, characters, sentences, paragraphs, reading time, and top keywords in real time.</p>
+            </div>
+            <a href="/" class="btn-back">← Back to All Tools</a>
+        </div>
+
+        <!-- 6 Primary Counters -->
+        <div class="metrics-grid" aria-live="polite">
+            <div class="metric-card"><span class="metric-val" id="mWords">0</span><span class="metric-label">Words</span></div>
+            <div class="metric-card"><span class="metric-val" id="mChars">0</span><span class="metric-label">Characters</span></div>
+            <div class="metric-card"><span class="metric-val" id="mCharsNoSpace">0</span><span class="metric-label">Chars (No Space)</span></div>
+            <div class="metric-card"><span class="metric-val" id="mSentences">0</span><span class="metric-label">Sentences</span></div>
+            <div class="metric-card"><span class="metric-val" id="mParagraphs">0</span><span class="metric-label">Paragraphs</span></div>
+            <div class="metric-card"><span class="metric-val" id="mLines">0</span><span class="metric-label">Lines</span></div>
+        </div>
+
+        <div class="workspace-grid">
+            <!-- Editor & Local File Loader -->
+            <div class="panel">
+                <div class="panel-top">
+                    <div class="panel-title">
+                        <span>📄 Text Analyzer</span>
+                        <span id="fileBadge" class="file-badge"></span>
+                    </div>
+                    <button type="button" class="btn-mini btn-mini-danger" onclick="clearEditor()">✕ Clear Text</button>
+                </div>
+
+                <div class="universal-upload-bar" id="uploadDropzone">
+                    <input type="file" id="universalFileInput" accept=".txt,.md,.csv,.tsv,.html,.htm,.json,.xml,.log,text/plain,text/csv,text/html,text/markdown" aria-label="Upload a plain text or markup file">
+                    <div class="u-info">
+                        <div class="u-icon" aria-hidden="true">📂</div>
+                        <div class="u-text">
+                            <strong id="uploadTitle">Load Text from a Local File (Optional)</strong>
+                            <span>Supports .TXT, .MD, .CSV, .TSV, .HTML, .JSON, .XML &amp; .LOG (Max 10 MB)</span>
+                        </div>
+                    </div>
+                    <span class="btn-u-browse">+ Choose File</span>
+                </div>
+
+                <!-- Optional Word Limit Tracker -->
+                <div class="target-bar">
+                    <div class="target-row">
+                        <label class="target-left" for="wordTargetInput">
+                            <span>🎯 Word Limit (Optional):</span>
+                            <input type="number" id="wordTargetInput" class="target-input" min="1" max="1000000" placeholder="e.g. 250">
+                        </label>
+                        <span id="targetStatus" class="target-status">Set a limit to track essay or answer length</span>
+                    </div>
+                    <div class="progress-track" id="targetProgressTrack">
+                        <div class="progress-fill" id="targetProgressFill"></div>
+                    </div>
+                </div>
+
+                <textarea id="counterInput" aria-label="Text to analyze" placeholder="Start typing, paste your essay/article, or drop a .TXT, .MD, .CSV, or .HTML file above..."></textarea>
+
+                <div class="bottom-bar">
+                    <span id="liveNote" style="font-size:12.5px; color:var(--text-muted); font-weight:600;">Live counting active</span>
+                    <div class="bottom-actions">
+                        <button type="button" class="btn-dark" onclick="exportSummaryTxt()">⬇ Download Report</button>
+                        <button type="button" class="btn-primary" onclick="copyEditor()">📋 Copy Text</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deep Metrics & Top Keywords -->
+            <div class="panel">
+                <div class="panel-top">
+                    <div class="panel-title">📊 Deep Text Metrics</div>
+                </div>
+                <div class="info-list">
+                    <div class="info-row"><span>📖 Reading Time (200 wpm)</span><span class="info-badge" id="readTime">0 sec</span></div>
+                    <div class="info-row"><span>🎙️ Speaking Time (130 wpm)</span><span class="info-badge" id="speakTime">0 sec</span></div>
+                    <div class="info-row"><span>✨ Unique Words</span><span class="info-badge" id="uniqueWords">0</span></div>
+                    <div class="info-row"><span>📏 Avg. Word Length</span><span class="info-badge" id="avgWord">0 chars</span></div>
+                    <div class="info-row"><span>🏆 Longest Word</span><span class="info-badge" id="longestWord">-</span></div>
+                </div>
+
+                <div class="kw-box">
+                    <div class="kw-header">
+                        <span>🔥 Top Repeated Keywords</span>
+                        <span style="font-size:10.5px; color:var(--text-muted); font-weight:700;">Stop words filtered</span>
+                    </div>
+                    <div id="keywordList" style="font-size:12.5px; color:var(--text-muted);">Type or load text to see top repeated words...</div>
+                </div>
+            </div>
+        </div>
+
+        <section class="guide-box" aria-label="How Word Counter Works">
+            <h2>Accurate Text Analysis Built for Writing &amp; Exam Practice</h2>
+            <div class="guide-grid">
+                <div class="guide-card">
+                    <h3>Unicode &amp; Multilingual Friendly</h3>
+                    <p>Counts English, Hindi (Devanagari), numbers, and mixed-script text cleanly, including Hindi purna viram (।) sentence boundaries.</p>
+                </div>
+                <div class="guide-card">
+                    <h3>Optional Word Limit Tracker</h3>
+                    <p>Set any target word count (like 150, 250, or 500 words) for essays, letters, or summaries to see live remaining words and progress.</p>
+                </div>
+                <div class="guide-card">
+                    <h3>Zero External Scripts</h3>
+                    <p>Runs completely on native browser JavaScript with no third-party CDNs or file uploads, keeping your drafts fast and private.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Unified 5-Column Mega Footer -->
+    <footer class="mega-footer">
+        <div class="mega-footer-container">
+            <div class="mega-footer-grid">
+                <div class="footer-col">
+                    <h5>PRODUCT &amp; KB TOOLS</h5>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/typing-test-simulator">Typing Speed Lab</a></li>
+                        <li><a href="/age-calculator">Age Eligibility Calculator</a></li>
+                        <li><a href="/compress-image-to-50kb">Compress Image to 50KB</a></li>
+                        <li><a href="/increase-image-size-in-kb">Increase Image Size in KB</a></li>
+                        <li><a href="/pdf-tools">PDF Tools Suite</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>1-CLICK EXAM FORM SUITES</h5>
+                    <ul>
+                        <li><a href="/sbi-ibps-photo-signature-resizer">SBI &amp; IBPS Banking Exam Form</a></li>
+                        <li><a href="/ssc-photo-resizer-with-name-date">SSC &amp; Railway RRB Exam Form</a></li>
+                        <li><a href="/upsc-photo-resizer-550x550">UPSC &amp; State PSC Exam Form</a></li>
+                        <li><a href="/nta-neet-jee-photo-resizer">NTA NEET / JEE / CUET Form</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>RESOURCES</h5>
+                    <ul>
+                        <li><a href="/fast-formatter">Fast Text Formatter</a></li>
+                        <li><a href="/word-counter">Word &amp; Char Counter</a></li>
+                        <li><a href="/case-converter">Case Converter</a></li>
+                        <li><a href="/#exam-guidelines">Exam Form Size Guide</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>LEGAL &amp; PRIVACY</h5>
+                    <ul>
+                        <li><a href="#" onclick="openLegalModal('privacy');return false;">Privacy &amp; Zero-Upload Policy</a></li>
+                        <li><a href="#" onclick="openLegalModal('terms');return false;">Terms &amp; Conditions</a></li>
+                        <li><a href="#" onclick="openLegalModal('rules');return false;">Fair Usage Guidelines</a></li>
+                        <li><a href="#" onclick="openLegalModal('copyright');return false;">Copyright Notice</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>COMPANY</h5>
+                    <ul>
+                        <li><a href="#" onclick="openLegalModal('what_we_provide');return false;">About OptiFile</a></li>
+                        <li><a href="#" onclick="openLegalModal('contact');return false;">Contact &amp; Feedback</a></li>
+                        <li><a href="#" onclick="openLegalModal('privacy');return false;">Client-Side Architecture</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mega-footer-bottom">
+                <div class="lang-selector-btn">🌐 English (India)</div>
+                <div style="display:flex;flex-direction:column;gap:6px;text-align:right;">
+                    <div style="font-size:13px;color:#94A3B8;font-weight:600;">
+                        © OptiFile UtilityHub 2026 — All Rights Reserved • Built for Indian Exam Aspirants
+                    </div>
+                    <div style="font-size:11.5px;color:#64748B;max-width:560px;line-height:1.5;">Independent utility tool. Not affiliated with SBI, IBPS, SSC, RRB, UPSC, NTA, or any government body. Always verify requirements on your exam's official notification.</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Legal & Privacy Modal -->
+    <div id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle" onclick="if(event.target===this)closeLegalModal()">
+        <div class="legal-modal-card">
+            <div class="legal-modal-header">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <img src="/logo.png" alt="OptiFile Logo" width="28" height="28" style="object-fit:contain;border-radius:6px;" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='logo.png';}else{this.style.display='none';document.getElementById('svgModalLogo').style.display='block';}">
+                    <svg id="svgModalLogo" width="28" height="28" style="display:none;" viewBox="0 0 120 120" aria-hidden="true"><use href="#utilityhub-logo"></use></svg>
+                    <strong id="legalModalTitle" style="font-size:16px;">OptiFile UtilityHub — Legal &amp; Privacy Center</strong>
+                </div>
+                <button type="button" onclick="closeLegalModal()" aria-label="Close modal" style="background:transparent;border:1px solid #475569;color:white;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:800;">✕</button>
+            </div>
+            <div class="legal-modal-tabs">
+                <button type="button" class="legal-tab-pill active" id="ltab_privacy" onclick="switchLegalTab('privacy')">🔒 Privacy</button>
+                <button type="button" class="legal-tab-pill" id="ltab_what_we_provide" onclick="switchLegalTab('what_we_provide')">🚀 About</button>
+                <button type="button" class="legal-tab-pill" id="ltab_rules" onclick="switchLegalTab('rules')">⚖️ Fair Usage</button>
+                <button type="button" class="legal-tab-pill" id="ltab_terms" onclick="switchLegalTab('terms')">📄 Terms</button>
+                <button type="button" class="legal-tab-pill" id="ltab_copyright" onclick="switchLegalTab('copyright')">©️ Copyright</button>
+                <button type="button" class="legal-tab-pill" id="ltab_contact" onclick="switchLegalTab('contact')">📬 Contact</button>
+            </div>
+            <div class="legal-modal-body" id="legalModalContent"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+    <script>
+    (function (win, doc) {
+        'use strict';
+
+        // Domain integrity guard
+        const host = win.location.hostname;
+        if (
+            typeof win.OPTIFILE_CONFIG === 'undefined' &&
+            !['optifile.online', 'www.optifile.online', 'localhost', '127.0.0.1', ''].includes(host) &&
+            !host.endsWith('.vercel.app')
+        ) {
+            doc.body.innerHTML = '';
+            throw new Error('Protected by OptiFile.online');
+        }
+
+        const $ = id => doc.getElementById(id);
+        const input = $('counterInput');
+        const targetInput = $('wordTargetInput');
+        const fileInput = $('universalFileInput');
+        const dropzone = $('uploadDropzone');
+        const uploadTitle = $('uploadTitle');
+        const fileBadge = $('fileBadge');
+        const kwBox = $('keywordList');
+        const toastEl = $('toast');
+
+        const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB safety limit
+        const ALLOWED_EXTS = new Set(['txt', 'md', 'csv', 'tsv', 'html', 'htm', 'json', 'xml', 'log']);
+        const STOP_WORDS = new Set([
+            'the', 'and', 'to', 'of', 'in', 'is', 'it', 'for', 'that', 'with', 'on', 'as', 'are',
+            'this', 'by', 'be', 'at', 'or', 'from', 'an', 'have', 'was', 'but', 'not', 'you',
+            'all', 'can', 'her', 'has', 'there', 'been', 'if', 'more', 'when', 'will', 'would',
+            'who', 'so', 'no', 'we', 'they', 'their', 'our', 'your', 'into', 'than', 'then',
+            'about', 'also', 'which', 'were', 'had', 'its', 'one', 'two', 'such', 'only',
+            'hai', 'aur', 'ke', 'ka', 'ki', 'ko', 'me', 'se', 'par', 'bhi', 'ye', 'wo', 'hain'
+        ]);
+
+        let toastTimer = null;
+        let lastStats = null;
+
+        function showToast(msg) {
+            if (!toastEl) return;
+            toastEl.textContent = msg;
+            toastEl.style.display = 'block';
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.style.display = 'none';
+            }, 3000);
+        }
+
+        function formatDuration(seconds) {
+            if (seconds <= 0) return '0 sec';
+            if (seconds < 60) return seconds + ' sec';
+            const mins = Math.floor(seconds / 60);
+            const rem = seconds % 60;
+            return rem === 0 ? mins + ' min' : mins + 'm ' + rem + 's';
+        }
+
+        function countSentences(trimmedText) {
+            if (!trimmedText) return 0;
+            // Mask common abbreviations and decimal numbers so periods inside them don't inflate sentence count
+            const masked = trimmedText
+                .replace(/\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e)\./gi, m => m.slice(0, -1) + '\u0001')
+                .replace(/(\d)\.(\d)/g, '$1\u0001$2');
+            const parts = masked
+                .split(/(?:[.!?।]+(?:\s+|$)|\r?\n\s*\r?\n)+/)
+                .map(s => s.trim())
+                .filter(Boolean);
+            return parts.length;
+        }
+
+        function updateTargetProgress(wordCount) {
+            const rawLimit = parseInt(targetInput.value, 10);
+            const statusEl = $('targetStatus');
+            const track = $('targetProgressTrack');
+            const fill = $('targetProgressFill');
+
+            if (!rawLimit || rawLimit <= 0) {
+                track.style.display = 'none';
+                statusEl.className = 'target-status';
+                statusEl.textContent = 'Set a limit to track essay or answer length';
+                return;
+            }
+
+            track.style.display = 'block';
+            const pct = Math.min(100, Math.round((wordCount / rawLimit) * 100));
+            fill.style.width = pct + '%';
+
+            if (wordCount === 0) {
+                fill.className = 'progress-fill';
+                statusEl.className = 'target-status';
+                statusEl.textContent = '0 / ' + rawLimit.toLocaleString() + ' words';
+            } else if (wordCount <= rawLimit) {
+                const rem = rawLimit - wordCount;
+                fill.className = 'progress-fill ok';
+                statusEl.className = 'target-status ok';
+                statusEl.textContent = wordCount.toLocaleString() + ' / ' + rawLimit.toLocaleString() + ' words (' + rem.toLocaleString() + ' remaining)';
+            } else {
+                const over = wordCount - rawLimit;
+                fill.className = 'progress-fill over';
+                statusEl.className = 'target-status over';
+                statusEl.textContent = wordCount.toLocaleString() + ' / ' + rawLimit.toLocaleString() + ' words (Over by ' + over.toLocaleString() + ')';
+            }
+        }
+
+        function renderKeywords(sortedKw, totalCleanWords) {
+            kwBox.textContent = '';
+            if (sortedKw.length === 0) {
+                const msg = doc.createElement('span');
+                msg.textContent = totalCleanWords > 0
+                    ? 'No repeated keywords found yet...'
+                    : 'Type or load text to see top repeated words...';
+                kwBox.appendChild(msg);
+                return;
+            }
+
+            sortedKw.forEach(([word, count]) => {
+                const row = doc.createElement('div');
+                row.className = 'kw-item';
+
+                const wEl = doc.createElement('span');
+                wEl.className = 'kw-word';
+                wEl.title = word;
+                wEl.textContent = word;
+
+                const metaEl = doc.createElement('span');
+                metaEl.className = 'kw-meta';
+                const pct = ((count / totalCleanWords) * 100).toFixed(1);
+                metaEl.textContent = count.toLocaleString() + (count === 1 ? ' time' : ' times') + ' (' + pct + '%)';
+
+                row.appendChild(wEl);
+                row.appendChild(metaEl);
+                kwBox.appendChild(row);
+            });
+        }
+
+        function analyzeText() {
+            const rawText = input.value;
+            const trimmed = rawText.trim();
+            const charCount = rawText.length;
+            const charNoSpace = rawText.replace(/\s+/g, '').length;
+
+            if (!trimmed) {
+                $('mWords').textContent = '0';
+                $('mChars').textContent = charCount.toLocaleString();
+                $('mCharsNoSpace').textContent = '0';
+                $('mSentences').textContent = '0';
+                $('mParagraphs').textContent = '0';
+                $('mLines').textContent = rawText.length > 0 ? rawText.split(/\r\n|\r|\n/).length.toLocaleString() : '0';
+                $('readTime').textContent = '0 sec';
+                $('speakTime').textContent = '0 sec';
+                $('uniqueWords').textContent = '0';
+                $('avgWord').textContent = '0 chars';
+                $('longestWord').textContent = '-';
+                updateTargetProgress(0);
+                renderKeywords([], 0);
+                lastStats = null;
+                return;
+            }
+
+            const wordsArr = trimmed.split(/\s+/).filter(Boolean);
+            const wordCount = wordsArr.length;
+            const sentenceCount = countSentences(trimmed);
+            const paraCount = trimmed.split(/\r?\n\s*\r?\n/).map(p => p.trim()).filter(Boolean).length || 1;
+            const lineCount = rawText.split(/\r\n|\r|\n/).filter(l => l.trim().length > 0).length || 1;
+
+            const readSec = Math.ceil((wordCount / 200) * 60);
+            const speakSec = Math.ceil((wordCount / 130) * 60);
+
+            // Clean Unicode tokens for accurate average length, longest word, unique count, and keywords
+            const cleanWords = wordsArr
+                .map(w => w.replace(/[^\p{L}\p{N}_'-]/gu, '').replace(/^['-]+|['-]+$/g, ''))
+                .filter(Boolean);
+
+            let totalCleanChars = 0;
+            let longest = '-';
+            const uniqueSet = new Set();
+            const freqMap = new Map(); // Safe against prototype keys like "constructor" / "toString"
+
+            for (let i = 0; i < cleanWords.length; i++) {
+                const w = cleanWords[i];
+                totalCleanChars += w.length;
+                if (longest === '-' || w.length > longest.length) {
+                    longest = w;
+                }
+                const low = w.toLowerCase();
+                uniqueSet.add(low);
+                if (low.length > 2 && !STOP_WORDS.has(low)) {
+                    freqMap.set(low, (freqMap.get(low) || 0) + 1);
+                }
+            }
+
+            const avgLen = cleanWords.length > 0
+                ? (totalCleanChars / cleanWords.length).toFixed(1)
+                : (charNoSpace / wordCount).toFixed(1);
+            const displayLongest = longest.length > 16 ? longest.slice(0, 16) + '…' : longest;
+
+            const sortedKw = Array.from(freqMap.entries())
+                .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+                .slice(0, 6);
+
+            $('mWords').textContent = wordCount.toLocaleString();
+            $('mChars').textContent = charCount.toLocaleString();
+            $('mCharsNoSpace').textContent = charNoSpace.toLocaleString();
+            $('mSentences').textContent = sentenceCount.toLocaleString();
+            $('mParagraphs').textContent = paraCount.toLocaleString();
+            $('mLines').textContent = lineCount.toLocaleString();
+
+            $('readTime').textContent = formatDuration(readSec);
+            $('speakTime').textContent = formatDuration(speakSec);
+            $('uniqueWords').textContent = uniqueSet.size.toLocaleString();
+            $('avgWord').textContent = avgLen + ' chars';
+            const longestEl = $('longestWord');
+            longestEl.textContent = displayLongest;
+            longestEl.title = longest;
+
+            updateTargetProgress(wordCount);
+            renderKeywords(sortedKw, cleanWords.length || wordCount);
+
+            lastStats = {
+                wordCount,
+                charCount,
+                charNoSpace,
+                sentenceCount,
+                paraCount,
+                lineCount,
+                readTime: formatDuration(readSec),
+                speakTime: formatDuration(speakSec),
+                uniqueCount: uniqueSet.size,
+                avgLen,
+                longest,
+                topKeywords: sortedKw
+            };
+        }
+
+        // Native local text & markup loader
+        function extractTextFromHtml(rawHtml) {
+            const parser = new DOMParser();
+            const parsed = parser.parseFromString(rawHtml, 'text/html');
+            parsed.querySelectorAll('script, style, noscript, template').forEach(node => node.remove());
+            const bodyText = parsed.body ? parsed.body.textContent : '';
+            return bodyText
+                .replace(/\r\n|\r/g, '\n')
+                .replace(/[ \t]+\n/g, '\n')
+                .replace(/\n{3,}/g, '\n\n')
+                .trim();
+        }
+
+        async function loadLocalFile(file) {
+            if (!file) return;
+
+            if (file.size > MAX_FILE_BYTES) {
+                showToast('File is too large. Please keep files under 10 MB.');
+                return;
+            }
+
+            const ext = file.name.includes('.') ? file.name.split('.').pop().toLowerCase() : '';
+            if (['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'zip', 'png', 'jpg', 'jpeg', 'webp'].includes(ext)) {
+                showToast('Binary .' + ext.toUpperCase() + ' files are not parsed here. Paste text or upload .TXT/.MD/.CSV/.HTML.');
+                return;
+            }
+            if (ext && !ALLOWED_EXTS.has(ext) && !(file.type && file.type.startsWith('text/'))) {
+                showToast('Unsupported file type. Use .TXT, .MD, .CSV, .TSV, .HTML, .JSON, .XML, or .LOG.');
+                return;
+            }
+
+            try {
+                let text = await file.text();
+                if (text.includes('\u0000')) {
+                    showToast('This file appears to be binary rather than plain text.');
+                    return;
+                }
+                if (ext === 'html' || ext === 'htm') {
+                    text = extractTextFromHtml(text);
+                }
+
+                input.value = text;
+                uploadTitle.textContent = 'Loaded: ' + file.name;
+                fileBadge.textContent = file.name;
+                fileBadge.title = file.name;
+                fileBadge.style.display = 'inline-block';
+                analyzeText();
+                showToast('Analyzed "' + file.name + '" locally.');
+            } catch (_) {
+                showToast('Could not read file. Try a plain-text file or paste your text directly.');
+            }
+        }
+
+        win.clearEditor = function () {
+            if (!input.value && fileBadge.style.display === 'none') {
+                showToast('Text box is already empty.');
+                return;
+            }
+            input.value = '';
+            uploadTitle.textContent = 'Load Text from a Local File (Optional)';
+            fileBadge.textContent = '';
+            fileBadge.style.display = 'none';
+            analyzeText();
+            showToast('Cleared.');
+        };
+
+        function fallbackCopy(text) {
+            const ta = doc.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            ta.style.opacity = '0';
+            doc.body.appendChild(ta);
+            ta.select();
+            let ok = false;
+            try {
+                ok = doc.execCommand('copy');
+            } catch (_) {
+                ok = false;
+            }
+            doc.body.removeChild(ta);
+            return ok;
+        }
+
+        win.copyEditor = function () {
+            const val = input.value;
+            if (!val) {
+                showToast('Nothing to copy yet.');
+                return;
+            }
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(val).then(
+                    () => showToast('Copied text to clipboard.'),
+                    () => {
+                        if (fallbackCopy(val)) showToast('Copied text to clipboard.');
+                        else showToast('Copy failed. Please press Ctrl+C / Cmd+C.');
+                    }
+                );
+            } else {
+                if (fallbackCopy(val)) showToast('Copied text to clipboard.');
+                else showToast('Copy failed. Please press Ctrl+C / Cmd+C.');
+            }
+        };
+
+        win.exportSummaryTxt = function () {
+            if (!lastStats) {
+                showToast('Please enter or load text first.');
+                return;
+            }
+            const kwLines = lastStats.topKeywords.length
+                ? lastStats.topKeywords.map(([w, c]) => '  - ' + w + ': ' + c + ' times').join('\n')
+                : '  (none)';
+            const report =
+                'OptiFile Word & Character Counter Report\n' +
+                '========================================\n' +
+                'Words: ' + lastStats.wordCount.toLocaleString() + '\n' +
+                'Characters (with spaces): ' + lastStats.charCount.toLocaleString() + '\n' +
+                'Characters (without spaces): ' + lastStats.charNoSpace.toLocaleString() + '\n' +
+                'Sentences: ' + lastStats.sentenceCount.toLocaleString() + '\n' +
+                'Paragraphs: ' + lastStats.paraCount.toLocaleString() + '\n' +
+                'Lines: ' + lastStats.lineCount.toLocaleString() + '\n' +
+                'Unique Words: ' + lastStats.uniqueCount.toLocaleString() + '\n' +
+                'Average Word Length: ' + lastStats.avgLen + ' chars\n' +
+                'Longest Word: ' + lastStats.longest + '\n' +
+                'Reading Time (200 wpm): ' + lastStats.readTime + '\n' +
+                'Speaking Time (130 wpm): ' + lastStats.speakTime + '\n\n' +
+                'Top Repeated Keywords:\n' + kwLines + '\n';
+
+            const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = doc.createElement('a');
+            a.href = url;
+            a.download = 'OptiFile-Word-Count-Report.txt';
+            a.style.display = 'none';
+            doc.body.appendChild(a);
+            a.click();
+            doc.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showToast('Downloaded Word Count Report (.TXT).');
+        };
+
+        input.addEventListener('input', analyzeText);
+        targetInput.addEventListener('input', analyzeText);
+
+        fileInput.addEventListener('change', async function (e) {
+            const file = e.target.files && e.target.files[0];
+            if (file) await loadLocalFile(file);
+            fileInput.value = '';
+        });
+
+        ['dragenter', 'dragover'].forEach(evtName => {
+            dropzone.addEventListener(evtName, function (e) {
+                e.preventDefault();
+                dropzone.classList.add('is-dragging');
+            });
+        });
+        ['dragleave', 'drop'].forEach(evtName => {
+            dropzone.addEventListener(evtName, function (e) {
+                e.preventDefault();
+                dropzone.classList.remove('is-dragging');
+            });
+        });
+        dropzone.addEventListener('drop', async function (e) {
+            const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (file) await loadLocalFile(file);
+        });
+
+        // Unified Legal & Privacy Modal Content
+        const LEGAL_DOCS = {
+            privacy:
+                '<h4>🔒 Privacy &amp; Zero-Upload Policy</h4>' +
+                '<p><strong>100% Client-Side Processing:</strong> OptiFile Word &amp; Character Counter runs completely inside your browser\'s local memory (RAM). Your text and local files are never transmitted to, stored on, or logged by any server.</p>' +
+                '<ul>' +
+                '<li>No account sign-up, login, or tracking cookies required.</li>' +
+                '<li>Zero third-party CDNs, OCR servers, or analytics scripts are loaded on this page.</li>' +
+                '<li>Refreshing or closing this tab clears all entered text from memory immediately.</li>' +
+                '</ul>',
+            what_we_provide:
+                '<h4>🚀 About OptiFile UtilityHub</h4>' +
+                '<p>OptiFile UtilityHub is an independent, free browser utility suite built for students, Indian exam aspirants, writers, and everyday document tasks.</p>' +
+                '<ul>' +
+                '<li><strong>Text Utilities:</strong> Word &amp; Character Counter, Smart Case Converter, and Fast Text Formatter.</li>' +
+                '<li><strong>Exam &amp; Document Tools:</strong> Exact KB Photo/Signature Manager, Image Tools, PDF Suite, Typing Speed Lab, and Age Eligibility Calculator.</li>' +
+                '</ul>',
+            rules:
+                '<h4>⚖️ Fair Usage Guidelines</h4>' +
+                '<p>This word counter is free for personal, educational, and professional use:</p>' +
+                '<ul>' +
+                '<li>Do not scrape, mirror, or redistribute OptiFile UtilityHub source files under another brand.</li>' +
+                '<li>Keep imported plain-text files under 10 MB for smooth browser performance.</li>' +
+                '<li>Always double-check word/character limits against your exam or publication\'s specific counting rules.</li>' +
+                '</ul>',
+            terms:
+                '<h4>📄 Terms &amp; Conditions</h4>' +
+                '<p>OptiFile UtilityHub is provided "as is" without warranties of any kind. Reading/speaking time estimates and sentence/keyword statistics are informational calculations performed locally in your browser.</p>' +
+                '<p>OptiFile UtilityHub is an independent utility platform and is not affiliated with SBI, IBPS, SSC, RRB, UPSC, NTA, or any government authority.</p>',
+            copyright:
+                '<h4>©️ Copyright &amp; Intellectual Property Notice</h4>' +
+                '<p><strong>© 2026 OptiFile UtilityHub. All Rights Reserved.</strong> The OptiFile brand identity, custom SVG logo, UI layout, and tool logic belong to OptiFile UtilityHub.</p>' +
+                '<p><strong>Zero Third-Party Runtime Dependencies:</strong> This Word &amp; Character Counter runs on 100% native browser HTML, CSS, and JavaScript using standard system fonts, with no external third-party libraries.</p>',
+            contact:
+                '<h4>📬 Contact &amp; Feedback</h4>' +
+                '<p>Spotted a bug, counting edge case, or have a suggestion for OptiFile UtilityHub? Reach out directly:</p>' +
+                '<p><strong>Support Email:</strong> <a href="mailto:optifile.onlinesupport@gmail.com">optifile.onlinesupport@gmail.com</a></p>' +
+                '<p>We review feedback regularly to keep every tool fast, clean, and completely free.</p>'
+        };
+
+        win.switchLegalTab = function (tabKey) {
+            const key = LEGAL_DOCS[tabKey] ? tabKey : 'privacy';
+            const content = $('legalModalContent');
+            if (content) content.innerHTML = LEGAL_DOCS[key];
+            doc.querySelectorAll('.legal-tab-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.id === 'ltab_' + key);
+            });
+        };
+
+        win.openLegalModal = function (tabKey) {
+            win.switchLegalTab(tabKey || 'privacy');
+            const modal = $('legalModal');
+            if (modal) modal.style.display = 'flex';
+        };
+
+        win.closeLegalModal = function () {
+            const modal = $('legalModal');
+            if (modal) modal.style.display = 'none';
+        };
+
+        doc.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                const modal = $('legalModal');
+                if (modal && modal.style.display === 'flex') {
+                    closeLegalModal();
+                }
+            }
+        });
+
+        analyzeText();
+    })(window, document);
+    </script>
+</body>
+</html>

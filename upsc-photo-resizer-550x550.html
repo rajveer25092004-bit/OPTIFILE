@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>UPSC Photo (550×550px, Name &amp; Date), Signature &amp; Photo ID PDF Resizer | OptiFile</title>
+  <meta name="description" content="Free 100% client-side UPSC (CSE IAS, NDA, CDS, CAPF, IES) &amp; State PSC exam document formatter. Resize UPSC square photo (550x550px, 20-300KB) with Name &amp; Date strip, square signature (400x400px, 20-300KB), and Photo ID Card PDF (20-300KB) inside your browser.">
+  <meta name="keywords" content="upsc photo resizer 550x550, upsc photo with name and date, upsc otr photo signature resizer, upsc signature 400x400 20kb to 300kb, upsc photo id pdf 20kb to 300kb, upsc cse ias nda cds form resizer, state psc photo resizer, optifile upsc resizer">
+  <meta name="author" content="Rajveer Singh">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://optifile.online/upsc-photo-resizer-550x550">
+  <meta property="og:title" content="UPSC 550×550 Square Photo (Name &amp; Date), Signature &amp; ID PDF Resizer | OptiFile">
+  <meta property="og:description" content="Format UPSC IAS, NDA, CDS, CAPF &amp; State PSC photo (550x550px, 20-300KB) with Name &amp; Date stamp, square signature (400x400px), and Photo ID PDF (20-300KB) in 1 click locally.">
+  <meta property="og:url" content="https://optifile.online/upsc-photo-resizer-550x550">
+  <meta property="og:site_name" content="OptiFile">
+  <meta property="og:image" content="https://optifile.online/logo.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="UPSC 550×550 Photo (Name &amp; Date), Signature &amp; ID PDF Resizer | OptiFile">
+  <meta name="twitter:description" content="100% Free &amp; Client-Side Exam Form Document Formatter for UPSC OTR, CSE IAS, NDA, CDS, CAPF &amp; State PSC.">
+  <meta name="twitter:image" content="https://optifile.online/logo.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "OptiFile UPSC & State PSC Exam Document Resizer",
+    "url": "https://optifile.online/upsc-photo-resizer-550x550",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "description": "Free 100% client-side UPSC and State PSC document resizer: square 550x550px photo (20-300KB) with Name & Date strip, square 400x400px signature (20-300KB), and Photo ID Card PDF (20-300KB)."
+  }
+  </script>
+  <script defer src="/optifile-shield.js"></script>
+  <meta name="application-name" content="OptiFile">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="copyright" content="© 2026 OptiFile UtilityHub. All Rights Reserved.">
+  <link rel="shortcut icon" type="image/png" href="https://optifile.online/logo.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/logo.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/logo.png">
+  <!-- Open-Source Client-Side PDF Libraries (Apache 2.0 / MIT) used only for Photo ID Card PDF slot -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root{--bg-base:#F8FAFC;--surface-card:#FFFFFF;--primary:#0F172A;--primary-hover:#1E293B;--accent:#0284C7;--text-dark:#0F172A;--text-muted:#64748B;--border-light:#E2E8F0;--grid-line:rgba(15,23,42,0.038);--font-sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:var(--font-sans)}
+    body{background-color:var(--bg-base);color:var(--text-dark);background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:22px 22px;min-height:100vh;display:flex;flex-direction:column;position:relative;overflow-x:hidden}
+    .site-watermark{position:fixed;top:54%;left:50%;transform:translate(-50%,-50%);width:460px;height:460px;opacity:.03;pointer-events:none;z-index:0;user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    header{background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-light);padding:12px 4%;display:flex;justify-content:space-between;align-items:center;gap:14px;position:sticky;top:0;z-index:50}
+    .header-left{flex:0 0 auto;display:flex;align-items:center;gap:11px;text-decoration:none}
+    .brand-logo-img{width:42px;height:42px;object-fit:contain;border-radius:10px;flex-shrink:0;filter:drop-shadow(0 2px 6px rgba(2,132,199,0.2))}
+    .brand-text-wrap{display:flex;flex-direction:column;line-height:1.1}
+    .brand-main-name{font-weight:800;font-size:20px;letter-spacing:-0.5px;color:#0F172A}
+    .brand-main-name span{background:linear-gradient(90deg,#0284C7,#0D9488);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .brand-sub-tag{font-size:9.5px;font-weight:700;letter-spacing:1.5px;color:var(--text-muted);text-transform:uppercase;margin-top:2px}
+    .header-center{flex:1 1 auto;display:flex;justify-content:center}
+    .header-right{flex:0 0 auto;display:flex;justify-content:flex-end;align-items:center;gap:10px}
+    nav{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+    .nav-pill{padding:8px 14px;border-radius:50px;font-size:12.5px;font-weight:700;text-decoration:none;transition:all .2s ease;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+    .pill-home{color:#334155;background:#F1F5F9;border-color:#CBD5E1}.pill-home:hover{background:#E2E8F0;color:#0F172A;transform:translateY(-1px)}
+    .pill-kb{color:#4F46E5;background:rgba(79,70,229,0.07);border-color:rgba(79,70,229,0.2)}.pill-kb:hover{background:rgba(79,70,229,0.14);transform:translateY(-1px)}
+    .pill-img{color:#059669;background:rgba(5,150,105,0.07);border-color:rgba(5,150,105,0.2)}.pill-img:hover{background:rgba(5,150,105,0.14);transform:translateY(-1px)}
+    .pill-pdf{color:#0284C7;background:rgba(2,132,199,0.07);border-color:rgba(2,132,199,0.2)}.pill-pdf:hover{background:rgba(2,132,199,0.14);transform:translateY(-1px)}
+    .pill-type{color:#D97706;background:rgba(217,119,6,0.08);border-color:rgba(217,119,6,0.24)}.pill-type:hover{background:rgba(217,119,6,0.16);transform:translateY(-1px)}
+    .zero-signup-pill{background:#ECFDF5;color:#047857;border:1.5px solid #A7F3D0;padding:7px 13px;border-radius:50px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;white-space:nowrap}
+    .secure-banner{background:linear-gradient(90deg,#F1F5F9,#EFF6FF);border-bottom:1px solid #CBD5E1;color:#0F172A;font-size:13px;font-weight:600;text-align:center;padding:9px 16px;position:relative;z-index:2}
+    main{max-width:1060px;margin:32px auto 60px;padding:0 20px;width:100%;position:relative;z-index:2;flex-grow:1}
+    .status-banner{display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:12px;margin-bottom:18px;font-size:13px;font-weight:600;border:1px solid transparent}
+    .status-banner.error{display:flex;background:#FEF2F2;color:#991B1B;border-color:#FECACA}
+    .status-banner.warning{display:flex;background:#FFFBEB;color:#92400E;border-color:#FDE68A}
+    .status-banner.info{display:flex;background:#ECFDF5;color:#065F46;border-color:#A7F3D0}
+    .status-close{background:transparent;border:none;color:inherit;font-weight:800;cursor:pointer;font-size:15px;padding:2px 6px;border-radius:6px}
+    .status-close:hover{background:rgba(0,0,0,0.06)}
+    .tool-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap;gap:14px}
+    .tool-title h1{font-size:26px;font-weight:800;color:var(--text-dark);letter-spacing:-0.45px;line-height:1.25}
+    .tool-title p{font-size:14px;color:var(--text-muted);margin-top:5px;line-height:1.5;max-width:740px}
+    .btn-back{background:#111827;color:#FFFFFF;border:1px solid transparent;padding:10px 18px;border-radius:10px;font-weight:700;box-shadow:0 4px 14px rgba(17,24,39,0.18);transition:all .2s;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+    .btn-back:hover{background:#000000;transform:translateY(-1px)}
+    .exam-switcher-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+    .exam-tab-btn{padding:12px 14px;border-radius:12px;font-size:13.5px;font-weight:800;border:2px solid var(--border-light);background:#FFFFFF;color:var(--text-dark);transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+    .exam-tab-btn:hover{border-color:#94A3B8;transform:translateY(-1px)}
+    .exam-tab-btn.active-upsc{background:linear-gradient(135deg,#0F172A,#334155);color:#FFFFFF;border-color:#0F172A;box-shadow:0 6px 16px rgba(15,23,42,0.28)}
+    .exam-suite-banner{background:linear-gradient(135deg,#0F172A,#334155);padding:22px 24px;border-radius:16px;color:#FFFFFF;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;box-shadow:0 8px 22px rgba(15,23,42,0.18)}
+    .exam-suite-banner h2{font-size:20px;font-weight:800;margin-bottom:5px}
+    .exam-suite-banner p{font-size:13px;opacity:.94;max-width:710px;line-height:1.5}
+    .exam-badge-pill{background:rgba(255,255,255,0.18);padding:8px 16px;border-radius:30px;font-size:12.5px;font-weight:800;border:1px solid rgba(255,255,255,0.3);white-space:nowrap}
+    .exam-slots-container{display:flex;flex-direction:column;gap:14px;margin-bottom:22px}
+    .exam-slot-row{background:rgba(255,255,255,0.97);border:1.5px solid var(--border-light);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center;transition:border-color .2s,background-color .2s,box-shadow .2s}
+    .exam-slot-row.dragover{border-color:#0F172A;border-style:dashed;background:#F1F5F9;box-shadow:0 0 0 4px rgba(15,23,42,0.08)}
+    .exam-slot-row.slot-uploaded{border-color:#10B981;background:#F0FDF4;box-shadow:0 4px 12px rgba(16,185,129,0.08)}
+    .slot-left{display:flex;align-items:flex-start;gap:14px}
+    .slot-icon{width:48px;height:48px;border-radius:12px;background:#F1F5F9;color:#0F172A;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #CBD5E1}
+    .slot-meta{flex-grow:1}
+    .slot-meta h3{font-size:15.5px;font-weight:800;color:var(--text-dark);margin-bottom:3px}
+    .slot-tip{font-size:12px;color:var(--text-muted);margin-bottom:7px;line-height:1.4}
+    .spec-pills{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+    .spec-pill{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:6px;background:#F1F5F9;color:#334155;border:1px solid #CBD5E1;display:inline-flex;align-items:center;gap:4px}
+    .spec-pill.kb-pill{background:#ECFDF5;color:#047857;border-color:#A7F3D0}
+    .spec-pill.dim-pill{background:#F1F5F9;color:#0F172A;border-color:#94A3B8}
+    .spec-pill.pdf-pill{background:#EFF6FF;color:#1D4ED8;border-color:#BFDBFE}
+    .slot-custom-controls{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--text-muted)}
+    .slot-kb-input{width:70px;padding:5px 7px;border:1.5px solid #94A3B8;border-radius:6px;font-size:12px;font-weight:800;color:var(--text-dark);text-align:center;background:#FFFFFF}
+    .slot-kb-input:focus{border-color:#0F172A;outline:none}
+    .slot-fit-select{padding:5px 8px;border:1px solid #CBD5E1;border-radius:6px;font-size:11.5px;font-weight:600;background:#FFFFFF;color:var(--text-dark);cursor:pointer}
+    .photo-stamp-box{margin-top:10px;padding:9px 12px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;font-size:12px;color:#92400E;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .photo-stamp-box label{display:flex;align-items:center;gap:6px;font-weight:700;cursor:pointer}
+    .photo-stamp-box input[type="text"]{padding:5px 8px;border:1px solid #FCD34D;border-radius:6px;font-size:12px;width:155px;font-weight:600;background:#FFFFFF;color:var(--text-dark)}
+    .slot-right{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+    .slot-file-status{display:flex;align-items:center;gap:10px;background:#FFFFFF;padding:8px 11px;border-radius:10px;border:1px solid var(--border-light);flex-grow:1;max-width:235px;min-width:160px}
+    .slot-thumb{width:44px;height:44px;border-radius:6px;object-fit:contain;background:#F8FAFC;border:1px solid #CBD5E1;display:none;flex-shrink:0;transition:transform .2s ease}
+    .slot-status-text{font-size:11.5px;color:var(--text-muted);overflow:hidden;flex:1}
+    .slot-status-text strong{display:block;color:var(--text-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+    .btn-slot-icon{background:#F1F5F9;color:#334155;border:1px solid #CBD5E1;border-radius:8px;padding:9px 10px;font-size:12.5px;font-weight:800;cursor:pointer;display:none;transition:.15s}
+    .btn-slot-icon:hover{background:#E2E8F0;color:#0F172A}
+    .btn-slot-clear{background:#FEE2E2;color:#B91C1C;border:1px solid #FECACA;border-radius:8px;padding:9px 10px;font-size:12px;font-weight:800;cursor:pointer;display:none;transition:.15s}
+    .btn-slot-clear:hover{background:#FECACA}
+    .btn-slot-upload{position:relative;background:var(--primary);color:#FFFFFF;border:none;padding:11px 15px;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+    .btn-slot-upload:hover{background:var(--primary-hover);transform:translateY(-1px)}
+    .btn-slot-upload input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+    .exam-master-bar{background:#FFFFFF;border:2px solid #CBD5E1;border-radius:16px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;box-shadow:0 10px 24px rgba(15,23,42,0.06)}
+    .master-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .btn-reset-all{background:#F1F5F9;color:#334155;border:1px solid #CBD5E1;padding:13px 16px;border-radius:12px;font-size:13.5px;font-weight:700;cursor:pointer;transition:.2s}
+    .btn-reset-all:hover{background:#E2E8F0;color:#0F172A}
+    .btn-process-all-exam{background:linear-gradient(135deg,#0F172A,#334155);color:#FFFFFF;border:none;padding:14px 26px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(15,23,42,0.26);transition:.2s}
+    .btn-process-all-exam:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 24px rgba(15,23,42,0.36)}
+    .btn-process-all-exam:disabled{opacity:.6;cursor:not-allowed}
+    #exam-results-panel{display:none;margin-top:26px;background:#FFFFFF;border:2px solid #10B981;border-radius:18px;padding:24px;box-shadow:0 12px 30px rgba(16,185,129,0.12)}
+    .exam-results-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--border-light);margin-bottom:18px}
+    .btn-download-all-direct{background:linear-gradient(135deg,#059669,#10B981);color:#FFFFFF;border:none;padding:12px 20px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(16,185,129,0.28);display:inline-flex;align-items:center;gap:9px;transition:.2s}
+    .btn-download-all-direct:hover{transform:translateY(-2px);background:#047857}
+    .direct-dl-tag{background:rgba(255,255,255,0.22);padding:3px 8px;border-radius:6px;font-size:11px;font-weight:800}
+    .result-card{display:flex;justify-content:space-between;align-items:center;background:#F8FAFC;padding:14px 16px;border-radius:12px;border:1px solid var(--border-light);margin-bottom:10px;gap:12px;flex-wrap:wrap}
+    .result-card:last-child{margin-bottom:0}
+    .result-info{display:flex;align-items:center;gap:14px;min-width:0;flex:1}
+    .result-info img{width:54px;height:54px;border-radius:8px;object-fit:contain;background:#FFFFFF;border:1px solid #CBD5E1;padding:2px;flex-shrink:0}
+    .btn-download{background:#10B981;color:#FFFFFF;text-decoration:none;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:700;transition:.2s;display:inline-block;white-space:nowrap}
+    .btn-download:hover{background:#059669;transform:translateY(-1px)}
+    .seo-guide-box{background:#FFFFFF;border:1.5px solid var(--border-light);border-radius:18px;padding:30px;margin-top:34px;box-shadow:0 4px 14px rgba(0,0,0,0.02)}
+    .seo-guide-box h2{font-size:21px;font-weight:800;color:#0F172A;margin-bottom:10px}
+    .seo-guide-box p{font-size:14px;color:#475569;line-height:1.7;margin-bottom:18px}
+    .seo-table-wrap{overflow-x:auto;margin-bottom:22px}
+    .seo-spec-table{width:100%;border-collapse:collapse;font-size:13px}
+    .seo-spec-table th,.seo-spec-table td{border:1px solid #E2E8F0;padding:10px 14px;text-align:left;vertical-align:middle}
+    .seo-spec-table th{background:#F8FAFC;font-weight:800;color:#0F172A}
+    .notice-box{background:#F1F5F9;border:1.5px solid #CBD5E1;border-radius:12px;padding:15px 18px;margin-bottom:22px;font-size:13px;color:#1E293B;line-height:1.6}
+    .notice-box strong{color:#0F172A}
+    .seo-faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .seo-faq-item{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:16px}
+    .seo-faq-item h4{font-size:14px;font-weight:800;color:#0F172A;margin-bottom:6px}
+    .seo-faq-item p{font-size:13px;color:#475569;margin-bottom:0;line-height:1.55}
+    .mega-footer{background:#111827;color:#F8FAFC;padding:52px 5% 30px;position:relative;z-index:2;border-top:4px solid #0284C7;margin-top:auto}
+    .mega-footer-container{max-width:1140px;margin:0 auto}
+    .mega-footer-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;padding-bottom:36px;border-bottom:1px solid #1E293B}
+    .footer-col h5{font-size:12.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#FFFFFF;margin-bottom:16px}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+    .footer-col ul li a{color:#94A3B8;text-decoration:none;font-size:13.5px;font-weight:500;cursor:pointer;transition:.2s}
+    .footer-col ul li a:hover{color:#38BDF8;padding-left:3px}
+    .mega-footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-top:22px}
+    .lang-selector-btn{background:#1E293B;border:1px solid #334155;color:#E2E8F0;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+    .footer-copy-wrap{display:flex;flex-direction:column;gap:6px;text-align:right}
+    .footer-copy-main{font-size:13px;color:#94A3B8;font-weight:600}
+    .footer-disclaimer{font-size:11.5px;color:#64748B;max-width:560px;line-height:1.5}
+    #legalModal{display:none;position:fixed;inset:0;background:rgba(15,23,42,0.78);backdrop-filter:blur(6px);z-index:9999;align-items:center;justify-content:center;padding:20px}
+    .legal-modal-card{background:#FFFFFF;width:100%;max-width:760px;max-height:86vh;border-radius:20px;border:1px solid var(--border-light);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 25px 50px rgba(0,0,0,0.4)}
+    .legal-modal-header{padding:18px 24px;background:#0F172A;color:#FFFFFF;display:flex;justify-content:space-between;align-items:center}
+    .legal-modal-tabs{display:flex;gap:8px;padding:12px 24px;background:#F1F5F9;border-bottom:1px solid #E2E8F0;overflow-x:auto}
+    .legal-tab-pill{padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:700;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155;cursor:pointer;white-space:nowrap}
+    .legal-tab-pill.active{background:#0284C7;color:#FFFFFF;border-color:#0284C7}
+    .legal-modal-body{padding:24px;overflow-y:auto;text-align:left;font-size:13.5px;color:#334155;line-height:1.7}
+    .legal-modal-body h4{font-size:16px;font-weight:800;color:#0F172A;margin:12px 0 6px}
+    .legal-modal-body p{margin-bottom:10px}
+    .legal-modal-body ul{padding-left:20px;margin-bottom:14px}
+    .legal-modal-body li{margin-bottom:6px}
+    .legal-modal-body a{color:#0284C7;font-weight:700}
+    .toast-msg{position:fixed;bottom:24px;right:24px;background:#0F172A;color:#FFFFFF;padding:12px 20px;border-radius:12px;font-size:13px;font-weight:700;box-shadow:0 10px 25px rgba(0,0,0,0.25);display:none;z-index:10005;border:1px solid #334155;max-width:340px}
+    @media (max-width:960px){.mega-footer-grid{grid-template-columns:repeat(3,1fr)}.footer-copy-wrap{text-align:left}}
+    @media (max-width:820px){.exam-slot-row{grid-template-columns:1fr}.slot-right{justify-content:flex-start}header{flex-wrap:wrap;gap:10px}.header-center{order:3;flex:1 0 100%}}
+    @media (max-width:720px){.exam-switcher-tabs{grid-template-columns:1fr 1fr}.seo-faq-grid{grid-template-columns:1fr}.seo-guide-box{padding:20px 16px}}
+    @media (max-width:600px){.mega-footer-grid{grid-template-columns:repeat(2,1fr)}.zero-signup-pill{display:none}}
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+    <defs>
+      <linearGradient id="uh-grad-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0F172A" />
+        <stop offset="50%" stop-color="#0284C7" />
+        <stop offset="100%" stop-color="#0D9488" />
+      </linearGradient>
+      <linearGradient id="uh-grad-cyan" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#1E3A8A" />
+        <stop offset="60%" stop-color="#06B6D4" />
+        <stop offset="100%" stop-color="#F59E0B" />
+      </linearGradient>
+      <symbol id="utilityhub-logo" viewBox="0 0 120 120">
+        <path d="M22 18 L48 18 L60 30 L60 80 L22 65 Z" fill="#FFFFFF" stroke="url(#uh-grad-blue)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M46 18 L46 31 L60 31" fill="none" stroke="#0284C7" stroke-width="4" stroke-linejoin="round"/>
+        <polyline points="29,36 33,40 40,32" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="45" y1="36" x2="54" y2="36" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round"/>
+        <polyline points="29,49 33,53 40,45" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="45" y1="49" x2="54" y2="49" stroke="#0D9488" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="68" y="18" width="30" height="26" rx="4" fill="#FFFFFF" stroke="url(#uh-grad-cyan)" stroke-width="4.5"/>
+        <circle cx="89" cy="26" r="3" fill="#F59E0B"/>
+        <path d="M71 41 L79 31 L86 38 L91 34 L96 41 Z" fill="#0D9488"/>
+        <path d="M20 55 C20 92, 55 104, 78 78 C90 65, 96 52, 96 45" fill="none" stroke="url(#uh-grad-blue)" stroke-width="10" stroke-linecap="round"/>
+        <path d="M30 68 C45 96, 86 92, 86 45" fill="none" stroke="url(#uh-grad-cyan)" stroke-width="8" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="site-watermark" aria-hidden="true">
+    <svg width="340" height="340"><use href="#utilityhub-logo"></use></svg>
+    <div style="font-size:42px;font-weight:900;letter-spacing:3px;color:#0F172A;margin-top:-10px;">OPTIFILE</div>
+    <div style="font-size:13px;font-weight:800;letter-spacing:6px;color:#0284C7;">UTILITYHUB SUITE</div>
+  </div>
+
+  <header>
+    <a href="/" class="header-left" aria-label="OptiFile UtilityHub Home">
+      <img src="/logo.png" alt="OptiFile Logo" class="brand-logo-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='logo.png';}else{this.style.display='none';document.getElementById('svgHeaderLogo').style.display='block';}">
+      <svg id="svgHeaderLogo" class="brand-logo-img" style="display:none;" viewBox="0 0 120 120" aria-hidden="true"><use href="#utilityhub-logo"></use></svg>
+      <div class="brand-text-wrap">
+        <div class="brand-main-name">OPTI<span>FILE</span></div>
+        <div class="brand-sub-tag">UTILITYHUB SUITE</div>
+      </div>
+    </a>
+    <div class="header-center">
+      <nav aria-label="Primary Navigation">
+        <a href="/" class="nav-pill pill-home">← HOME</a>
+        <a href="/compress-image-to-50kb" class="nav-pill pill-kb">🎛️ KB MANAGER</a>
+        <a href="/image-tools" class="nav-pill pill-img">🖼️ IMG TOOLS</a>
+        <a href="/pdf-tools" class="nav-pill pill-pdf">📄 PDF TOOLS</a>
+        <a href="/typing-test-simulator" class="nav-pill pill-type">⌨️ TYPING LAB</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <div class="zero-signup-pill">⚡ No Sign-Up • 100% Free</div>
+    </div>
+  </header>
+
+  <div class="secure-banner">🛡️ <span>100% Client-Side UPSC &amp; State PSC Formatter • Zero Server Uploads • Runs Locally in Your Browser</span></div>
+
+  <main>
+    <div id="statusBanner" class="status-banner" role="alert" aria-live="polite">
+      <span id="statusBannerText"></span>
+      <button type="button" class="status-close" onclick="hideStatus()" aria-label="Dismiss alert">✕</button>
+    </div>
+
+    <div class="tool-header">
+      <div class="tool-title">
+        <h1>📝 UPSC &amp; State PSC Photo (550×550px), Signature &amp; Photo ID PDF Resizer</h1>
+        <p>Dedicated 1-click formatter for UPSC OTR, CSE (IAS/IPS), NDA, CDS, CAPF, IES/ISS, and State PSC applications. Format square 550×550px photos with Name &amp; Date strip, square 400×400px signatures, and Photo ID PDFs locally.</p>
+      </div>
+      <a href="/" class="btn-back">← Back to Home</a>
+    </div>
+
+    <nav class="exam-switcher-tabs" aria-label="Exam Form Suites">
+      <a href="/sbi-ibps-photo-signature-resizer" class="exam-tab-btn">🏦 Banking Suite</a>
+      <a href="/ssc-photo-resizer-with-name-date" class="exam-tab-btn">🏛️ SSC &amp; Railway</a>
+      <a href="/upsc-photo-resizer-550x550" class="exam-tab-btn active-upsc" aria-current="page">📝 UPSC &amp; State PSC</a>
+      <a href="/nta-neet-jee-photo-resizer" class="exam-tab-btn">🎓 NTA Academics</a>
+    </nav>
+
+    <section class="exam-suite-banner" aria-label="UPSC and State PSC Suite Summary">
+      <div>
+        <h2>UPSC &amp; State PSC Exam Form Suite (CSE IAS • NDA • CDS • CAPF • State PSC)</h2>
+        <p>Standard UPSC OTR rules pre-configured: Square 550×550px Photo (20–300 KB, with Name &amp; Date strip option), Square 400×400px Signature (20–300 KB), and Photo ID Card Proof PDF (20–300 KB). Drag &amp; drop or upload files below.</p>
+      </div>
+      <div class="exam-badge-pill" id="examUploadCountPill">0 / 3 Documents Uploaded</div>
+    </section>
+
+    <section id="examSlotsList" class="exam-slots-container" aria-label="UPSC Document Upload Slots"></section>
+
+    <div class="exam-master-bar">
+      <div>
+        <strong style="font-size:15.5px;display:block;color:var(--text-dark);">⚡ Ready to Auto-Format Your UPSC / State PSC Documents?</strong>
+        <span style="font-size:12.5px;color:var(--text-muted);">Uploaded files are formatted to exact square pixels and spec-compliant JPG/PDF files within UPSC KB limits.</span>
+      </div>
+      <div class="master-actions">
+        <button type="button" class="btn-reset-all" onclick="resetAllSlots()">↺ Reset All</button>
+        <button type="button" id="processAllExamBtn" class="btn-process-all-exam" onclick="processAllExamDocuments()">🚀 Format Uploaded Documents</button>
+      </div>
+    </div>
+
+    <section id="exam-results-panel" aria-label="Formatted Documents Output">
+      <div class="exam-results-top">
+        <div>
+          <h3 style="font-size:18px;font-weight:800;color:#065F46;">✅ UPSC Documents Formatted &amp; Ready for Upload!</h3>
+          <p style="font-size:12.5px;color:#047857;">Verify each preview below, then download individually or click "Download All Formatted Files" (1-click direct downloads).</p>
+        </div>
+        <button type="button" class="btn-download-all-direct" onclick="downloadAllDirect()">
+          <span>⬇ Download All Formatted Files</span>
+          <span class="direct-dl-tag">Instant 1-Click</span>
+        </button>
+      </div>
+      <div id="exam-results-list"></div>
+    </section>
+
+    <section class="seo-guide-box" id="upsc-guidelines" aria-label="UPSC and State PSC Document Size Guide">
+      <h2>📋 UPSC OTR &amp; State PSC Document Size Guidelines (2026–2027)</h2>
+      <p>Use these standard dimensions and file-size specifications when preparing documents for <strong>UPSC CSE (IAS/IPS/IFS), NDA, CDS, CAPF (AC), CMS, Engineering Services (ESE)</strong>, and <strong>State PSC</strong> applications. Always verify the exact requirements printed in your current examination notification before final submission.</p>
+
+      <div class="notice-box">
+        <strong>UPSC Photo &amp; Signature Checklist (2026–2027):</strong> UPSC portals validate both square pixel range (<strong>350×350 px minimum to 1000×1000 px maximum</strong>, 20–300 KB) and clarity. Recent UPSC notices require the candidate's <strong>Name &amp; Date of Photograph</strong> printed clearly at the bottom of the photograph (taken within 10 days of notification start, with 3/4th of the frame covered by the face on a plain light background). Tick the Name &amp; Date strip option in Slot 1 to add it automatically.
+      </div>
+
+      <div class="seo-table-wrap">
+        <table class="seo-spec-table">
+          <thead>
+            <tr>
+              <th>Document Type</th>
+              <th>UPSC OTR Pixel Range (Preset)</th>
+              <th>Allowed KB Range</th>
+              <th>Format &amp; Portal Guidelines</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>UPSC Photograph</strong></td>
+              <td>350×350 to 1000×1000 px (<strong>550 × 550 px</strong>)</td>
+              <td>20 KB – 300 KB</td>
+              <td>.JPG • Plain white/light background, 3/4th face visible; Name &amp; Date of Photo strip at bottom</td>
+            </tr>
+            <tr>
+              <td><strong>UPSC Candidate Signature</strong></td>
+              <td>350×350 to 1000×1000 px (<strong>400 × 400 px</strong>)</td>
+              <td>20 KB – 300 KB</td>
+              <td>.JPG • Signed clearly with <strong>black ink</strong> on plain white paper; square format accepted by UPSC OTR (default 65 KB also fits State PSC 20–100 KB rules)</td>
+            </tr>
+            <tr>
+              <td><strong>Photo ID Card Proof</strong></td>
+              <td>850 × 1100 px (A4 Portrait)</td>
+              <td>20 KB – 300 KB</td>
+              <td>.PDF • Aadhaar, PAN, Voter ID, Passport, or Driving Licence (upload JPG/PNG photo or existing PDF — converted locally to clean PDF)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="seo-faq-grid">
+        <div class="seo-faq-item">
+          <h4>Why does UPSC require square 550×550 px &amp; 400×400 px dimensions?</h4>
+          <p>UPSC's OTR portal enforces a minimum of 350×350 px and maximum of 1000×1000 px for both photograph and signature uploads. Our 550×550 px (photo) and 400×400 px (signature) presets sit safely inside that range with crisp readability.</p>
+        </div>
+        <div class="seo-faq-item">
+          <h4>How do I print my Name &amp; Date of Photograph cleanly on the UPSC photo?</h4>
+          <p>In Slot 1, tick <em>"Print Name &amp; Date on Photo"</em>, type your full name and the date the photo was clicked (e.g., 13/12/2026), and click Format. A clean white strip with black bold text is placed at the bottom inside the 550×550 px frame.</p>
+        </div>
+        <div class="seo-faq-item">
+          <h4>Can I convert my phone photo of Aadhaar / PAN / Voter ID into a UPSC PDF?</h4>
+          <p>Yes. Upload either a JPG/PNG image or an existing PDF in Slot 3 (Photo ID Card Proof) — it converts locally to a readable single-page PDF sized strictly between 20 KB and 300 KB.</p>
+        </div>
+        <div class="seo-faq-item">
+          <h4>Are my Aadhaar, PAN, photo, or signature uploaded to any server?</h4>
+          <p>No. Everything runs 100% locally inside your browser RAM using HTML5 Canvas and client-side PDF libraries. Need custom KB limits for other State PSC documents? Use our <a href="/compress-image-to-50kb" style="color:#0284C7;font-weight:700;">KB Manager</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mega-footer">
+    <div class="mega-footer-container">
+      <div class="mega-footer-grid">
+        <div class="footer-col">
+          <h5>PRODUCT &amp; KB TOOLS</h5>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/typing-test-simulator">Typing Speed Lab</a></li>
+            <li><a href="/age-calculator">Age Eligibility Calculator</a></li>
+            <li><a href="/compress-image-to-50kb">Compress Image to 50KB</a></li>
+            <li><a href="/increase-image-size-in-kb">Increase Image Size in KB</a></li>
+            <li><a href="/pdf-tools">PDF Tools Suite</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>1-CLICK EXAM FORM SUITES</h5>
+          <ul>
+            <li><a href="/sbi-ibps-photo-signature-resizer">SBI &amp; IBPS Banking Exam Form</a></li>
+            <li><a href="/ssc-photo-resizer-with-name-date">SSC &amp; Railway RRB Exam Form</a></li>
+            <li><a href="/upsc-photo-resizer-550x550">UPSC &amp; State PSC Exam Form</a></li>
+            <li><a href="/nta-neet-jee-photo-resizer">NTA NEET / JEE / CUET Form</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>RESOURCES</h5>
+          <ul>
+            <li><a href="/fast-formatter">Fast Text Formatter</a></li>
+            <li><a href="/word-counter">Word &amp; Char Counter</a></li>
+            <li><a href="/case-converter">Case Converter</a></li>
+            <li><a href="#upsc-guidelines">UPSC Size Guide</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>LEGAL &amp; PRIVACY</h5>
+          <ul>
+            <li><a href="#" onclick="openLegalModal('privacy');return false;">Privacy &amp; Zero-Upload Policy</a></li>
+            <li><a href="#" onclick="openLegalModal('terms');return false;">Terms &amp; Conditions</a></li>
+            <li><a href="#" onclick="openLegalModal('rules');return false;">Fair Usage Guidelines</a></li>
+            <li><a href="#" onclick="openLegalModal('copyright');return false;">Copyright Notice</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>COMPANY</h5>
+          <ul>
+            <li><a href="#" onclick="openLegalModal('what_we_provide');return false;">About OptiFile</a></li>
+            <li><a href="#" onclick="openLegalModal('contact');return false;">Contact &amp; Feedback</a></li>
+            <li><a href="#" onclick="openLegalModal('privacy');return false;">Client-Side Architecture</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mega-footer-bottom">
+        <div class="lang-selector-btn">🌐 English (India)</div>
+        <div class="footer-copy-wrap">
+          <div class="footer-copy-main">© OptiFile UtilityHub 2026 — All Rights Reserved • Built for Indian Exam Aspirants</div>
+          <div class="footer-disclaimer">Independent utility tool. Not affiliated with UPSC, any State PSC, SBI, IBPS, SSC, RRB, NTA, or any government body. Always verify requirements on your exam's official notification.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle" onclick="if(event.target===this)closeLegalModal()">
+    <div class="legal-modal-card">
+      <div class="legal-modal-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="/logo.png" alt="OptiFile Logo" width="28" height="28" style="object-fit:contain;border-radius:6px;" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='logo.png';}else{this.style.display='none';document.getElementById('svgModalLogo').style.display='block';}">
+          <svg id="svgModalLogo" width="28" height="28" style="display:none;" viewBox="0 0 120 120" aria-hidden="true"><use href="#utilityhub-logo"></use></svg>
+          <strong id="legalModalTitle" style="font-size:16px;">OptiFile UtilityHub — Legal &amp; Privacy Center</strong>
+        </div>
+        <button type="button" onclick="closeLegalModal()" aria-label="Close legal modal" style="background:transparent;border:1px solid #475569;color:white;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:800;">✕</button>
+      </div>
+      <div class="legal-modal-tabs" role="tablist">
+        <button type="button" class="legal-tab-pill active" id="ltab_privacy" onclick="switchLegalTab('privacy')">🔒 Privacy</button>
+        <button type="button" class="legal-tab-pill" id="ltab_what_we_provide" onclick="switchLegalTab('what_we_provide')">🚀 About</button>
+        <button type="button" class="legal-tab-pill" id="ltab_rules" onclick="switchLegalTab('rules')">⚖️ Fair Usage</button>
+        <button type="button" class="legal-tab-pill" id="ltab_terms" onclick="switchLegalTab('terms')">📄 Terms</button>
+        <button type="button" class="legal-tab-pill" id="ltab_copyright" onclick="switchLegalTab('copyright')">©️ Copyright</button>
+        <button type="button" class="legal-tab-pill" id="ltab_contact" onclick="switchLegalTab('contact')">📬 Contact</button>
+      </div>
+      <div class="legal-modal-body" id="legalModalContent"></div>
+    </div>
+  </div>
+
+  <div id="toastMsg" class="toast-msg" role="status" aria-live="polite">Done!</div>
+
+  <script>
+  (function (win, doc) {
+    'use strict';
+
+    // Strict Unconditional Domain Lock (allows optifile.online, www.optifile.online, *.vercel.app, localhost, 127.0.0.1 & local file:// preview)
+    const host = (win.location.hostname || '').toLowerCase();
+    const proto = win.location.protocol;
+    const isAllowedDomain =
+      proto === 'file:' ||
+      host === 'optifile.online' ||
+      host === 'www.optifile.online' ||
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host.endsWith('.vercel.app');
+
+    if (!isAllowedDomain) {
+      doc.body.innerHTML = '';
+      throw new Error('Protected by OptiFile.online');
+    }
+
+    const PDF_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const $ = id => doc.getElementById(id);
+    const MAX_FILE_BYTES = 50 * 1024 * 1024;
+    const IMAGE_EXT_RE = /\.(jpe?g|png|webp|gif|bmp|svg|avif)$/i;
+
+    const ICONS = {
+      photo: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="11" r="2.6"/><path d="M7.5 18c.8-2 2.4-3 4.5-3s3.7 1 4.5 3"/></svg>',
+      sign: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M5 15c2-4 4-4 5 0s3-5 5-2 2 2 4 1"/><path d="M15.5 4.5l4 4L11 17H7v-4l8.5-8.5z"/></svg>',
+      idcard: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16c.6-1.4 1.6-2 2.7-2s2.1.6 2.7 2"/><line x1="14" y1="9.5" x2="18.5" y2="9.5"/><line x1="14" y1="13" x2="18.5" y2="13"/></svg>'
+    };
+
+    // Dedicated UPSC & State PSC Document Slots (2026-2027 Standard Specs)
+    const UPSC_SLOTS = [
+      { id: 'upsc_photo', name: 'UPSC Photograph (550 × 550 px Square)', tip: 'Plain light background with 3/4th face visible. Tick below to print Name & Date of Photo at the bottom.', icon: ICONS.photo, minKB: 20, maxKB: 300, targetKB: 120, width: 550, height: 550, format: 'JPG', defaultFit: 'cover', allowDateStamp: true, outFileBase: 'UPSC_Photo_550x550' },
+      { id: 'upsc_sign', name: 'UPSC Candidate Signature (400 × 400 px Square)', tip: 'Clear signature in black ink on plain white paper (inside UPSC 350–1000 px range; 65 KB fits UPSC & State PSC).', icon: ICONS.sign, minKB: 20, maxKB: 300, targetKB: 65, width: 400, height: 400, format: 'JPG', defaultFit: 'contain', allowDateStamp: false, outFileBase: 'UPSC_Signature_400x400' },
+      { id: 'upsc_id', name: 'Photo ID Card Proof (Aadhaar / PAN / Voter ID → Auto PDF)', tip: 'Upload a JPG/PNG photo or existing PDF of your Govt ID — outputs a clean readable PDF (20–300 KB).', icon: ICONS.idcard, minKB: 20, maxKB: 300, targetKB: 165, width: 850, height: 1100, format: 'PDF', defaultFit: 'contain', allowDateStamp: false, outFileBase: 'UPSC_Photo_ID_Proof' }
+    ];
+
+    const uploadedFiles = {};
+    const slotRotations = {};
+    const slotThumbUrls = {};
+    let formattedOutputs = [];
+    let toastTimer = null;
+
+    function formatBytes(b) {
+      if (!Number.isFinite(b) || b < 0) return '0 KB';
+      return b >= 1048576 ? (b / 1048576).toFixed(2) + ' MB' : (b / 1024).toFixed(2) + ' KB';
+    }
+
+    function isValidImage(file) {
+      if (!file) return false;
+      return (file.type && file.type.startsWith('image/')) || IMAGE_EXT_RE.test(file.name || '');
+    }
+
+    function isValidPdf(file) {
+      if (!file) return false;
+      return file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+    }
+
+    function showStatus(msg, type) {
+      const banner = $('statusBanner'), text = $('statusBannerText');
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.className = 'status-banner ' + (type || 'error');
+    }
+
+    function hideStatus() {
+      const banner = $('statusBanner');
+      if (banner) banner.className = 'status-banner';
+    }
+
+    function showToast(msg) {
+      const t = $('toastMsg');
+      if (!t) return;
+      t.textContent = msg;
+      t.style.display = 'block';
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3000);
+    }
+
+    function revokeUrl(url) {
+      if (url && typeof url === 'string' && url.startsWith('blob:')) URL.revokeObjectURL(url);
+    }
+
+    function revokeFormattedOutputs() {
+      formattedOutputs.forEach(it => {
+        revokeUrl(it.blobUrl);
+        if (it.previewUrl !== it.blobUrl) revokeUrl(it.previewUrl);
+      });
+      formattedOutputs = [];
+    }
+
+    function updateUploadCount() {
+      $('examUploadCountPill').textContent = Object.keys(uploadedFiles).length + ' / ' + UPSC_SLOTS.length + ' Documents Uploaded';
+    }
+
+    function renderSlots() {
+      const container = $('examSlotsList');
+      container.textContent = '';
+      const todayStr = new Date().toLocaleDateString('en-GB');
+
+      UPSC_SLOTS.forEach(s => {
+        const row = doc.createElement('div');
+        row.className = 'exam-slot-row';
+        row.id = 'row_' + s.id;
+
+        const isPdf = s.format === 'PDF';
+        const acceptAttr = isPdf ? 'image/*,.pdf,application/pdf' : 'image/*';
+        const uploadLabel = isPdf ? '📂 Upload Image / PDF' : '📂 Upload';
+        const waitHint = isPdf ? 'Drag & drop JPG, PNG or PDF' : 'Drag & drop or select JPG/PNG';
+        const stampHtml = s.allowDateStamp
+          ? '<div class="photo-stamp-box"><label><input type="checkbox" id="stamp_chk_' + s.id + '"> Print Name &amp; Date on Photo (UPSC OTR Rule)</label><input type="text" id="stamp_name_' + s.id + '" maxlength="42" placeholder="Candidate Full Name"><input type="text" id="stamp_date_' + s.id + '" maxlength="24" value="DOP: ' + todayStr + '"></div>'
+          : '';
+
+        row.innerHTML =
+          '<div class="slot-left"><div class="slot-icon" aria-hidden="true">' + s.icon + '</div><div class="slot-meta"><h3>' + s.name + '</h3><div class="slot-tip">' + s.tip + '</div>' +
+          '<div class="spec-pills"><span class="spec-pill kb-pill">⚖️ Range: ' + s.minKB + '–' + s.maxKB + ' KB</span><span class="spec-pill dim-pill">📐 Pixels: ' + s.width + ' × ' + s.height + ' px</span><span class="spec-pill' + (isPdf ? ' pdf-pill' : '') + '">📄 Format: .' + s.format + '</span></div>' +
+          '<div class="slot-custom-controls"><label for="target_kb_' + s.id + '">🎯 Target KB:</label><input type="number" id="target_kb_' + s.id + '" class="slot-kb-input" value="' + s.targetKB + '" min="' + s.minKB + '" max="' + s.maxKB + '" step="1"><span>KB</span>' +
+          '<select id="fit_mode_' + s.id + '" class="slot-fit-select" aria-label="Resize fit mode for ' + s.name + '"><option value="cover"' + (s.defaultFit === 'cover' ? ' selected' : '') + '>Center Crop (Full Frame, No Distortion)</option><option value="contain"' + (s.defaultFit === 'contain' ? ' selected' : '') + '>Smart Fit (Keep Full Document, No Crop)</option><option value="stretch">Exact Stretch (' + s.width + '×' + s.height + ')</option></select></div>' +
+          stampHtml + '</div></div>' +
+          '<div class="slot-right"><div class="slot-file-status"><img id="thumb_' + s.id + '" class="slot-thumb" src="" alt="Preview"><div class="slot-status-text"><strong id="fname_' + s.id + '">Not uploaded yet</strong><span id="fsize_' + s.id + '">' + waitHint + '</span></div></div>' +
+          '<button type="button" id="rot_' + s.id + '" class="btn-slot-icon" onclick="rotateSlot(\'' + s.id + '\')" title="Rotate 90° clockwise" aria-label="Rotate 90 degrees">↻</button>' +
+          '<button type="button" id="clear_' + s.id + '" class="btn-slot-clear" onclick="clearSlotFile(\'' + s.id + '\')" title="Remove file" aria-label="Remove file">✕</button>' +
+          '<label class="btn-slot-upload">' + uploadLabel + '<input type="file" id="inp_' + s.id + '" accept="' + acceptAttr + '" onchange="handleSlotFileInput(\'' + s.id + '\', this)"></label></div>';
+
+        container.appendChild(row);
+
+        const kbInput = $('target_kb_' + s.id);
+        kbInput.addEventListener('change', () => {
+          let v = parseFloat(kbInput.value);
+          if (!Number.isFinite(v)) v = s.targetKB;
+          if (v < s.minKB) { v = s.minKB; showToast('Minimum for ' + s.name + ' is ' + s.minKB + ' KB'); }
+          else if (v > s.maxKB) { v = s.maxKB; showToast('Maximum for ' + s.name + ' is ' + s.maxKB + ' KB'); }
+          kbInput.value = Math.round(v);
+        });
+
+        ['dragenter', 'dragover'].forEach(ev => row.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); row.classList.add('dragover'); }));
+        ['dragleave', 'drop'].forEach(ev => row.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); row.classList.remove('dragover'); }));
+        row.addEventListener('drop', e => {
+          const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (f) assignFileToSlot(s.id, f);
+        });
+      });
+
+      updateUploadCount();
+    }
+
+    async function renderPdfFirstPage(pdfFile, targetW, targetH) {
+      if (!win.pdfjsLib) throw new Error('PDF reader library is still loading. Please check your connection and try again.');
+      win.pdfjsLib.GlobalWorkerOptions.workerSrc = PDF_WORKER_URL;
+      const ab = await pdfFile.arrayBuffer();
+      const pdf = await win.pdfjsLib.getDocument({ data: ab, isEvalSupported: false }).promise;
+      const page = await pdf.getPage(1);
+      const baseVp = page.getViewport({ scale: 1 });
+      const scale = Math.min(3.0, Math.max(targetW / baseVp.width, targetH / baseVp.height, 1.5));
+      const vp = page.getViewport({ scale });
+      const canvas = doc.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(vp.width));
+      canvas.height = Math.max(1, Math.round(vp.height));
+      const ctx = canvas.getContext('2d', { alpha: false });
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      return canvas;
+    }
+
+    async function assignFileToSlot(slotId, file) {
+      hideStatus();
+      const slot = UPSC_SLOTS.find(s => s.id === slotId);
+      if (!slot || !file) return;
+      if (file.size > MAX_FILE_BYTES) { showStatus('"' + file.name + '" exceeds the 50 MB browser safety limit.', 'error'); return; }
+
+      const pdfOk = isValidPdf(file);
+      const imgOk = isValidImage(file);
+      if (slot.format === 'PDF') {
+        if (!pdfOk && !imgOk) { showStatus('Please upload a valid Image (JPG/PNG/WEBP) or PDF file for ' + slot.name + '.', 'error'); return; }
+      } else if (!imgOk) {
+        showStatus('Please upload a valid Image (JPG, PNG, or WEBP) for ' + slot.name + '.', 'error');
+        return;
+      }
+
+      if (slotThumbUrls[slotId]) { revokeUrl(slotThumbUrls[slotId]); delete slotThumbUrls[slotId]; }
+      uploadedFiles[slotId] = file;
+      slotRotations[slotId] = 0;
+
+      const th = $('thumb_' + slotId);
+      th.style.transform = 'rotate(0deg)';
+
+      if (pdfOk) {
+        try {
+          const pc = await renderPdfFirstPage(file, 160, 210);
+          th.src = pc.toDataURL('image/jpeg', 0.8);
+          th.style.display = 'block';
+          pc.width = 0; pc.height = 0;
+        } catch (_) {
+          th.style.display = 'none';
+          showStatus('Could not preview PDF (it may be password-protected or damaged). Please unlock it first.', 'warning');
+        }
+      } else {
+        const thumbUrl = URL.createObjectURL(file);
+        slotThumbUrls[slotId] = thumbUrl;
+        th.src = thumbUrl;
+        th.style.display = 'block';
+      }
+
+      $('row_' + slotId).classList.add('slot-uploaded');
+      $('rot_' + slotId).style.display = 'inline-block';
+      $('clear_' + slotId).style.display = 'inline-block';
+      $('fname_' + slotId).textContent = file.name;
+      $('fname_' + slotId).title = file.name;
+      $('fsize_' + slotId).textContent = 'Original: ' + formatBytes(file.size) + ' ✅';
+
+      updateUploadCount();
+      showToast('Loaded ' + file.name);
+    }
+
+    function handleSlotFileInput(slotId, inp) {
+      const f = inp.files && inp.files[0];
+      inp.value = '';
+      if (f) assignFileToSlot(slotId, f);
+    }
+
+    function rotateSlot(slotId) {
+      if (!uploadedFiles[slotId]) return;
+      slotRotations[slotId] = ((slotRotations[slotId] || 0) + 90) % 360;
+      const th = $('thumb_' + slotId);
+      if (th) th.style.transform = 'rotate(' + slotRotations[slotId] + 'deg)';
+      showToast('Rotated ' + slotRotations[slotId] + '°');
+    }
+
+    function clearSlotFile(slotId) {
+      const slot = UPSC_SLOTS.find(s => s.id === slotId);
+      delete uploadedFiles[slotId];
+      delete slotRotations[slotId];
+      if (slotThumbUrls[slotId]) { revokeUrl(slotThumbUrls[slotId]); delete slotThumbUrls[slotId]; }
+      const row = $('row_' + slotId); if (row) row.classList.remove('slot-uploaded');
+      const th = $('thumb_' + slotId); if (th) { th.src = ''; th.style.display = 'none'; th.style.transform = 'rotate(0deg)'; }
+      const rot = $('rot_' + slotId); if (rot) rot.style.display = 'none';
+      const clr = $('clear_' + slotId); if (clr) clr.style.display = 'none';
+      const fn = $('fname_' + slotId); if (fn) { fn.textContent = 'Not uploaded yet'; fn.title = ''; }
+      const fs = $('fsize_' + slotId); if (fs) fs.textContent = (slot && slot.format === 'PDF') ? 'Drag & drop JPG, PNG or PDF' : 'Drag & drop or select JPG/PNG';
+      const inp = $('inp_' + slotId); if (inp) inp.value = '';
+      updateUploadCount();
+    }
+
+    function resetAllSlots() {
+      hideStatus();
+      UPSC_SLOTS.forEach(s => {
+        clearSlotFile(s.id);
+        const kbInp = $('target_kb_' + s.id); if (kbInp) kbInp.value = s.targetKB;
+        const fitSel = $('fit_mode_' + s.id); if (fitSel) fitSel.value = s.defaultFit;
+        if (s.allowDateStamp) { const chk = $('stamp_chk_' + s.id); if (chk) chk.checked = false; }
+      });
+      revokeFormattedOutputs();
+      $('exam-results-panel').style.display = 'none';
+      $('exam-results-list').textContent = '';
+      showToast('All UPSC slots reset');
+    }
+
+    function loadImageFromFile(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          if (!img.naturalWidth || !img.naturalHeight) { reject(new Error('Image "' + file.name + '" has invalid dimensions.')); return; }
+          resolve(img);
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error('Could not decode "' + file.name + '". Please use a valid JPG, PNG, or WEBP image.'));
+        };
+        img.src = url;
+      });
+    }
+
+    function canvasToJpegBlob(canvas, quality) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+          if (blob) { resolve(blob); return; }
+          try {
+            const bstr = atob(canvas.toDataURL('image/jpeg', quality).split(',')[1]);
+            const arr = new Uint8Array(bstr.length);
+            for (let i = 0; i < bstr.length; i++) arr[i] = bstr.charCodeAt(i);
+            resolve(new Blob([arr], { type: 'image/jpeg' }));
+          } catch (_) {
+            reject(new Error('Failed to encode JPEG image.'));
+          }
+        }, 'image/jpeg', quality);
+      });
+    }
+
+    // Standards-compliant JPEG COM-marker (0xFF 0xFE) padding inserted BEFORE EOI (0xFF 0xD9)
+    async function padJpegToTargetBytes(jpegBlob, desiredBytes) {
+      const padNeeded = desiredBytes - jpegBlob.size;
+      if (padNeeded < 4) return jpegBlob;
+      const src = new Uint8Array(await jpegBlob.arrayBuffer());
+      let eoiIdx = src.length - 2;
+      while (eoiIdx >= 2 && !(src[eoiIdx] === 0xFF && src[eoiIdx + 1] === 0xD9)) eoiIdx--;
+      if (eoiIdx < 2) return jpegBlob;
+
+      const parts = [src.subarray(0, eoiIdx)];
+      let remaining = padNeeded;
+      while (remaining >= 4) {
+        let chunkTotal = Math.min(65535, remaining);
+        if (remaining - chunkTotal > 0 && remaining - chunkTotal < 4) chunkTotal = remaining - 4;
+        const segLen = chunkTotal - 2;
+        const seg = new Uint8Array(chunkTotal);
+        seg[0] = 0xFF; seg[1] = 0xFE;
+        seg[2] = (segLen >> 8) & 0xFF; seg[3] = segLen & 0xFF;
+        seg.fill(0x20, 4);
+        parts.push(seg);
+        remaining -= chunkTotal;
+      }
+      parts.push(src.subarray(eoiIdx));
+      return new Blob(parts, { type: 'image/jpeg' });
+    }
+
+    // Valid ASCII comment padding appended after %%EOF (preserves PDF xref byte offsets cleanly)
+    function padPdfToTargetBytes(pdfBlob, desiredBytes) {
+      const padNeeded = desiredBytes - pdfBlob.size;
+      if (padNeeded < 4) return pdfBlob;
+      const buf = new Uint8Array(padNeeded);
+      buf[0] = 0x0A; // \n
+      buf[1] = 0x25; // %
+      buf.fill(0x20, 2, padNeeded - 1);
+      buf[padNeeded - 1] = 0x0A; // \n
+      return new Blob([pdfBlob, buf], { type: 'application/pdf' });
+    }
+
+    async function formatSlotDocument(slot, file, rotDeg) {
+      let rawSrc = null, rawW = 0, rawH = 0, pdfSrcCanvas = null;
+      if (isValidPdf(file)) {
+        pdfSrcCanvas = await renderPdfFirstPage(file, slot.width, slot.height);
+        rawSrc = pdfSrcCanvas;
+        rawW = pdfSrcCanvas.width;
+        rawH = pdfSrcCanvas.height;
+      } else {
+        const img = await loadImageFromFile(file);
+        rawSrc = img;
+        rawW = img.naturalWidth;
+        rawH = img.naturalHeight;
+      }
+
+      let srcEl = rawSrc, sw = rawW, sh = rawH, rotCanvas = null;
+      if (rotDeg && rotDeg % 360 !== 0) {
+        const swap = (rotDeg === 90 || rotDeg === 270);
+        rotCanvas = doc.createElement('canvas');
+        rotCanvas.width = swap ? sh : sw;
+        rotCanvas.height = swap ? sw : sh;
+        const rctx = rotCanvas.getContext('2d', { alpha: false });
+        rctx.fillStyle = '#FFFFFF';
+        rctx.fillRect(0, 0, rotCanvas.width, rotCanvas.height);
+        rctx.translate(rotCanvas.width / 2, rotCanvas.height / 2);
+        rctx.rotate((rotDeg * Math.PI) / 180);
+        rctx.drawImage(rawSrc, -sw / 2, -sh / 2, sw, sh);
+        srcEl = rotCanvas; sw = rotCanvas.width; sh = rotCanvas.height;
+      }
+
+      const kbInput = $('target_kb_' + slot.id);
+      let targetKB = kbInput ? parseFloat(kbInput.value) : slot.targetKB;
+      if (!Number.isFinite(targetKB)) targetKB = slot.targetKB;
+      targetKB = Math.max(slot.minKB, Math.min(slot.maxKB, targetKB));
+      if (kbInput) kbInput.value = Math.round(targetKB);
+
+      const fitSel = $('fit_mode_' + slot.id);
+      const fitMode = fitSel ? fitSel.value : slot.defaultFit;
+      const minBytes = Math.ceil(slot.minKB * 1024);
+      const maxSafeBytes = Math.floor((slot.maxKB - 0.5) * 1024);
+      const targetBytes = Math.max(minBytes + 512, Math.min(maxSafeBytes, Math.floor(targetKB * 1024)));
+
+      const canvas = doc.createElement('canvas');
+      canvas.width = slot.width;
+      canvas.height = slot.height;
+      const ctx = canvas.getContext('2d', { alpha: false });
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, slot.width, slot.height);
+
+      let stampChecked = false, stampName = '', stampDate = '', stripH = 0;
+      if (slot.allowDateStamp) {
+        const chk = $('stamp_chk_' + slot.id);
+        if (chk && chk.checked) {
+          stampName = ($('stamp_name_' + slot.id).value || '').trim();
+          stampDate = ($('stamp_date_' + slot.id).value || '').trim();
+          if (stampName || stampDate) {
+            stampChecked = true;
+            stripH = Math.max(64, Math.floor(slot.height * 0.16));
+          }
+        }
+      }
+
+      const drawW = slot.width, drawH = slot.height - stripH;
+      if (fitMode === 'cover') {
+        const scale = Math.max(drawW / sw, drawH / sh);
+        const dw = sw * scale, dh = sh * scale;
+        ctx.save();
+        ctx.beginPath(); ctx.rect(0, 0, drawW, drawH); ctx.clip();
+        ctx.drawImage(srcEl, (drawW - dw) / 2, (drawH - dh) / 2, dw, dh);
+        ctx.restore();
+      } else if (fitMode === 'contain') {
+        const scale = Math.min(drawW / sw, drawH / sh);
+        const dw = sw * scale, dh = sh * scale;
+        ctx.drawImage(srcEl, (drawW - dw) / 2, (drawH - dh) / 2, dw, dh);
+      } else {
+        ctx.drawImage(srcEl, 0, 0, drawW, drawH);
+      }
+
+      if (stampChecked) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, drawH, slot.width, stripH);
+        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(1, drawH + 1, slot.width - 2, stripH - 2);
+        ctx.fillStyle = '#000000';
+        ctx.textAlign = 'center';
+        const fs = Math.max(18, Math.floor(stripH * 0.34));
+        ctx.font = 'bold ' + fs + 'px Arial, sans-serif';
+        if (stampName && stampDate) {
+          ctx.fillText(stampName.toUpperCase(), slot.width / 2, drawH + fs + 7, slot.width - 20);
+          ctx.fillText(stampDate.toUpperCase(), slot.width / 2, slot.height - 10, slot.width - 20);
+        } else {
+          ctx.fillText((stampName || stampDate).toUpperCase(), slot.width / 2, drawH + (stripH / 2) + (fs / 3), slot.width - 20);
+        }
+      }
+
+      if (rotCanvas) { rotCanvas.width = 0; rotCanvas.height = 0; }
+      if (pdfSrcCanvas) { pdfSrcCanvas.width = 0; pdfSrcCanvas.height = 0; }
+
+      if (slot.format === 'PDF') {
+        if (!win.jspdf || typeof win.jspdf.jsPDF !== 'function') {
+          canvas.width = 0; canvas.height = 0;
+          throw new Error('PDF export library is still loading. Please check your connection and try again.');
+        }
+        const { jsPDF } = win.jspdf;
+        const ptW = Math.max(1, slot.width * 0.75);
+        const ptH = Math.max(1, slot.height * 0.75);
+        const orient = ptW > ptH ? 'l' : 'p';
+
+        let bestPdf = null, lq = 0.14, hq = 0.94;
+        for (let i = 0; i < 7; i++) {
+          const mq = (lq + hq) / 2;
+          const pdf = new jsPDF({ orientation: orient, unit: 'pt', format: [ptW, ptH], compress: true });
+          pdf.addImage(canvas.toDataURL('image/jpeg', mq), 'JPEG', 0, 0, ptW, ptH, undefined, 'FAST');
+          const trial = pdf.output('blob');
+          if (trial.size <= targetBytes) { bestPdf = trial; lq = mq; } else { hq = mq; }
+        }
+        if (!bestPdf) {
+          const pdf = new jsPDF({ orientation: orient, unit: 'pt', format: [ptW, ptH], compress: true });
+          pdf.addImage(canvas.toDataURL('image/jpeg', 0.12), 'JPEG', 0, 0, ptW, ptH, undefined, 'FAST');
+          bestPdf = pdf.output('blob');
+        }
+
+        const previewDataUrl = canvas.toDataURL('image/jpeg', 0.68);
+        canvas.width = 0; canvas.height = 0;
+
+        if (bestPdf.size < minBytes) bestPdf = padPdfToTargetBytes(bestPdf, Math.min(maxSafeBytes, minBytes + 2048));
+        else if (bestPdf.size < targetBytes) bestPdf = padPdfToTargetBytes(bestPdf, targetBytes);
+
+        return {
+          slotName: slot.name,
+          format: 'PDF',
+          dimensions: slot.width + ' × ' + slot.height + ' px (A4 PDF)',
+          allowedRange: slot.minKB + '–' + slot.maxKB + ' KB',
+          fileName: slot.outFileBase + '.pdf',
+          originalSize: file.size,
+          newSize: bestPdf.size,
+          previewUrl: previewDataUrl,
+          blobUrl: URL.createObjectURL(bestPdf)
+        };
+      }
+
+      let bestBlob = await canvasToJpegBlob(canvas, 0.98);
+      if (bestBlob.size > targetBytes) {
+        let low = 0.05, high = 0.98;
+        let candidate = await canvasToJpegBlob(canvas, low);
+        for (let i = 0; i < 9; i++) {
+          const mid = (low + high) / 2;
+          const trial = await canvasToJpegBlob(canvas, mid);
+          if (trial.size <= targetBytes) { candidate = trial; low = mid; } else { high = mid; }
+        }
+        bestBlob = candidate;
+      }
+
+      canvas.width = 0; canvas.height = 0;
+      if (bestBlob.size < targetBytes) bestBlob = await padJpegToTargetBytes(bestBlob, targetBytes);
+      else if (bestBlob.size < minBytes) bestBlob = await padJpegToTargetBytes(bestBlob, minBytes + 1024);
+
+      const blobUrl = URL.createObjectURL(bestBlob);
+      return {
+        slotName: slot.name,
+        format: 'JPG',
+        dimensions: slot.width + ' × ' + slot.height + ' px',
+        allowedRange: slot.minKB + '–' + slot.maxKB + ' KB',
+        fileName: slot.outFileBase + '.jpg',
+        originalSize: file.size,
+        newSize: bestBlob.size,
+        previewUrl: blobUrl,
+        blobUrl: blobUrl
+      };
+    }
+
+    async function processAllExamDocuments() {
+      hideStatus();
+      if (Object.keys(uploadedFiles).length === 0) {
+        showStatus('Please upload at least one UPSC document (Photo, Signature, or Photo ID) first.', 'warning');
+        return;
+      }
+      const btn = $('processAllExamBtn'), origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '⏳ Formatting UPSC Documents...';
+      try {
+        const nextOutputs = [];
+        for (let i = 0; i < UPSC_SLOTS.length; i++) {
+          const s = UPSC_SLOTS[i];
+          if (uploadedFiles[s.id]) nextOutputs.push(await formatSlotDocument(s, uploadedFiles[s.id], slotRotations[s.id] || 0));
+        }
+        revokeFormattedOutputs();
+        formattedOutputs = nextOutputs;
+        renderFormattedResults();
+        showToast('✅ Formatted ' + formattedOutputs.length + ' UPSC Document' + (formattedOutputs.length > 1 ? 's' : '') + '!');
+      } catch (err) {
+        console.error(err);
+        showStatus(err && err.message ? err.message : 'Could not format the uploaded file(s).', 'error');
+      } finally {
+        btn.textContent = origText;
+        btn.disabled = false;
+      }
+    }
+
+    function renderFormattedResults() {
+      const panel = $('exam-results-panel'), list = $('exam-results-list');
+      list.textContent = '';
+      panel.style.display = 'block';
+
+      formattedOutputs.forEach((it, idx) => {
+        const card = doc.createElement('div');
+        card.className = 'result-card';
+
+        const info = doc.createElement('div');
+        info.className = 'result-info';
+
+        const img = doc.createElement('img');
+        img.src = it.previewUrl;
+        img.alt = 'Formatted preview of ' + it.slotName;
+
+        const meta = doc.createElement('div');
+        const titleEl = doc.createElement('strong');
+        titleEl.style.cssText = 'font-size:14px;display:block;color:var(--text-dark);margin-bottom:2px;';
+        titleEl.appendChild(doc.createTextNode((idx + 1) + '. ' + it.slotName + ' → '));
+        const fnSpan = doc.createElement('span');
+        fnSpan.style.color = 'var(--accent)';
+        fnSpan.textContent = it.fileName;
+        titleEl.appendChild(fnSpan);
+
+        const details = doc.createElement('span');
+        details.style.cssText = 'font-size:12px;color:var(--text-muted);line-height:1.45;display:block;';
+        details.appendChild(doc.createTextNode('Original: '));
+        const bOrig = doc.createElement('b'); bOrig.textContent = formatBytes(it.originalSize);
+        details.appendChild(bOrig);
+        details.appendChild(doc.createTextNode(' → Final Exact Size: '));
+        const bNew = doc.createElement('b'); bNew.style.cssText = 'color:#059669;font-size:13px;'; bNew.textContent = formatBytes(it.newSize);
+        details.appendChild(bNew);
+        details.appendChild(doc.createTextNode(' | Allowed: ' + it.allowedRange + ' | Size: ' + it.dimensions));
+
+        meta.appendChild(titleEl);
+        meta.appendChild(details);
+        info.appendChild(img);
+        info.appendChild(meta);
+
+        const dl = doc.createElement('a');
+        dl.href = it.blobUrl;
+        dl.download = it.fileName;
+        dl.className = 'btn-download';
+        dl.textContent = '⬇ Download ' + it.format;
+
+        card.appendChild(info);
+        card.appendChild(dl);
+        list.appendChild(card);
+      });
+
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function downloadAllDirect() {
+      if (formattedOutputs.length === 0) return;
+      formattedOutputs.forEach((it, idx) => {
+        setTimeout(() => {
+          const a = doc.createElement('a');
+          a.href = it.blobUrl;
+          a.download = it.fileName;
+          doc.body.appendChild(a);
+          a.click();
+          doc.body.removeChild(a);
+        }, idx * 350);
+      });
+      showToast('⬇ Downloading ' + formattedOutputs.length + ' file' + (formattedOutputs.length > 1 ? 's' : '') + '!');
+    }
+
+    const LEGAL_DOCS = {
+      privacy: '<h4>🔒 100% Zero-Server Privacy &amp; Cookie Policy</h4><p>Unlike online tools that upload your personal photos, signatures, or Aadhaar/PAN ID cards to remote servers, <strong>OptiFile processes 100% of your files locally inside your browser\'s memory (HTML5 Canvas &amp; client-side PDF libraries).</strong></p><ul><li><strong>Zero File Uploads:</strong> Your documents never leave your phone or computer.</li><li><strong>Open-Source Client-Side Libraries:</strong> PDF.js and jsPDF are loaded from cdnjs.cloudflare.com for the Photo ID Card PDF slot; your files are never transmitted there.</li><li><strong>Instant Memory Cleanup:</strong> Temporary preview and download URLs are cleared automatically when you reset or close the tab.</li></ul>',
+      what_we_provide: '<h4>🚀 About OptiFile UPSC &amp; State PSC Resizer</h4><p>OptiFile (<strong>https://optifile.online</strong>) is a free, client-side utility suite built for Indian exam aspirants:</p><ul><li><strong>Dedicated UPSC &amp; State PSC Suite:</strong> Pre-configured square pixel dimensions (550×550 px photo, 400×400 px signature), Center Crop / Smart Fit options, 90° scan rotation, Name &amp; Date photo strip, and exact-KB JPG &amp; Photo ID PDF formatting.</li><li><strong>Companion Suites:</strong> Dedicated pages for SBI &amp; IBPS Banking, SSC &amp; Railway RRB, NTA NEET/JEE/CUET, KB Manager, Image Tools, PDF Tools, Typing Speed Lab, and Age Calculator.</li></ul>',
+      rules: '<h4>⚖️ Platform Rules &amp; Fair Usage Guidelines</h4><ul><li><strong>100% Document Ownership:</strong> You retain full ownership of every photo, signature, and ID card you format on OptiFile.</li><li><strong>Authentic Document Responsibility:</strong> Candidates are solely responsible for ensuring that documents uploaded to UPSC or State PSC portals are genuine and comply with the latest official examination notification.</li></ul>',
+      terms: '<h4>📄 Terms &amp; Conditions of Service</h4><p>OptiFile is an independent utility tool and is not affiliated with, endorsed by, or connected to UPSC, any State PSC, SBI, IBPS, SSC, RRB, NTA, or any government body.</p><p>This tool is provided "as-is" without warranties of any kind. Always inspect your formatted JPG/PDF files and verify exact pixel, KB, and Name &amp; Date rules in your exam\'s official notification before submitting.</p>',
+      copyright: '<h4>©️ Copyright &amp; Intellectual Property Notice</h4><p><strong>© 2026 OptiFile UtilityHub. All Rights Reserved.</strong> The OptiFile brand identity, custom SVG logo, UI layout, and client-side formatting engine belong to OptiFile UtilityHub.</p><p><strong>Open-Source Libraries Used:</strong> PDF.js by Mozilla (Apache License 2.0) and jsPDF (MIT License), loaded via cdnjs.cloudflare.com for client-side PDF processing. Interface icons are custom inline SVGs.</p><p>All examination and organization names (UPSC, State PSC, SBI, IBPS, SSC, RRB, NTA) are trademarks of their respective owners and are referenced solely to indicate document format compatibility.</p>',
+      contact: '<h4>📬 Contact &amp; Feedback</h4><p>Spotted a bug or updated UPSC / State PSC notification requirement? Email us at: <a href="mailto:optifile.onlinesupport@gmail.com">optifile.onlinesupport@gmail.com</a>.</p><p>Please do not email personal photos, signatures, or ID cards — all formatting runs privately on your own device.</p>'
+    };
+
+    function switchLegalTab(k) {
+      const key = LEGAL_DOCS[k] ? k : 'privacy';
+      ['privacy', 'what_we_provide', 'rules', 'terms', 'copyright', 'contact'].forEach(t => {
+        const el = $('ltab_' + t);
+        if (el) el.className = 'legal-tab-pill ' + (t === key ? 'active' : '');
+      });
+      $('legalModalContent').innerHTML = LEGAL_DOCS[key];
+    }
+
+    function openLegalModal(k) {
+      switchLegalTab(k || 'privacy');
+      $('legalModal').style.display = 'flex';
+      doc.body.style.overflow = 'hidden';
+    }
+
+    function closeLegalModal() {
+      $('legalModal').style.display = 'none';
+      doc.body.style.overflow = '';
+    }
+
+    doc.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && $('legalModal').style.display === 'flex') closeLegalModal();
+    });
+
+    win.addEventListener('beforeunload', () => {
+      Object.keys(slotThumbUrls).forEach(k => revokeUrl(slotThumbUrls[k]));
+      revokeFormattedOutputs();
+    });
+
+    doc.addEventListener('DOMContentLoaded', renderSlots);
+
+    Object.assign(win, {
+      hideStatus,
+      handleSlotFileInput,
+      rotateSlot,
+      clearSlotFile,
+      resetAllSlots,
+      processAllExamDocuments,
+      downloadAllDirect,
+      openLegalModal,
+      closeLegalModal,
+      switchLegalTab
+    });
+  })(window, document);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>SSC &amp; RRB Typing Test Simulator (CGL, CHSL, NTPC) | OptiFile</title>
+
+  <!-- SEO Meta Tags -->
+  <meta id="metaDesc" name="description" content="Free browser-based English typing test simulator for SSC CGL, CHSL (LDC/JSA/DEO), and Railway RRB NTPC. Practice with real-time Net WPM, word-level accuracy, and mistake review.">
+  <meta name="author" content="Rajveer Singh">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="application-name" content="OptiFile UtilityHub">
+  <meta name="copyright" content="Copyright (c) 2026 OptiFile UtilityHub. All Rights Reserved.">
+  <link rel="canonical" href="https://optifile.online/typing-test-simulator">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="shortcut icon" type="image/png" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+
+  <!-- Open Graph & Twitter Card -->
+  <meta property="og:title" content="SSC &amp; RRB Typing Test Simulator | OptiFile">
+  <meta property="og:description" content="English typing practice for SSC CGL, CHSL, and Railway RRB with live Net WPM speed meter, word-by-word error analysis, and instant scorecard.">
+  <meta property="og:url" content="https://optifile.online/typing-test-simulator">
+  <meta property="og:site_name" content="OptiFile">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://optifile.online/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SSC &amp; RRB Typing Test Simulator | OptiFile">
+  <meta name="twitter:description" content="Practice for SSC CGL, CHSL &amp; RRB typing tests with real-time Net WPM feedback and word-level accuracy tracking.">
+  <meta name="twitter:image" content="https://optifile.online/logo.png">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "OptiFile Typing Speed Lab",
+    "url": "https://optifile.online/typing-test-simulator",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "description": "Independent browser-based English typing test simulator for SSC CGL, CHSL (LDC/JSA/DEO), and Railway RRB NTPC practice with word-level evaluation and live Net WPM feedback."
+  }
+  </script>
+
+  <script defer src="/optifile-shield.js"></script>
+
+  <style>
+    :root{--font-sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--bg-base:#F8FAFC;--surface:#FFFFFF;--navy:#0F172A;--slate-800:#1E293B;--slate-600:#475569;--slate-500:#64748B;--slate-300:#CBD5E1;--slate-200:#E2E8F0;--slate-100:#F1F5F9;--accent:#1E40AF;--accent-hover:#1E3A8A;--accent-soft:#EFF6FF;--teal:#0D9488;--success:#15803D;--success-soft:#F0FDF4;--danger:#B91C1C;--danger-soft:#FEF2F2}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-sans);background-color:var(--bg-base);background-image:radial-gradient(circle at 12% 8%,rgba(30,64,175,0.05),transparent 36%),radial-gradient(circle at 88% 12%,rgba(13,148,136,0.05),transparent 34%);color:var(--navy);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    header{background:rgba(255,255,255,0.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--slate-200);padding:12px 4%;display:flex;justify-content:space-between;align-items:center;gap:14px;position:sticky;top:0;z-index:50;flex-wrap:wrap}
+    .header-left{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
+    .brand-logo-img{width:38px;height:38px;border-radius:9px;object-fit:contain;display:block}
+    .brand-text-wrap{display:flex;flex-direction:column}
+    .brand-main-name{font-weight:900;font-size:19px;color:var(--navy);letter-spacing:-0.6px;line-height:1.05}
+    .brand-main-name span{color:var(--teal)}
+    .brand-sub-tag{font-size:9px;font-weight:800;letter-spacing:1.4px;color:var(--slate-500);text-transform:uppercase;margin-top:2px}
+    .header-center nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .nav-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none;color:var(--slate-800);background:var(--slate-100);border:1px solid var(--slate-200);transition:background 0.15s,border-color 0.15s,color 0.15s;white-space:nowrap}
+    .nav-pill svg{width:14px;height:14px;flex-shrink:0}
+    .nav-pill:hover{background:#E2E8F0;border-color:var(--slate-300);color:var(--navy)}
+    .nav-pill.active{background:var(--navy);color:#FFFFFF;border-color:var(--navy)}
+    .header-right{display:flex;align-items:center;flex-shrink:0}
+    .zero-signup-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;color:#0F766E;background:#F0FDFA;border:1px solid #99F6E4;white-space:nowrap}
+    .zero-signup-pill svg{width:14px;height:14px}
+    .secure-banner{background:#0F172A;color:#CBD5E1;text-align:center;padding:7px 14px;font-size:11.5px;font-weight:600;letter-spacing:0.2px}
+    .secure-banner strong{color:#5EEAD4}
+    .container{max-width:980px;margin:28px auto 10px;padding:0 18px;width:100%;flex-grow:1}
+    #setup-card{background:var(--surface);border:1px solid var(--slate-200);border-radius:14px;padding:32px;box-shadow:0 1px 3px rgba(15,23,42,0.04),0 10px 28px rgba(15,23,42,0.04);max-width:820px;margin:0 auto}
+    .setup-header{border-bottom:1px solid var(--slate-200);padding-bottom:18px;margin-bottom:24px;text-align:left}
+    .badge-formal{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--accent);background:var(--accent-soft);border:1px solid #BFDBFE;padding:4px 10px;border-radius:6px;margin-bottom:10px}
+    .page-title{font-size:24px;font-weight:800;color:var(--navy);letter-spacing:-0.4px;margin-bottom:6px;line-height:1.25}
+    .page-subtitle{font-size:13.5px;color:var(--slate-600);line-height:1.55}
+    .setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+    .setup-group{text-align:left}
+    .setup-group-full{grid-column:1 / -1}
+    .setup-label{display:block;font-size:11.5px;font-weight:700;color:var(--slate-600);margin-bottom:7px;text-transform:uppercase;letter-spacing:0.5px}
+    .setup-select{width:100%;padding:12px 38px 12px 14px;border:1px solid var(--slate-300);border-radius:8px;font-size:13.5px;font-weight:600;font-family:var(--font-sans);color:var(--navy);background-color:var(--surface);outline:none;cursor:pointer;transition:border-color 0.15s,box-shadow 0.15s;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");background-repeat:no-repeat;background-position:right 12px center;background-size:16px}
+    .setup-select:hover{border-color:var(--slate-500)}
+    .setup-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(30,64,175,0.12)}
+    .source-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+    .source-btn{padding:12px 14px;border-radius:8px;font-size:13.5px;font-weight:700;font-family:var(--font-sans);border:1.5px solid var(--slate-300);background:var(--surface);color:var(--slate-600);cursor:pointer;transition:all 0.15s ease;display:flex;align-items:center;justify-content:center;gap:8px}
+    .source-btn:hover{border-color:var(--slate-500);color:var(--navy);background:var(--bg-base)}
+    .source-btn.active{background:var(--navy);color:#FFFFFF;border-color:var(--navy)}
+    #custom-passage-wrap{display:none}
+    #custom-text-box{width:100%;height:135px;padding:14px;border:1px solid var(--slate-300);border-radius:8px;font-size:14px;font-family:var(--font-sans);color:var(--navy);background:var(--surface);resize:vertical;outline:none;line-height:1.6}
+    #custom-text-box:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(30,64,175,0.12)}
+    .inline-error{display:none;margin-top:8px;padding:9px 12px;border-radius:6px;background:var(--danger-soft);border:1px solid #FECACA;color:var(--danger);font-size:12.5px;font-weight:600}
+    .privacy-note{margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--slate-100);border:1px solid var(--slate-200);font-size:12px;color:var(--slate-600);line-height:1.55;text-align:left}
+    .mobile-note{display:none;margin-bottom:16px;padding:9px 13px;border-radius:8px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;font-size:12px;font-weight:500;text-align:left;line-height:1.45}
+    @media (pointer:coarse){.mobile-note{display:block}}
+    .btn-start{background:var(--accent);color:#FFFFFF;border:none;width:100%;padding:15px 20px;border-radius:9px;font-size:15px;font-weight:700;font-family:var(--font-sans);cursor:pointer;transition:background 0.15s,transform 0.1s;letter-spacing:0.2px}
+    .btn-start:hover{background:var(--accent-hover)}
+    .btn-start:active{transform:scale(0.995)}
+    #history-box{display:none;margin-top:24px;padding-top:18px;border-top:1px solid var(--slate-200);text-align:left}
+    .history-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
+    .history-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--slate-600)}
+    .btn-clear-hist{background:none;border:none;font-size:11.5px;font-weight:600;font-family:var(--font-sans);color:var(--slate-500);cursor:pointer;text-decoration:underline}
+    .btn-clear-hist:hover{color:var(--danger)}
+    .history-list{display:flex;flex-direction:column;gap:8px}
+    .history-item{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;background:var(--bg-base);border:1px solid var(--slate-200);border-radius:8px;font-size:12.5px}
+    .hist-meta{color:var(--slate-500)}
+    .hist-badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:4px}
+    .hist-pass{background:var(--success-soft);color:var(--success);border:1px solid #BBF7D0}
+    .hist-fail{background:var(--danger-soft);color:var(--danger);border:1px solid #FECACA}
+    .hist-practice{background:var(--accent-soft);color:var(--accent);border:1px solid #BFDBFE}
+    #exam-interface{display:none;background:var(--surface);border:1px solid var(--slate-300);border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(15,23,42,0.07)}
+    .exam-header{background:var(--navy);color:#FFFFFF;padding:12px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+    .exam-brand{font-size:14px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .exam-mode-tag{font-size:11px;font-weight:600;background:rgba(255,255,255,0.14);padding:3px 9px;border-radius:4px;color:#E2E8F0}
+    .timer-box{font-size:19px;font-weight:700;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);padding:5px 16px;border-radius:6px;font-family:var(--font-mono);letter-spacing:1px}
+    .timer-warning{background:var(--danger);border-color:#FCA5A5}
+    .exam-body{padding:20px 22px;background:var(--bg-base)}
+    .typing-hud{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+    .hud-label{font-size:12px;font-weight:700;color:var(--slate-600);text-transform:uppercase;letter-spacing:0.4px}
+    .wpm-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-family:var(--font-mono);font-size:13px;font-weight:700;border:1.5px solid var(--slate-300);background:var(--surface);color:var(--slate-600);transition:all 0.2s ease}
+    .wpm-pill .dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex-shrink:0}
+    .wpm-pill.speed-slow{background:var(--danger-soft);color:var(--danger);border-color:#FCA5A5}
+    .wpm-pill.speed-target{background:var(--success-soft);color:var(--success);border-color:#86EFAC}
+    .wpm-pill.speed-fast{background:var(--accent-soft);color:var(--accent);border-color:#93C5FD}
+    .passage-container{background:var(--surface);border:1px solid var(--slate-300);border-radius:8px;padding:18px 20px;height:225px;overflow-y:auto;font-family:var(--font-mono);font-size:17px;line-height:1.75;word-spacing:normal;letter-spacing:normal;white-space:normal;color:var(--slate-800);margin-bottom:16px;user-select:none;-webkit-user-select:none;text-align:left;position:relative}
+    .word{display:inline;white-space:nowrap}
+    .char{color:var(--slate-800)}
+    .char.correct{color:var(--success);background-color:#DCFCE7;border-radius:2px}
+    .char.incorrect{color:var(--danger);background-color:#FEE2E2;border-radius:2px;text-decoration:underline}
+    .char.active{background-color:#DBEAFE;color:var(--accent-hover);border-bottom:2px solid var(--accent)}
+    .real-exam-mode .char.correct{color:var(--slate-800);background-color:transparent}
+    .real-exam-mode .char.incorrect{color:var(--slate-800);background-color:transparent;text-decoration:none}
+    .real-exam-mode .char.active{background-color:var(--slate-200);color:var(--navy);border-bottom:none}
+    .input-wrapper{position:relative}
+    #type-input{width:100%;height:165px;padding:16px 20px;font-family:var(--font-mono);font-size:17px;line-height:1.75;word-spacing:normal;letter-spacing:normal;border:1.5px solid var(--slate-300);border-radius:8px;background:var(--surface);color:var(--navy);resize:none;outline:none;transition:border-color 0.15s,box-shadow 0.15s}
+    #type-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(30,64,175,0.12)}
+    .exam-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding-top:14px;margin-top:14px;border-top:1px solid var(--slate-200)}
+    .live-stats{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--slate-600)}
+    .stat-val{color:var(--navy);font-weight:800;font-family:var(--font-mono);font-size:14.5px;margin-left:4px}
+    .exam-btns{display:flex;gap:10px;flex-wrap:wrap}
+    .btn-cancel{background:var(--surface);color:var(--slate-600);border:1px solid var(--slate-300);padding:10px 18px;border-radius:8px;font-weight:600;font-size:13.5px;font-family:var(--font-sans);cursor:pointer}
+    .btn-cancel:hover{background:var(--slate-100);color:var(--navy)}
+    .btn-submit{background:var(--navy);color:#FFFFFF;border:none;padding:10px 22px;border-radius:8px;font-weight:700;font-size:13.5px;font-family:var(--font-sans);cursor:pointer;transition:background 0.15s}
+    .btn-submit:hover{background:#000000}
+    #result-screen{display:none;background:var(--surface);border:1px solid var(--slate-200);border-radius:14px;padding:34px;box-shadow:0 4px 20px rgba(15,23,42,0.05);text-align:center;max-width:880px;margin:0 auto}
+    .qualify-banner{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:800;margin-bottom:14px;letter-spacing:0.3px}
+    .qualify-banner.qualified{background:var(--success-soft);color:var(--success);border:1px solid #86EFAC}
+    .qualify-banner.not-qualified{background:var(--danger-soft);color:var(--danger);border:1px solid #FCA5A5}
+    .qualify-banner.neutral{background:var(--accent-soft);color:var(--accent);border:1px solid #BFDBFE}
+    .result-header{font-size:24px;font-weight:800;color:var(--navy);margin-bottom:6px;letter-spacing:-0.4px}
+    .result-sub{font-size:13.5px;color:var(--slate-500);margin-bottom:24px}
+    .score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+    .score-card{background:var(--bg-base);border:1px solid var(--slate-200);padding:18px 14px;border-radius:10px}
+    .score-card.primary{background:var(--accent-soft);border-color:#BFDBFE}
+    .score-card.primary .score-val{color:var(--accent)}
+    .score-card.success{background:var(--success-soft);border-color:#BBF7D0}
+    .score-card.success .score-val{color:var(--success)}
+    .score-label{font-size:11px;font-weight:700;color:var(--slate-500);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;display:block}
+    .score-val{font-size:30px;font-weight:800;color:var(--navy);font-family:var(--font-mono);line-height:1.15}
+    .score-desc{font-size:11.5px;color:var(--slate-500);margin-top:5px;display:block}
+    .mistake-breakdown{background:var(--slate-100);border:1px solid var(--slate-200);border-radius:10px;padding:14px 18px;display:flex;justify-content:space-around;flex-wrap:wrap;gap:14px;margin-bottom:24px}
+    .mistake-item{font-size:13px;font-weight:600;color:var(--slate-600)}
+    .mistake-item span{font-size:16px;font-weight:800;margin-left:6px;color:var(--navy);font-family:var(--font-mono)}
+    .mistake-item.err-highlight span{color:var(--danger)}
+    .review-section{text-align:left;margin-bottom:26px;border:1px solid var(--slate-200);border-radius:10px;overflow:hidden}
+    .review-header{background:var(--slate-100);padding:10px 16px;font-size:12.5px;font-weight:700;color:var(--navy);border-bottom:1px solid var(--slate-200);display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .review-list{max-height:190px;overflow-y:auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;background:var(--surface)}
+    .mismatch-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:6px;background:var(--danger-soft);border:1px solid #FECACA;font-family:var(--font-mono);font-size:12.5px}
+    .mismatch-more{display:inline-flex;align-items:center;padding:5px 11px;border-radius:6px;background:var(--slate-100);border:1px solid var(--slate-300);color:var(--slate-600);font-size:12px;font-weight:700}
+    .mismatch-typed{color:var(--danger);text-decoration:line-through;font-weight:700}
+    .mismatch-expected{color:var(--success);font-weight:700}
+    .result-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .btn-restart{background:var(--navy);color:#FFFFFF;padding:12px 24px;border-radius:8px;font-weight:700;font-size:14px;font-family:var(--font-sans);cursor:pointer;border:none}
+    .btn-restart:hover{background:#000000}
+    .btn-share{background:var(--surface);color:var(--navy);border:1px solid var(--slate-300);padding:12px 22px;border-radius:8px;font-weight:700;font-size:14px;font-family:var(--font-sans);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background 0.15s,border-color 0.15s}
+    .btn-share:hover{background:var(--slate-100);border-color:var(--slate-500)}
+    .info-section{max-width:820px;margin:34px auto 0;background:var(--surface);border:1px solid var(--slate-200);border-radius:14px;padding:28px 32px;text-align:left}
+    .info-section h2{font-size:18px;font-weight:800;color:var(--navy);margin-bottom:10px}
+    .info-section p{font-size:13.5px;color:var(--slate-600);line-height:1.6;margin-bottom:16px}
+    .table-wrap{width:100%;overflow-x:auto;margin-bottom:20px;border-radius:8px;border:1px solid var(--slate-200)}
+    .exam-table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+    .exam-table th,.exam-table td{border-bottom:1px solid var(--slate-200);border-right:1px solid var(--slate-200);padding:10px 12px;text-align:left}
+    .exam-table tr:last-child td{border-bottom:none}
+    .exam-table th:last-child,.exam-table td:last-child{border-right:none}
+    .exam-table th{background:var(--slate-100);font-weight:700;color:var(--navy)}
+    .faq-item{margin-bottom:14px}
+    .faq-item:last-child{margin-bottom:0}
+    .faq-item h3{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px}
+    .faq-item p{margin-bottom:0;font-size:13px}
+    .mega-footer{margin-top:48px;background:#0F172A;color:#CBD5E1;padding:46px 5% 28px;border-top:1px solid #1E293B}
+    .mega-footer-container{max-width:1200px;margin:0 auto}
+    .mega-footer-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;padding-bottom:32px;border-bottom:1px solid #1E293B}
+    .footer-col h5{font-size:11px;font-weight:800;letter-spacing:1px;color:#94A3B8;text-transform:uppercase;margin-bottom:14px}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+    .footer-col a{color:#CBD5E1;text-decoration:none;font-size:13px;transition:color 0.15s}
+    .footer-col a:hover{color:#5EEAD4}
+    .mega-footer-bottom{padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+    .lang-selector-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;border:1px solid #334155;background:#1E293B;color:#E2E8F0;font-size:12.5px;font-weight:600}
+    #legalModal{display:none;position:fixed;inset:0;background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);z-index:200;align-items:center;justify-content:center;padding:18px}
+    #legalModal.open{display:flex}
+    .legal-modal-card{background:#FFFFFF;border-radius:16px;width:100%;max-width:720px;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(15,23,42,0.35)}
+    .legal-modal-header{background:#0F172A;color:#FFFFFF;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .legal-modal-tabs{display:flex;gap:6px;padding:12px 16px;background:#F1F5F9;border-bottom:1px solid #E2E8F0;overflow-x:auto;flex-shrink:0}
+    .legal-tab-pill{border:1px solid #CBD5E1;background:#FFFFFF;color:#334155;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;font-family:var(--font-sans);cursor:pointer;white-space:nowrap}
+    .legal-tab-pill.active{background:#0F172A;color:#FFFFFF;border-color:#0F172A}
+    .legal-modal-body{padding:22px;overflow-y:auto;font-size:13.5px;line-height:1.65;color:#334155}
+    .legal-tab-pane{display:none}
+    .legal-tab-pane.active{display:block}
+    .legal-tab-pane h3{font-size:16px;font-weight:800;color:#0F172A;margin-bottom:10px}
+    .legal-tab-pane p{margin-bottom:11px}
+    .legal-tab-pane ul{margin:0 0 12px 18px}
+    .legal-tab-pane li{margin-bottom:6px}
+    .toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:#FFFFFF;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:600;display:none;z-index:999;box-shadow:0 8px 20px rgba(15,23,42,0.24)}
+    @media (max-width:960px){.mega-footer-grid{grid-template-columns:repeat(2,1fr)}.header-right{display:none}}
+    @media (max-width:640px){header{padding:10px 4%}.header-center{width:100%;order:3}.header-center nav{overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}.setup-grid{grid-template-columns:1fr}#setup-card,#result-screen,.info-section{padding:22px 18px}.score-grid{grid-template-columns:1fr 1fr}.passage-container,#type-input{font-size:15px;padding:14px}.exam-body{padding:14px}.mega-footer-grid{grid-template-columns:1fr}.mega-footer-bottom{text-align:left}.mega-footer-bottom>div:last-child{text-align:left!important}}
+  </style>
+</head>
+<body>
+
+  <!-- Hidden SVG Fallback Logo Symbol -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <defs>
+      <linearGradient id="uh-grad-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0284C7"/>
+        <stop offset="100%" stop-color="#1E40AF"/>
+      </linearGradient>
+      <linearGradient id="uh-grad-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0D9488"/>
+        <stop offset="100%" stop-color="#0284C7"/>
+      </linearGradient>
+      <symbol id="utilityhub-logo" viewBox="0 0 120 120">
+        <path d="M22 18 L48 18 L60 30 L60 80 L22 65 Z" fill="#FFFFFF" stroke="url(#uh-grad-blue)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M46 18 L46 31 L60 31" fill="none" stroke="#0284C7" stroke-width="4" stroke-linejoin="round"/>
+        <polyline points="29,36 33,40 40,32" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="45" y1="36" x2="54" y2="36" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round"/>
+        <polyline points="29,49 33,53 40,45" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="45" y1="49" x2="54" y2="49" stroke="#0D9488" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="68" y="18" width="30" height="26" rx="4" fill="#FFFFFF" stroke="url(#uh-grad-cyan)" stroke-width="4.5"/>
+        <circle cx="89" cy="26" r="3" fill="#F59E0B"/>
+        <path d="M71 41 L79 31 L86 38 L91 34 L96 41 Z" fill="#0D9488"/>
+        <path d="M20 55 C20 92, 55 104, 78 78 C90 65, 96 52, 96 45" fill="none" stroke="url(#uh-grad-blue)" stroke-width="10" stroke-linecap="round"/>
+        <path d="M30 68 C45 96, 86 92, 86 45" fill="none" stroke="url(#uh-grad-cyan)" stroke-width="8" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header>
+    <a href="/" class="header-left">
+      <img src="/logo.png" alt="OptiFile Logo" class="brand-logo-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='logo.png';}else{this.style.display='none';document.getElementById('svgHeaderLogo').style.display='block';}">
+      <svg id="svgHeaderLogo" class="brand-logo-img" style="display:none;" viewBox="0 0 120 120" aria-hidden="true">
+        <use href="#utilityhub-logo"></use>
+      </svg>
+      <div class="brand-text-wrap">
+        <div class="brand-main-name">OPTI<span>FILE</span></div>
+        <div class="brand-sub-tag">UTILITYHUB SUITE</div>
+      </div>
+    </a>
+
+    <div class="header-center">
+      <nav aria-label="Primary Navigation">
+        <a href="/" class="nav-pill">← HOME</a>
+        <a href="/compress-image-to-50kb" class="nav-pill">🎛️ KB MANAGER</a>
+        <a href="/image-tools" class="nav-pill"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg> IMG TOOLS</a>
+        <a href="/pdf-tools" class="nav-pill"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg> PDF TOOLS</a>
+        <a href="/typing-test-simulator" class="nav-pill active" aria-current="page">⌨️ TYPING LAB</a>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <div class="zero-signup-pill"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg> No Sign-Up • 100% Free</div>
+    </div>
+  </header>
+
+  <div class="secure-banner">
+    <strong>100% Client-Side Processing</strong> • Your Typed Text &amp; Custom Passages Never Leave Your Device
+  </div>
+
+  <main class="container">
+
+    <!-- SETUP VIEW -->
+    <section id="setup-card" aria-label="Typing Test Setup">
+      <div class="setup-header">
+        <span class="badge-formal">SSC CGL • CHSL (LDC/JSA/DEO) • Railway RRB</span>
+        <h1 class="page-title">Exam-Pattern Typing Test Simulator</h1>
+        <p class="page-subtitle">Word-level accuracy evaluation, live color-coded Net WPM speed meter, and continuous auto-looping passages for full-duration exam drills.</p>
+      </div>
+
+      <div class="mobile-note">
+        Tip: Real SSC and RRB typing tests require a physical keyboard. Connect an OTG or Bluetooth keyboard for exam-accurate practice.
+      </div>
+
+      <div class="setup-grid">
+        <div class="setup-group">
+          <label class="setup-label" for="presetSelect">1. Exam Standard &amp; Duration</label>
+          <select id="presetSelect" class="setup-select">
+            <option value="ssc_cgl_15">SSC CGL / CHSL DEO — 15 Mins (Target: 27 WPM)</option>
+            <option value="ssc_chsl_10">SSC CHSL LDC / JSA — 10 Mins (Target: 35 WPM)</option>
+            <option value="rrb_ntpc_10">Railway RRB NTPC — 10 Mins (Target: 30 WPM)</option>
+            <option value="practice_5">Standard Practice — 5 Mins (No Target)</option>
+            <option value="sprint_1">Quick Warmup Sprint — 1 Min (No Target)</option>
+          </select>
+        </div>
+
+        <div class="setup-group">
+          <label class="setup-label" for="modeSelect">2. Display Mode</label>
+          <select id="modeSelect" class="setup-select">
+            <option value="practice">Practice Mode (Live Error Highlight)</option>
+            <option value="real">Strict Exam Mode (No Error Colors)</option>
+          </select>
+        </div>
+
+        <div class="setup-group setup-group-full">
+          <label class="setup-label" for="passageSelect">3. Choose Passage Source</label>
+          <div class="source-btn-row">
+            <button type="button" class="source-btn active" id="btn-preuploaded" onclick="selectPassageMode('preuploaded')">Pre-Uploaded Passages</button>
+            <button type="button" class="source-btn" id="btn-paste" onclick="selectPassageMode('paste')">Paste Your Passage</button>
+          </div>
+
+          <div id="preuploaded-passage-wrap">
+            <select id="passageSelect" class="setup-select"></select>
+          </div>
+
+          <div id="custom-passage-wrap">
+            <textarea id="custom-text-box" placeholder="Paste your own paragraph or mock test passage here (minimum 30 characters)..."></textarea>
+            <div id="custom-inline-error" class="inline-error">Please paste a passage of at least 30 characters before starting.</div>
+            <div class="privacy-note">
+              <strong>Privacy Note:</strong> Your pasted passage stays strictly in your browser's temporary memory during the test and is automatically wiped when you start a new test or leave the page. Nothing is uploaded to any server.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-start" onclick="startTest()">Start Typing Test</button>
+
+      <!-- Local Attempt History -->
+      <div id="history-box">
+        <div class="history-header">
+          <span class="history-title">Recent Attempts (Saved Locally on This Device)</span>
+          <button type="button" class="btn-clear-hist" onclick="clearHistory()">Clear History</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- EXAM INTERFACE -->
+    <section id="exam-interface" aria-label="Active Typing Test">
+      <div class="exam-header">
+        <div class="exam-brand">
+          <span>OptiFile Typing Lab</span>
+          <span class="exam-mode-tag" id="activePresetBadge">SSC CGL / DEO • Target 27 WPM</span>
+          <span class="exam-mode-tag" id="activeModeBadge">Practice Mode</span>
+        </div>
+        <div class="timer-box" id="timer">15:00</div>
+      </div>
+
+      <div class="exam-body">
+        <div class="typing-hud">
+          <span class="hud-label">Source Passage (Loops automatically if completed before timer ends)</span>
+          <div id="live-wpm-pill" class="wpm-pill">
+            <span class="dot"></span>
+            <span id="live-wpm-status">0 Net WPM • Ready</span>
+          </div>
+        </div>
+
+        <div id="passageDisplay" class="passage-container"></div>
+
+        <div class="input-wrapper">
+          <textarea id="type-input" placeholder="Click here and start typing. The countdown timer begins automatically on your first keystroke..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+        </div>
+
+        <div class="exam-footer">
+          <div class="live-stats">
+            <div>Net WPM:<span id="live-nwpm" class="stat-val">0</span></div>
+            <div>Gross WPM:<span id="live-gwpm" class="stat-val">0</span></div>
+            <div>Word Accuracy:<span id="live-acc" class="stat-val">100%</span></div>
+            <div>Wrong Words:<span id="live-err" class="stat-val">0</span></div>
+          </div>
+          <div class="exam-btns">
+            <button type="button" class="btn-cancel" onclick="cancelTest()">Cancel</button>
+            <button type="button" class="btn-submit" onclick="submitTest()">Submit &amp; View Result</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="result-screen" aria-label="Typing Test Scorecard">
+      <div id="qualify-banner" class="qualify-banner qualified">QUALIFIED • Target Met</div>
+      <h2 class="result-header">Typing Assessment Scorecard</h2>
+      <p class="result-sub" id="result-criteria-sub">Evaluated on standard 5-keystrokes = 1 word rule with word-level error comparison.</p>
+
+      <div class="score-grid">
+        <div class="score-card primary">
+          <span class="score-label">Net Speed (WPM)</span>
+          <div id="res-nwpm" class="score-val">0</div>
+          <span class="score-desc" id="res-target-desc">Target: 27 WPM</span>
+        </div>
+        <div class="score-card success">
+          <span class="score-label">Word Accuracy</span>
+          <div id="res-acc" class="score-val">0.0%</div>
+          <span class="score-desc">Correct words ratio</span>
+        </div>
+        <div class="score-card">
+          <span class="score-label">Gross Speed (WPM)</span>
+          <div id="res-gwpm" class="score-val">0</div>
+          <span class="score-desc">Raw keystrokes / 5 / min</span>
+        </div>
+        <div class="score-card">
+          <span class="score-label">Keystrokes Typed</span>
+          <div id="res-keys" class="score-val">0</div>
+          <span class="score-desc">Total characters entered</span>
+        </div>
+        <div class="score-card">
+          <span class="score-label">Time Taken</span>
+          <div id="res-time" class="score-val">00:00</div>
+          <span class="score-desc">Minutes : Seconds</span>
+        </div>
+        <div class="score-card">
+          <span class="score-label">Backspaces</span>
+          <div id="res-bs" class="score-val">0</div>
+          <span class="score-desc">Corrections made</span>
+        </div>
+      </div>
+
+      <div class="mistake-breakdown">
+        <div class="mistake-item">Words Typed:<span id="res-words-typed">0</span></div>
+        <div class="mistake-item">Correct Words:<span id="res-correct-words">0</span></div>
+        <div class="mistake-item err-highlight">Wrong / Skipped Words:<span id="res-err-total">0</span></div>
+      </div>
+
+      <!-- Word-level Mismatch Review -->
+      <div class="review-section">
+        <div class="review-header">
+          <span>Mistake Breakdown (Typed vs. Expected)</span>
+          <span id="review-count-label">0 mistakes</span>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn-restart" onclick="resetTest()">Take Another Test</button>
+        <button type="button" id="copyScoreBtn" class="btn-share" onclick="copyScore()">📋 Copy Score</button>
+      </div>
+    </section>
+
+    <!-- Exam Reference Guide & FAQ -->
+    <section class="info-section" aria-label="Exam Typing Standards and Guide">
+      <h2>SSC &amp; Railway RRB English Typing Skill Test Standards</h2>
+      <p>Both SSC and RRB compute English typing speed using the standard 5-keystrokes = 1 word convention. This simulator is an independent practice tool — always verify your specific post's latest official commission notification before exam day, as error tolerance varies by category and post.</p>
+
+      <div class="table-wrap">
+        <table class="exam-table">
+          <thead>
+            <tr>
+              <th>Exam / Post</th>
+              <th>Duration</th>
+              <th>Minimum English Speed</th>
+              <th>Typical Benchmark</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SSC CGL / CHSL (DEO)</td>
+              <td>15 Minutes</td>
+              <td>27 WPM (~2,000 keystrokes)</td>
+              <td>90%–95% Accuracy</td>
+            </tr>
+            <tr>
+              <td>SSC CHSL (LDC / JSA)</td>
+              <td>10 Minutes</td>
+              <td>35 WPM (1,750 keystrokes)</td>
+              <td>90%–93% Accuracy</td>
+            </tr>
+            <tr>
+              <td>Railway RRB NTPC</td>
+              <td>10 Minutes</td>
+              <td>30 WPM (min. 300 words)</td>
+              <td>95% Accuracy</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="faq-item">
+        <h3>How does word-level accuracy work in this simulator?</h3>
+        <p>Instead of penalizing the entire remaining passage for a single skipped or extra word, a sequence-aligned word comparator matches each typed word against the source passage so every single mistake is counted once and listed in your scorecard review.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What happens if I finish the passage before the timer ends?</h3>
+        <p>As you approach the end of the passage before time runs out, the simulator automatically appends a fresh cycle of the passage so your 10- or 15-minute test never cuts short prematurely.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Standard OptiFile 5-Column Mega Footer -->
+  <footer class="mega-footer">
+    <div class="mega-footer-container">
+      <div class="mega-footer-grid">
+        <div class="footer-col">
+          <h5>PRODUCT &amp; KB TOOLS</h5>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/typing-test-simulator">Typing Speed Lab</a></li>
+            <li><a href="/age-calculator">Age Eligibility Calculator</a></li>
+            <li><a href="/compress-image-to-50kb">Compress Image to 50KB</a></li>
+            <li><a href="/increase-image-size-in-kb">Increase Image Size in KB</a></li>
+            <li><a href="/pdf-tools">PDF Tools Suite</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>1-CLICK EXAM FORM SUITES</h5>
+          <ul>
+            <li><a href="/sbi-ibps-photo-signature-resizer">SBI &amp; IBPS Banking Exam Form</a></li>
+            <li><a href="/ssc-photo-resizer-with-name-date">SSC &amp; Railway RRB Exam Form</a></li>
+            <li><a href="/upsc-photo-resizer-550x550">UPSC &amp; State PSC Exam Form</a></li>
+            <li><a href="/nta-neet-jee-photo-resizer">NTA NEET / JEE / CUET Form</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>RESOURCES</h5>
+          <ul>
+            <li><a href="/fast-formatter">Fast Text Formatter</a></li>
+            <li><a href="/word-counter">Word &amp; Char Counter</a></li>
+            <li><a href="/case-converter">Case Converter</a></li>
+            <li><a href="/image-tools">Image Utility Suite</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>LEGAL &amp; PRIVACY</h5>
+          <ul>
+            <li><a href="#" onclick="openLegalModal('privacy');return false;">Privacy &amp; Zero-Upload Policy</a></li>
+            <li><a href="#" onclick="openLegalModal('terms');return false;">Terms &amp; Conditions</a></li>
+            <li><a href="#" onclick="openLegalModal('rules');return false;">Fair Usage Guidelines</a></li>
+            <li><a href="#" onclick="openLegalModal('copyright');return false;">Copyright Notice</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>COMPANY</h5>
+          <ul>
+            <li><a href="#" onclick="openLegalModal('what_we_provide');return false;">About OptiFile</a></li>
+            <li><a href="#" onclick="openLegalModal('contact');return false;">Contact &amp; Feedback</a></li>
+            <li><a href="#" onclick="openLegalModal('privacy');return false;">Client-Side Architecture</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mega-footer-bottom">
+        <div class="lang-selector-btn">🌐 English (India)</div>
+        <div style="display:flex;flex-direction:column;gap:6px;text-align:right;">
+          <div style="font-size:13px;color:#94A3B8;font-weight:600;">
+            © OptiFile UtilityHub 2026 — All Rights Reserved • Built for Indian Exam Aspirants
+          </div>
+          <div style="font-size:11.5px;color:#64748B;max-width:560px;line-height:1.5;">Independent utility tool. Not affiliated with SBI, IBPS, SSC, RRB, UPSC, NTA, or any government body. Always verify requirements on your exam's official notification.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Legal & Privacy Modal -->
+  <div id="legalModal" onclick="if(event.target===this)closeLegalModal()" role="dialog" aria-modal="true" aria-label="OptiFile Legal and Privacy Center">
+    <div class="legal-modal-card">
+      <div class="legal-modal-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="/logo.png" alt="OptiFile Logo" width="28" height="28" style="object-fit:contain;border-radius:6px;" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='logo.png';}else{this.style.display='none';document.getElementById('svgModalLogo').style.display='block';}">
+          <svg id="svgModalLogo" width="28" height="28" style="display:none;" viewBox="0 0 120 120" aria-hidden="true"><use href="#utilityhub-logo"></use></svg>
+          <strong style="font-size:15.5px;">OptiFile UtilityHub — Legal &amp; Privacy Center</strong>
+        </div>
+        <button type="button" onclick="closeLegalModal()" aria-label="Close modal" style="background:transparent;border:1px solid #475569;color:white;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:800;">✕</button>
+      </div>
+      <div class="legal-modal-tabs">
+        <button type="button" class="legal-tab-pill active" id="ltab_privacy" onclick="switchLegalTab('privacy')">🔒 Privacy</button>
+        <button type="button" class="legal-tab-pill" id="ltab_what_we_provide" onclick="switchLegalTab('what_we_provide')">🚀 About</button>
+        <button type="button" class="legal-tab-pill" id="ltab_rules" onclick="switchLegalTab('rules')">⚖️ Fair Usage</button>
+        <button type="button" class="legal-tab-pill" id="ltab_terms" onclick="switchLegalTab('terms')">📄 Terms</button>
+        <button type="button" class="legal-tab-pill" id="ltab_copyright" onclick="switchLegalTab('copyright')">©️ Copyright</button>
+        <button type="button" class="legal-tab-pill" id="ltab_contact" onclick="switchLegalTab('contact')">✉️ Contact</button>
+      </div>
+      <div class="legal-modal-body">
+        <div id="lpane_privacy" class="legal-tab-pane active">
+          <h3>Privacy &amp; Zero-Upload Architecture</h3>
+          <p>OptiFile Typing Speed Lab runs 100% locally inside your web browser. Keystrokes, custom passages, and score calculations are never transmitted to any server.</p>
+          <ul>
+            <li><strong>Zero Server Uploads:</strong> All timing, word alignment, and scoring happen inside local browser memory.</li>
+            <li><strong>Custom Passage Auto-Wipe:</strong> Any passage you paste is cleared from memory when you start a new test, cancel, or close the page.</li>
+            <li><strong>Local History Only:</strong> Your last 5 attempts are stored solely in your own browser's <code>localStorage</code> and can be cleared anytime with one click.</li>
+          </ul>
+        </div>
+        <div id="lpane_what_we_provide" class="legal-tab-pane">
+          <h3>About OptiFile UtilityHub</h3>
+          <p>OptiFile UtilityHub is an independent, free suite of browser-based utilities built for students and Indian competitive exam aspirants — including typing practice, image KB sizing, PDF utilities, age eligibility checks, and text tools.</p>
+          <p>We focus on fast, clutter-free, privacy-respecting tools with zero account sign-ups.</p>
+        </div>
+        <div id="lpane_rules" class="legal-tab-pane">
+          <h3>Fair Usage Guidelines</h3>
+          <p>This typing simulator is intended for genuine personal skill practice and educational preparation. Please avoid automated scraping, unauthorized mirroring, or misrepresenting OptiFile as an official government testing portal.</p>
+        </div>
+        <div id="lpane_terms" class="legal-tab-pane">
+          <h3>Terms &amp; Conditions</h3>
+          <p>OptiFile is provided "as is" for practice and utility purposes without warranty. Speed targets and accuracy thresholds shown in presets are general reference benchmarks and may change across exam notifications.</p>
+          <p>Always verify the exact typing rules, keystroke requirements, and error tolerances published in your official exam notification.</p>
+        </div>
+        <div id="lpane_copyright" class="legal-tab-pane">
+          <h3>Copyright &amp; Open-Source Attribution</h3>
+          <p>© 2026 OptiFile UtilityHub (Rajveer Singh). All original source code, practice passages, layout, and branding belong to OptiFile UtilityHub.</p>
+          <p>Navigation outline icons are adapted from Heroicons (MIT License). All 20 built-in practice passages are original compositions created for typing practice.</p>
+        </div>
+        <div id="lpane_contact" class="legal-tab-pane">
+          <h3>Contact &amp; Feedback</h3>
+          <p>Found a bug, want a new exam preset, or have feedback to improve OptiFile? Reach out directly:</p>
+          <p><strong>Support Email:</strong> <a href="mailto:optifile.onlinesupport@gmail.com" style="color:#1E40AF;font-weight:700;">optifile.onlinesupport@gmail.com</a></p>
+          <p style="font-size:12.5px;color:#64748B;">Please include your device/browser details if reporting a display or keyboard issue.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Timer started!</div>
+
+  <script>
+  (function() {
+    'use strict';
+
+    const host = window.location.hostname || "";
+    if (typeof window.OPTIFILE_CONFIG === "undefined" &&
+        !["optifile.online", "www.optifile.online", "localhost", "127.0.0.1", ""].includes(host) &&
+        !host.endsWith(".vercel.app")) {
+      document.body.innerHTML = "";
+      throw new Error("Protected by OptiFile.online");
+    }
+
+    const EXAM_PRESETS = {
+      ssc_cgl_15: {
+        label: "SSC CGL / CHSL DEO (15m • 27 WPM)",
+        badge: "SSC CGL / DEO • Target 27 WPM",
+        minutes: 15,
+        targetWpm: 27,
+        minAccuracy: 90
+      },
+      ssc_chsl_10: {
+        label: "SSC CHSL LDC / JSA (10m • 35 WPM)",
+        badge: "SSC CHSL LDC/JSA • Target 35 WPM",
+        minutes: 10,
+        targetWpm: 35,
+        minAccuracy: 90
+      },
+      rrb_ntpc_10: {
+        label: "Railway RRB NTPC (10m • 30 WPM)",
+        badge: "Railway RRB NTPC • Target 30 WPM",
+        minutes: 10,
+        targetWpm: 30,
+        minAccuracy: 95
+      },
+      practice_5: {
+        label: "Standard Practice (5m • No Target)",
+        badge: "Standard Practice (5m)",
+        minutes: 5,
+        targetWpm: 0,
+        minAccuracy: 0
+      },
+      sprint_1: {
+        label: "Quick Warmup Sprint (1m • No Target)",
+        badge: "1-Min Warmup Sprint",
+        minutes: 1,
+        targetWpm: 0,
+        minAccuracy: 0
+      }
+    };
+
+    const BASE_PASSAGES = [
+      {
+        title: "Passage 1: Economic Growth, Productivity & Global Trade",
+        text: "Economic growth is fundamentally driven by the continuous improvement of productivity and the optimal allocation of resources within a dynamic market structure. In recent decades, the rapid integration of global supply chains has enabled developing nations to participate more actively in international trade, thereby raising household living standards across diverse regions. However, economic globalization also brings structural challenges, including shifts in domestic employment patterns and uneven distribution of gains across sectors. To support steady expansion over time, policymakers focus on sound fiscal discipline, reliable public infrastructure, skill development, and transparent regulatory frameworks that encourage productive domestic and cross-border investment. When institutions remain predictable and responsive, workforce skills align more closely with emerging industries, allowing communities to adapt smoothly to technological change while maintaining broad economic stability and long-term resilience."
+      },
+      {
+        title: "Passage 2: Artificial Intelligence, Automation & Data Governance",
+        text: "The rapid adoption of artificial intelligence and data-driven software tools is reshaping workflow efficiency across administration, logistics, healthcare support, and digital services. Automated systems can process large volumes of information quickly, assist with pattern detection, and reduce repetitive manual tasks in routine operations. At the same time, deploying algorithmic tools at scale raises important questions around data privacy, cybersecurity, model bias, and human accountability. Institutions using automated recommendations must maintain clear human oversight, protect personal records, and document how decisions are verified. Balanced governance ensures that technical innovation improves public service delivery and workplace productivity without undermining individual rights, data security, or institutional trust."
+      },
+      {
+        title: "Passage 3: Railway Infrastructure, Freight & Passenger Mobility",
+        text: "Large rail networks form a vital backbone for national connectivity by moving millions of commuters each day alongside essential freight such as grain, coal, cement, and manufactured goods. Efficient rail corridors lower transport costs for industries and link agricultural producers with distant urban markets. Ongoing upgrades in track maintenance, route electrification, station facilities, and modern signaling systems help improve punctuality, safety, and passenger comfort. As urban centers expand and trade volumes grow, coordinated planning between rail operations, regional transit, and logistics hubs supports smoother movement of people and goods across regions while keeping long-distance travel accessible and dependable."
+      },
+      {
+        title: "Passage 4: Climate Patterns, Energy Transition & Resource Stewardship",
+        text: "Changing climate patterns, shifting rainfall cycles, and rising average temperatures affect agriculture, water availability, coastal settlements, and energy demand across many regions. Addressing these pressures requires practical steps such as expanding cleaner power generation, improving industrial and household energy efficiency, and managing forests, soil, and water resources responsibly. Cities and rural communities alike benefit when infrastructure is planned to handle heat stress and extreme weather events. Long-term progress depends on steady technical adoption, sensible land management, and coordinated action across public agencies, businesses, and local communities."
+      },
+      {
+        title: "Passage 5: Industrialization, Urban Growth & Labor Standards",
+        text: "The transition from predominantly agrarian work to mechanized production and urban manufacturing reshaped how societies organize work, trade, and city life. Factories and transport links drew workers toward growing towns, creating new jobs and expanding output while also testing housing, sanitation, and workplace safety. Over time, clearer labor rules, public health measures, and technical training helped balance industrial growth with worker welfare. That historical experience shows why rapid economic expansion works best when supported by safe working conditions, skill building, and orderly civic infrastructure."
+      },
+      {
+        title: "Passage 6: Constitutional Framework, Rule of Law & Public Institutions",
+        text: "A stable democratic system relies on clear constitutional rules, separation of powers, independent courts, and accountable public administration. Written laws define the rights and duties of citizens while setting boundaries for executive and legislative authority. Through judicial review and statutory interpretation, courts resolve disputes, protect fundamental freedoms, and ensure that administrative actions follow fair procedure. Public confidence grows when institutions operate transparently, respect legal precedent, and deliver timely remedies so that every citizen and organization is treated equally under the law."
+      },
+      {
+        title: "Passage 7: Digital Public Infrastructure & Citizen Services",
+        text: "Expanding digital connectivity and online public portals has changed how citizens access banking, identity services, educational resources, and administrative records. Reliable broadband, secure payment rails, and straightforward digital workflows reduce paperwork delays and travel costs, especially for residents in smaller towns and rural areas. For digital services to remain inclusive, interfaces must stay simple, accessible, and supported by practical digital literacy. Strong data protection and reliable uptime ensure that convenience and speed go hand in hand with safety and user trust."
+      },
+      {
+        title: "Passage 8: Integrated Urban Transit & Commuter Efficiency",
+        text: "Daily commuting in growing cities depends on coordinated transit options including bus networks, suburban rail, metro lines, and safe pedestrian walkways. When public transport is frequent, affordable, and well connected to residential neighborhoods and workplaces, fewer private vehicles are needed on crowded roads. This reduces peak-hour congestion, saves commuting time, and lowers local emissions. Thoughtful urban transit planning treats mobility as a shared public utility that supports economic activity and everyday convenience for students, office workers, and families alike."
+      },
+      {
+        title: "Passage 9: Education, Analytical Skills & Lifelong Learning",
+        text: "Quality education equips learners with foundational literacy, quantitative reasoning, clear written expression, and the habit of independent inquiry. Beyond exam preparation, strong learning environments encourage careful reading, structured problem-solving, and adaptability as tools and job roles evolve. Accessible schools, colleges, and vocational programs widen opportunity and help build a capable workforce. Continuous learning throughout adulthood enables individuals to update technical skills, evaluate information critically, and contribute meaningfully to their communities and workplaces."
+      },
+      {
+        title: "Passage 10: Preventive Health, Nutrition & Daily Recovery",
+        text: "Sustained physical stamina and mental focus depend on consistent daily habits rather than occasional bursts of effort. Regular physical activity, balanced meals with adequate protein and micronutrients, hydration, and sufficient sleep all support concentration and long-term well-being. Long hours at a desk or screen also call for good posture, brief movement breaks, and eye care. Maintaining a steady routine helps students and professionals stay alert during demanding study schedules and timed assessments without burning out."
+      },
+      {
+        title: "Passage 11: Banking, Capital Allocation & Market Regulation",
+        text: "Banks and financial markets connect savers with households and businesses that need credit for housing, farming, equipment, and expansion. Smooth payment settlement and prudent lending help keep commerce moving across the economy. Because excessive risk-taking can create instability, clear prudential rules, disclosure standards, and market supervision are essential to safeguard depositors and maintain orderly trading. Sound financial institutions paired with informed borrowers support sustainable enterprise growth and household financial security."
+      },
+      {
+        title: "Passage 12: Software Reliability, Ethics & Public Accountability",
+        text: "As software systems support critical tasks in finance, record-keeping, communication, and public administration, reliability and ethical design become essential engineering standards. Bugs, poor validation, or biased training data can cause real harm when automated workflows run without proper checks. Teams build trustworthy software by testing edge cases, keeping audit logs, protecting user privacy, and ensuring clear human responsibility for high-impact outcomes. Technology serves society best when speed and automation are matched with care and accountability."
+      },
+      {
+        title: "Passage 13: Space Science, Satellites & Earth Observation",
+        text: "Space programs deliver practical everyday benefits far beyond launch milestones by operating communication satellites, navigation aids, and earth observation sensors. Satellite imagery and atmospheric data support weather forecasting, crop monitoring, disaster alerts, resource mapping, and remote connectivity. Cost-conscious engineering and indigenous capability building allow space agencies to sustain complex missions while supporting domestic research and industrial suppliers. Over time, these capabilities strengthen national preparedness and provide valuable scientific data for agriculture, environment, and infrastructure planning."
+      },
+      {
+        title: "Passage 14: Agriculture, Irrigation & Rural Livelihoods",
+        text: "Farming and allied rural activities support millions of livelihoods while supplying food grains, pulses, oilseeds, horticulture produce, and raw materials for industry. Crop yields depend heavily on soil health, timely water access, weather conditions, quality seeds, and fair market linkages. Practical improvements in micro-irrigation, storage facilities, crop diversification, and advisory services help reduce post-harvest losses and stabilize farm incomes. Stronger rural infrastructure connects farmers more directly with buyers and supports resilient food systems."
+      },
+      {
+        title: "Passage 15: Accuracy, Rhythm & Exam Typing Discipline",
+        text: "In timed typing tests, steady rhythm and accurate keystrokes matter far more than frantic bursts followed by frequent errors and backspaces. Keeping eyes on the source passage, positioning fingers lightly on the home row, and pacing each sentence evenly helps build reliable speed. When a mistake happens, correcting it calmly without losing focus prevents small slips from breaking your flow. Regular practice under realistic timers builds the calm composure needed on exam day."
+      },
+      {
+        title: "Passage 16: Information Security, Cloud Systems & Cyber Hygiene",
+        text: "Modern organizations and individuals rely on connected networks and cloud platforms to store files, run applications, and collaborate remotely. That convenience increases exposure to phishing, malware, credential theft, and unauthorized access if basic security practices are ignored. Strong passwords, multi-factor authentication, timely software updates, and regular backups greatly reduce common risks. Good cyber hygiene is a shared habit that protects personal accounts, institutional data, and uninterrupted digital operations."
+      },
+      {
+        title: "Passage 17: Sustainable Resource Use & Circular Practices",
+        text: "Sustainable development aims to meet current economic and social needs while keeping natural resources productive for future generations. Practical circular approaches emphasize durable product design, repairability, material recovery, waste reduction, and efficient use of raw materials and water. Businesses, municipalities, and households all play a part by cutting unnecessary waste and choosing resource-efficient processes. Treating materials carefully lowers long-term costs and reduces pressure on local ecosystems."
+      },
+      {
+        title: "Passage 18: Public Information, Media Literacy & Civic Dialogue",
+        text: "Healthy public debate depends on accurate information, clear reasoning, and room for differing viewpoints conducted with basic civic respect. Digital platforms allow news and opinions to spread rapidly, but unverified claims and sensational posts can easily mislead readers. Checking primary sources, reading full context before sharing, and distinguishing facts from opinion strengthen media literacy. Informed citizens and responsible editors help sustain constructive public discussion."
+      },
+      {
+        title: "Passage 19: Fiscal Balance, Inflation & Economic Policy",
+        text: "Economic policymakers track inflation, employment, tax revenues, public spending, and trade balances to guide steady growth and price stability. When prices rise too fast, household purchasing power is squeezed, whereas overly tight policy can slow hiring and investment. Careful coordination between budget priorities, interest rates, and supply-side measures helps keep macro conditions balanced. Clear data and consistent policy rules give businesses and households greater certainty when planning ahead."
+      },
+      {
+        title: "Passage 20: Heritage Conservation, Archives & Public Memory",
+        text: "Historic buildings, manuscripts, museum collections, and local traditions preserve a community's record of craft, architecture, and social history. Without regular maintenance, climate protection, and careful documentation, fragile materials can deteriorate from moisture, pollution, wear, or neglect. Archives, libraries, and conservation specialists protect these records for research, education, and public appreciation. Caring for cultural heritage keeps historical lessons accessible while connecting past achievements with present civic life."
+      }
+    ];
+
+    const HISTORY_KEY = "optifile_typing_history_v1";
+
+    let passageSourceMode = 'preuploaded';
+    let timerInterval = null;
+    let totalTime = 0;
+    let timeRemaining = 0;
+    let hasStarted = false;
+    let startTimestamp = null;
+    let currentBaseText = "";
+    let originalText = "";
+    let cachedExpectedWords = [];
+    let bsCount = 0;
+    let isRealMode = false;
+    let activePresetKey = "ssc_cgl_15";
+    let activePassageTitle = "";
+    let lastScoreSummary = "";
+
+    let charSpans = [];
+    let prevTypedLength = 0;
+    let lastCompletedText = null;
+    let lastEvalResult = null;
+
+    const setupCard = document.getElementById('setup-card');
+    const examInterface = document.getElementById('exam-interface');
+    const resultScreen = document.getElementById('result-screen');
+    const presetSelect = document.getElementById('presetSelect');
+    const passageSelect = document.getElementById('passageSelect');
+    const customTextBox = document.getElementById('custom-text-box');
+    const customInlineError = document.getElementById('custom-inline-error');
+    const passageDisplay = document.getElementById('passageDisplay');
+    const typeInput = document.getElementById('type-input');
+    const timerDisplay = document.getElementById('timer');
+
+    function initPassagesDropdown() {
+      passageSelect.textContent = "";
+      BASE_PASSAGES.forEach((item, idx) => {
+        const words = item.text.trim().split(/\s+/).length;
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${item.title} (~${words} words / ${item.text.length} chars)`;
+        passageSelect.appendChild(opt);
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = 'none'; }, 2600);
+    }
+
+    function selectPassageMode(mode) {
+      passageSourceMode = mode;
+      const btnPre = document.getElementById('btn-preuploaded');
+      const btnPaste = document.getElementById('btn-paste');
+      const wrapPre = document.getElementById('preuploaded-passage-wrap');
+      const wrapCustom = document.getElementById('custom-passage-wrap');
+      customInlineError.style.display = 'none';
+
+      if (mode === 'paste') {
+        btnPre.classList.remove('active');
+        btnPaste.classList.add('active');
+        wrapPre.style.display = 'none';
+        wrapCustom.style.display = 'block';
+        customTextBox.focus();
+      } else {
+        btnPaste.classList.remove('active');
+        btnPre.classList.add('active');
+        wrapCustom.style.display = 'none';
+        wrapPre.style.display = 'block';
+      }
+    }
+
+    function normalizeFormalText(raw) {
+      return raw.replace(/\s+/g, ' ').trim();
+    }
+
+    function buildInitialPassage(baseText, durationMinutes) {
+      const clean = normalizeFormalText(baseText);
+      const initialTarget = Math.max(clean.length, Math.min(2600, durationMinutes * 350));
+      let combined = clean;
+      while (combined.length < initialTarget) {
+        combined += " " + clean;
+      }
+      return combined;
+    }
+
+    function createPassageFragment(textSegment, startIndex, prependSpace) {
+      const frag = document.createDocumentFragment();
+      let globalIdx = startIndex;
+
+      if (prependSpace) {
+        const leadSpace = document.createElement('span');
+        leadSpace.className = 'char';
+        leadSpace.textContent = ' ';
+        frag.appendChild(leadSpace);
+        charSpans[globalIdx] = leadSpace;
+        globalIdx++;
+      }
+
+      const words = textSegment.split(' ');
+      for (let w = 0; w < words.length; w++) {
+        const word = words[w];
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 'word';
+
+        for (let c = 0; c < word.length; c++) {
+          const chSpan = document.createElement('span');
+          chSpan.className = globalIdx === 0 ? 'char active' : 'char';
+          chSpan.textContent = word[c];
+          wordSpan.appendChild(chSpan);
+          charSpans[globalIdx] = chSpan;
+          globalIdx++;
+        }
+
+        frag.appendChild(wordSpan);
+
+        if (w < words.length - 1) {
+          const spaceSpan = document.createElement('span');
+          spaceSpan.className = 'char';
+          spaceSpan.textContent = ' ';
+          frag.appendChild(spaceSpan);
+          charSpans[globalIdx] = spaceSpan;
+          globalIdx++;
+        }
+      }
+
+      return frag;
+    }
+
+    function buildPassageDOMOnce() {
+      charSpans = new Array(originalText.length);
+      prevTypedLength = 0;
+      const frag = createPassageFragment(originalText, 0, false);
+      passageDisplay.scrollTop = 0;
+      passageDisplay.textContent = '';
+      passageDisplay.appendChild(frag);
+    }
+
+    function appendPassageCycleIfNeeded(typedLen) {
+      if (!currentBaseText) return;
+      while (typedLen > originalText.length - 350) {
+        const startIdx = originalText.length;
+        originalText += " " + currentBaseText;
+        const frag = createPassageFragment(currentBaseText, startIdx, true);
+        passageDisplay.appendChild(frag);
+        cachedExpectedWords = originalText.split(' ');
+      }
+    }
+
+    function startTest() {
+      activePresetKey = presetSelect.value;
+      const preset = EXAM_PRESETS[activePresetKey] || EXAM_PRESETS.ssc_cgl_15;
+
+      let sourceText = "";
+      if (passageSourceMode === 'paste') {
+        sourceText = normalizeFormalText(customTextBox.value);
+        if (sourceText.length < 30) {
+          customInlineError.style.display = 'block';
+          customTextBox.focus();
+          return;
+        }
+        customInlineError.style.display = 'none';
+        activePassageTitle = "Custom Pasted Passage";
+      } else {
+        const idx = parseInt(passageSelect.value, 10) || 0;
+        const chosen = BASE_PASSAGES[idx] || BASE_PASSAGES[0];
+        sourceText = chosen.text;
+        activePassageTitle = chosen.title;
+      }
+
+      currentBaseText = normalizeFormalText(sourceText);
+      originalText = buildInitialPassage(currentBaseText, preset.minutes);
+      cachedExpectedWords = originalText.split(' ');
+      totalTime = preset.minutes * 60;
+      timeRemaining = totalTime;
+
+      isRealMode = (document.getElementById('modeSelect').value === 'real');
+      document.getElementById('activePresetBadge').textContent = preset.badge;
+      document.getElementById('activeModeBadge').textContent = isRealMode ? "Strict Exam Mode" : "Practice Mode";
+
+      if (isRealMode) {
+        passageDisplay.classList.add('real-exam-mode');
+      } else {
+        passageDisplay.classList.remove('real-exam-mode');
+      }
+
+      clearInterval(timerInterval);
+      hasStarted = false;
+      startTimestamp = null;
+      bsCount = 0;
+      lastCompletedText = null;
+      lastEvalResult = null;
+      lastScoreSummary = "";
+
+      typeInput.value = "";
+      typeInput.disabled = false;
+      timerDisplay.classList.remove('timer-warning');
+
+      updateTimerDisplay();
+      updateLiveWpmBadge(0, preset.targetWpm, false);
+      document.getElementById('live-nwpm').textContent = '0';
+      document.getElementById('live-gwpm').textContent = '0';
+      document.getElementById('live-acc').textContent = '100%';
+      document.getElementById('live-err').textContent = '0';
+
+      buildPassageDOMOnce();
+
+      setupCard.style.display = 'none';
+      resultScreen.style.display = 'none';
+      examInterface.style.display = 'block';
+
+      typeInput.focus();
+      showToast("Ready! Timer starts on your first keystroke.");
+    }
+
+    function scrollCursorIntoView(typedLen) {
+      const activeSpan = charSpans[typedLen];
+      if (!activeSpan) return;
+      const top = activeSpan.offsetTop;
+      const viewTop = passageDisplay.scrollTop;
+      const viewBottom = viewTop + passageDisplay.clientHeight;
+      if (top < viewTop + 10 || top + activeSpan.offsetHeight > viewBottom - 50) {
+        passageDisplay.scrollTop = Math.max(0, top - 60);
+      }
+    }
+
+    function updatePassageIncremental(typedText) {
+      appendPassageCycleIfNeeded(typedText.length);
+
+      const newLen = typedText.length;
+      const maxScan = Math.min(originalText.length, Math.max(prevTypedLength, newLen) + 1);
+
+      for (let i = 0; i < maxScan; i++) {
+        const span = charSpans[i];
+        if (!span) continue;
+
+        let nextClass = 'char';
+        if (i < newLen) {
+          nextClass = (typedText[i] === originalText[i]) ? 'char correct' : 'char incorrect';
+        } else if (i === newLen) {
+          nextClass = 'char active';
+        }
+
+        if (span.className !== nextClass) {
+          span.className = nextClass;
+        }
+      }
+
+      prevTypedLength = newLen;
+      refreshLiveMetrics(typedText);
+      scrollCursorIntoView(newLen);
+    }
+
+    function updateLiveWpmBadge(nwpm, targetWpm, active) {
+      const pill = document.getElementById('live-wpm-pill');
+      const statusEl = document.getElementById('live-wpm-status');
+      pill.classList.remove('speed-slow', 'speed-target', 'speed-fast');
+
+      if (!active) {
+        statusEl.textContent = targetWpm > 0 ? `0 Net WPM • Target ${targetWpm} WPM` : `0 Net WPM • Ready`;
+        return;
+      }
+
+      if (targetWpm === 0) {
+        pill.classList.add('speed-target');
+        statusEl.textContent = `${nwpm} Net WPM`;
+        return;
+      }
+
+      if (nwpm < targetWpm) {
+        pill.classList.add('speed-slow');
+        statusEl.textContent = `${nwpm} Net WPM • Below Target (${targetWpm}+)`;
+      } else if (nwpm <= targetWpm + 10) {
+        pill.classList.add('speed-target');
+        statusEl.textContent = `${nwpm} Net WPM • On Target`;
+      } else {
+        pill.classList.add('speed-fast');
+        statusEl.textContent = `${nwpm} Net WPM • Fast Pace`;
+      }
+    }
+
+    function refreshLiveMetrics(typedText) {
+      const preset = EXAM_PRESETS[activePresetKey] || EXAM_PRESETS.ssc_cgl_15;
+      if (!hasStarted || !startTimestamp) {
+        updateLiveWpmBadge(0, preset.targetWpm, false);
+        return;
+      }
+
+      const elapsedMin = Math.max(1 / 60, (Date.now() - startTimestamp) / 60000);
+      const gwpm = Math.round((typedText.length / 5) / elapsedMin);
+
+      const completedText = /\s$/.test(typedText) ? typedText : typedText.replace(/\S+$/, '');
+      if (completedText !== lastCompletedText) {
+        lastCompletedText = completedText;
+        lastEvalResult = evaluateWordLevel(completedText, cachedExpectedWords);
+      }
+      const evalResult = lastEvalResult || {
+        typedWordsCount: 0, correctWords: 0, wrongWords: 0,
+        accuracyPct: "100.0", charPenaltyEquivalent: 0, mismatches: []
+      };
+
+      const nwpm = Math.max(0, Math.round(((typedText.length - evalResult.charPenaltyEquivalent) / 5) / elapsedMin));
+
+      updateLiveWpmBadge(nwpm, preset.targetWpm, true);
+      document.getElementById('live-nwpm').textContent = nwpm;
+      document.getElementById('live-gwpm').textContent = gwpm;
+      document.getElementById('live-acc').textContent = (evalResult.typedWordsCount ? evalResult.accuracyPct : '100') + '%';
+      document.getElementById('live-err').textContent = evalResult.wrongWords;
+    }
+
+    // Memory-efficient banded DP word alignment (Int32Array, width = 2*BAND+1 = 61)
+    function evaluateWordLevel(typedText, expectedWordsArr) {
+      const t = typedText.trim() ? typedText.trim().split(/\s+/) : [];
+      const e = Array.isArray(expectedWordsArr) ? expectedWordsArr : String(expectedWordsArr || "").trim().split(/\s+/);
+      const n = t.length;
+
+      if (n === 0) {
+        return {
+          typedWordsCount: 0,
+          correctWords: 0,
+          wrongWords: 0,
+          accuracyPct: "0.0",
+          charPenaltyEquivalent: 0,
+          mismatches: []
+        };
+      }
+
+      const BAND = 30;
+      const W = 2 * BAND + 1;
+      const INF = 1000000000;
+      const m = Math.min(e.length, n + BAND);
+
+      const D = new Int32Array((n + 1) * W);
+      D.fill(INF);
+
+      const maxInitJ = Math.min(m, BAND);
+      for (let j = 0; j <= maxInitJ; j++) {
+        D[j + BAND] = j;
+      }
+
+      for (let i = 1; i <= n; i++) {
+        const jLo = Math.max(0, i - BAND);
+        const jHi = Math.min(m, i + BAND);
+        const rowOff = i * W;
+        const prevRowOff = (i - 1) * W;
+
+        for (let j = jLo; j <= jHi; j++) {
+          const k = j - i + BAND;
+          let best = INF;
+
+          if (j > 0) {
+            const diag = D[prevRowOff + k] + (t[i - 1] === e[j - 1] ? 0 : 1);
+            if (diag < best) best = diag;
+            if (k > 0) {
+              const left = D[rowOff + (k - 1)] + 1;
+              if (left < best) best = left;
+            }
+          }
+          if (k + 1 < W) {
+            const up = D[prevRowOff + (k + 1)] + 1;
+            if (up < best) best = up;
+          }
+          D[rowOff + k] = best;
+        }
+      }
+
+      let jEnd = Math.max(0, n - BAND);
+      let bestEnd = INF;
+      const endLo = Math.max(0, n - BAND);
+      const endHi = Math.min(m, n + BAND);
+      const lastRowOff = n * W;
+      for (let j = endLo; j <= endHi; j++) {
+        const val = D[lastRowOff + (j - n + BAND)];
+        if (val < bestEnd) {
+          bestEnd = val;
+          jEnd = j;
+        }
+      }
+
+      let i = n;
+      let j = jEnd;
+      let correctWords = 0;
+      const mismatches = [];
+
+      while (i > 0 || j > 0) {
+        const k = j - i + BAND;
+        const cur = D[i * W + k];
+        if (i > 0 && j > 0 && cur === D[(i - 1) * W + k] + (t[i - 1] === e[j - 1] ? 0 : 1)) {
+          if (t[i - 1] === e[j - 1]) {
+            correctWords++;
+          } else {
+            mismatches.push({ typed: t[i - 1], expected: e[j - 1] });
+          }
+          i--;
+          j--;
+        } else if (i > 0 && k + 1 < W && cur === D[(i - 1) * W + (k + 1)] + 1) {
+          mismatches.push({ typed: t[i - 1], expected: "(extra word)" });
+          i--;
+        } else if (j > 0 && k > 0 && cur === D[i * W + (k - 1)] + 1) {
+          mismatches.push({ typed: "(skipped)", expected: e[j - 1] });
+          j--;
+        } else {
+          break;
+        }
+      }
+
+      mismatches.reverse();
+
+      const wrongWords = mismatches.length;
+      const total = correctWords + wrongWords;
+      return {
+        typedWordsCount: n,
+        correctWords,
+        wrongWords,
+        accuracyPct: total > 0 ? ((correctWords / total) * 100).toFixed(1) : "0.0",
+        charPenaltyEquivalent: wrongWords * 5,
+        mismatches
+      };
+    }
+
+    function beginTimerIfNeeded() {
+      if (!hasStarted) {
+        hasStarted = true;
+        startTimestamp = Date.now();
+        timerInterval = setInterval(updateTimer, 1000);
+        showToast("Timer started!");
+      }
+    }
+
+    typeInput.addEventListener('paste', function(e) {
+      e.preventDefault();
+      showToast("Pasting is disabled during the test.");
+    });
+
+    typeInput.addEventListener('drop', function(e) {
+      e.preventDefault();
+    });
+
+    const supportsInputType = (typeof InputEvent !== 'undefined' && 'inputType' in InputEvent.prototype);
+
+    typeInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        return;
+      }
+      if (!supportsInputType && e.key === 'Backspace') {
+        bsCount++;
+      }
+      if (!hasStarted && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        beginTimerIfNeeded();
+      }
+    });
+
+    typeInput.addEventListener('input', function(e) {
+      if (supportsInputType && e && (e.inputType === 'deleteContentBackward' || e.inputType === 'deleteWordBackward')) {
+        bsCount++;
+      }
+      if (/[\r\n\t]/.test(this.value)) {
+        const pos = this.selectionStart;
+        this.value = this.value.replace(/[\r\n\t]+/g, ' ');
+        if (typeof pos === 'number') {
+          this.setSelectionRange(pos, pos);
+        }
+      }
+      if (!hasStarted && this.value.length > 0) {
+        beginTimerIfNeeded();
+      }
+      updatePassageIncremental(this.value);
+    });
+
+    function updateTimer() {
+      if (!hasStarted || !startTimestamp) return;
+      const elapsedSec = Math.floor((Date.now() - startTimestamp) / 1000);
+      timeRemaining = Math.max(0, totalTime - elapsedSec);
+      updateTimerDisplay();
+      refreshLiveMetrics(typeInput.value);
+
+      if (timeRemaining <= 60 && timeRemaining > 0) {
+        timerDisplay.classList.add('timer-warning');
+      }
+
+      if (timeRemaining <= 0) {
+        clearInterval(timerInterval);
+        submitTest();
+      }
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(timeRemaining / 60);
+      const s = timeRemaining % 60;
+      timerDisplay.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function cancelTest() {
+      if (hasStarted && !confirm("Cancel the current test? Your in-progress attempt will not be scored.")) {
+        typeInput.focus();
+        return;
+      }
+      clearInterval(timerInterval);
+      wipeCustomPassageIfNeeded();
+      examInterface.style.display = 'none';
+      resultScreen.style.display = 'none';
+      setupCard.style.display = 'block';
+      renderHistory();
+    }
+
+    function submitTest() {
+      clearInterval(timerInterval);
+      typeInput.disabled = true;
+      timerDisplay.classList.remove('timer-warning');
+
+      calculateAndShowResults();
+
+      examInterface.style.display = 'none';
+      resultScreen.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function calculateAndShowResults() {
+      const preset = EXAM_PRESETS[activePresetKey] || EXAM_PRESETS.ssc_cgl_15;
+      const typed = typeInput.value;
+      const hasTypedWords = typed.trim().length > 0;
+
+      let timeTakenSec = 0;
+      if (hasStarted && startTimestamp) {
+        timeTakenSec = Math.min(totalTime, Math.max(1, Math.round((Date.now() - startTimestamp) / 1000)));
+      }
+
+      const timeTakenMin = Math.max(1 / 60, timeTakenSec / 60);
+      const wordEval = evaluateWordLevel(typed, cachedExpectedWords);
+
+      let gwpm = 0;
+      let nwpm = 0;
+
+      if (hasTypedWords && timeTakenSec > 0) {
+        gwpm = Math.round((typed.length / 5) / timeTakenMin);
+        nwpm = Math.max(0, Math.round(((typed.length - wordEval.charPenaltyEquivalent) / 5) / timeTakenMin));
+      }
+
+      const accNum = parseFloat(wordEval.accuracyPct);
+      const finishedFullTime = timeTakenSec >= totalTime;
+      const banner = document.getElementById('qualify-banner');
+      let isQualified = false;
+      let statusWord = "Practice Run";
+
+      if (!hasTypedWords) {
+        banner.className = 'qualify-banner neutral';
+        banner.textContent = 'NO TEXT TYPED • Session Not Scored';
+        document.getElementById('result-criteria-sub').textContent = 'No words were entered before submitting. Start a new test whenever you are ready.';
+        document.getElementById('res-target-desc').textContent = preset.targetWpm > 0 ? `Target: ${preset.targetWpm} WPM` : 'No Target';
+        statusWord = "No Text Typed";
+      } else if (preset.targetWpm > 0) {
+        isQualified = finishedFullTime && (nwpm >= preset.targetWpm) && (accNum >= preset.minAccuracy);
+        if (isQualified) {
+          banner.className = 'qualify-banner qualified';
+          banner.textContent = `QUALIFIED • Met ${preset.targetWpm} WPM & ${preset.minAccuracy}% Accuracy`;
+          statusWord = "Qualified";
+        } else if (!finishedFullTime) {
+          banner.className = 'qualify-banner not-qualified';
+          banner.textContent = `INCOMPLETE • Qualifying needs the full ${preset.minutes}-minute test`;
+          statusWord = "Incomplete";
+        } else {
+          banner.className = 'qualify-banner not-qualified';
+          banner.textContent = `NOT QUALIFIED • Target: ${preset.targetWpm} WPM & ${preset.minAccuracy}% Accuracy`;
+          statusWord = "Below Target";
+        }
+        document.getElementById('result-criteria-sub').textContent = `${preset.label} • Word-level comparison (5 keystrokes = 1 standard word).`;
+        document.getElementById('res-target-desc').textContent = `Target: ${preset.targetWpm} WPM`;
+      } else {
+        isQualified = true;
+        banner.className = 'qualify-banner neutral';
+        banner.textContent = 'PRACTICE COMPLETE';
+        document.getElementById('result-criteria-sub').textContent = `${preset.label} • Word-level comparison (5 keystrokes = 1 standard word).`;
+        document.getElementById('res-target-desc').textContent = 'No Target';
+        statusWord = "Practice Complete";
+      }
+
+      document.getElementById('res-nwpm').textContent = nwpm;
+      document.getElementById('res-acc').textContent = wordEval.accuracyPct + '%';
+      document.getElementById('res-gwpm').textContent = gwpm;
+      document.getElementById('res-keys').textContent = typed.length;
+
+      const m = Math.floor(timeTakenSec / 60);
+      const s = timeTakenSec % 60;
+      const timeFormatted = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      document.getElementById('res-time').textContent = timeFormatted;
+      document.getElementById('res-bs').textContent = bsCount;
+
+      document.getElementById('res-words-typed').textContent = wordEval.typedWordsCount;
+      document.getElementById('res-correct-words').textContent = wordEval.correctWords;
+      document.getElementById('res-err-total').textContent = wordEval.wrongWords;
+
+      renderMistakeReview(wordEval.mismatches, hasTypedWords);
+
+      if (hasTypedWords) {
+        saveAttemptToHistory({
+          presetLabel: preset.badge,
+          passageTitle: activePassageTitle,
+          nwpm,
+          accuracy: wordEval.accuracyPct,
+          qualified: isQualified,
+          hasTarget: preset.targetWpm > 0,
+          dateStr: new Date().toLocaleDateString()
+        });
+      }
+
+      lastScoreSummary = `OptiFile Typing Lab (${preset.badge}): ${nwpm} Net WPM | ${gwpm} Gross WPM | ${wordEval.accuracyPct}% Word Accuracy | Time ${timeFormatted} (${statusWord}) — https://optifile.online/typing-test-simulator`;
+    }
+
+    function copyScore() {
+      if (!lastScoreSummary) {
+        showToast("Nothing to copy yet.");
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastScoreSummary)
+          .then(() => showToast("Scorecard copied to clipboard!"))
+          .catch(() => fallbackCopy(lastScoreSummary));
+      } else {
+        fallbackCopy(lastScoreSummary);
+      }
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast("Scorecard copied to clipboard!");
+      } catch (err) {
+        showToast("Could not copy automatically. Please try again.");
+      }
+    }
+
+    function renderMistakeReview(mismatches, hasTypedWords) {
+      const listEl = document.getElementById('review-list');
+      const countEl = document.getElementById('review-count-label');
+      listEl.textContent = "";
+
+      if (!hasTypedWords) {
+        countEl.textContent = "0 mistakes";
+        const emptyMsg = document.createElement('span');
+        emptyMsg.style.fontSize = "13px";
+        emptyMsg.style.color = "var(--slate-500)";
+        emptyMsg.style.fontWeight = "600";
+        emptyMsg.textContent = "No text was typed in this session.";
+        listEl.appendChild(emptyMsg);
+        return;
+      }
+
+      if (!mismatches || mismatches.length === 0) {
+        countEl.textContent = "0 mistakes";
+        const okMsg = document.createElement('span');
+        okMsg.style.fontSize = "13px";
+        okMsg.style.color = "var(--success)";
+        okMsg.style.fontWeight = "600";
+        okMsg.textContent = "No word mismatches detected in your typed text.";
+        listEl.appendChild(okMsg);
+        return;
+      }
+
+      countEl.textContent = `${mismatches.length} word mismatch${mismatches.length > 1 ? 'es' : ''}`;
+      const displayLimit = Math.min(mismatches.length, 60);
+
+      for (let i = 0; i < displayLimit; i++) {
+        const item = mismatches[i];
+        const chip = document.createElement('div');
+        chip.className = 'mismatch-chip';
+
+        const typedSpan = document.createElement('span');
+        typedSpan.className = 'mismatch-typed';
+        typedSpan.textContent = item.typed;
+
+        const arrowSpan = document.createElement('span');
+        arrowSpan.textContent = '→';
+
+        const expSpan = document.createElement('span');
+        expSpan.className = 'mismatch-expected';
+        expSpan.textContent = item.expected;
+
+        chip.appendChild(typedSpan);
+        chip.appendChild(arrowSpan);
+        chip.appendChild(expSpan);
+        listEl.appendChild(chip);
+      }
+
+      if (mismatches.length > displayLimit) {
+        const moreEl = document.createElement('div');
+        moreEl.className = 'mismatch-more';
+        moreEl.textContent = `+ ${mismatches.length - displayLimit} more mismatches`;
+        listEl.appendChild(moreEl);
+      }
+    }
+
+    function saveAttemptToHistory(entry) {
+      try {
+        const existing = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+        existing.unshift(entry);
+        const trimmed = existing.slice(0, 5);
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(trimmed));
+      } catch (e) {
+        // Ignore storage quota or private mode errors
+      }
+    }
+
+    function renderHistory() {
+      const box = document.getElementById('history-box');
+      const list = document.getElementById('history-list');
+      let items = [];
+      try {
+        const parsed = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+        items = Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        items = [];
+      }
+
+      if (!items.length) {
+        box.style.display = 'none';
+        return;
+      }
+
+      box.style.display = 'block';
+      list.textContent = "";
+
+      items.forEach((it) => {
+        if (!it || typeof it !== 'object') return;
+        const row = document.createElement('div');
+        row.className = 'history-item';
+
+        const left = document.createElement('span');
+        const wpmStrong = document.createElement('strong');
+        wpmStrong.textContent = `${Number(it.nwpm) || 0} WPM`;
+        left.appendChild(wpmStrong);
+        left.appendChild(document.createTextNode(` • ${String(it.accuracy || '0.0')}% acc — `));
+
+        const metaSpan = document.createElement('span');
+        metaSpan.className = 'hist-meta';
+        metaSpan.textContent = String(it.presetLabel || 'Typing Test');
+        left.appendChild(metaSpan);
+
+        const right = document.createElement('span');
+        const hasTarget = typeof it.hasTarget === 'boolean'
+          ? it.hasTarget
+          : (String(it.presetLabel || '').includes('Target') && !String(it.presetLabel || '').includes('Target 0'));
+
+        if (!hasTarget) {
+          right.className = 'hist-badge hist-practice';
+          right.textContent = 'Complete';
+        } else {
+          right.className = `hist-badge ${it.qualified ? 'hist-pass' : 'hist-fail'}`;
+          right.textContent = it.qualified ? 'Qualified' : 'Below Target';
+        }
+
+        row.appendChild(left);
+        row.appendChild(right);
+        list.appendChild(row);
+      });
+    }
+
+    function clearHistory() {
+      try {
+        localStorage.removeItem(HISTORY_KEY);
+      } catch (e) {
+        // Ignore
+      }
+      renderHistory();
+    }
+
+    function wipeCustomPassageIfNeeded() {
+      if (passageSourceMode === 'paste') {
+        customTextBox.value = "";
+        originalText = "";
+        currentBaseText = "";
+        cachedExpectedWords = [];
+      }
+    }
+
+    function resetTest() {
+      wipeCustomPassageIfNeeded();
+      typeInput.value = "";
+      charSpans = [];
+      prevTypedLength = 0;
+      lastCompletedText = null;
+      lastEvalResult = null;
+      resultScreen.style.display = 'none';
+      setupCard.style.display = 'block';
+      renderHistory();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openLegalModal(tabId) {
+      const modal = document.getElementById('legalModal');
+      modal.classList.add('open');
+      switchLegalTab(tabId || 'privacy');
+    }
+
+    function closeLegalModal() {
+      document.getElementById('legalModal').classList.remove('open');
+    }
+
+    function switchLegalTab(tabId) {
+      document.querySelectorAll('.legal-tab-pill').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.legal-tab-pane').forEach(pane => pane.classList.remove('active'));
+      const btn = document.getElementById('ltab_' + tabId);
+      const pane = document.getElementById('lpane_' + tabId);
+      if (btn) btn.classList.add('active');
+      if (pane) pane.classList.add('active');
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('legalModal');
+        if (modal && modal.classList.contains('open')) {
+          closeLegalModal();
+        }
+      }
+    });
+
+    window.selectPassageMode = selectPassageMode;
+    window.startTest = startTest;
+    window.cancelTest = cancelTest;
+    window.submitTest = submitTest;
+    window.resetTest = resetTest;
+    window.clearHistory = clearHistory;
+    window.copyScore = copyScore;
+    window.openLegalModal = openLegalModal;
+    window.closeLegalModal = closeLegalModal;
+    window.switchLegalTab = switchLegalTab;
+
+    initPassagesDropdown();
+    renderHistory();
+  })();
+  </script>
+</body>
+</html>

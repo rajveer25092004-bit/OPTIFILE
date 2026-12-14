@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Utility &amp; Converter - Resize Pixels (200x230, 140x60) &amp; Convert JPG, PNG, WEBP, PDF | OptiFile</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="100% free client-side Image Utility &amp; Converter by OptiFile. Resize image pixel dimensions (200x230px, 140x60px, 550x550px), rotate/flip photos, and convert JPG, PNG, WEBP, and PDF locally in your browser with zero server uploads.">
+    <meta name="keywords" content="image converter online, resize image pixels 200x230, signature resize 140x60 px, convert webp to jpg, png to jpg converter, image to pdf converter, bulk image converter, optifile image tools">
+    <meta name="author" content="Rajveer Singh">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://optifile.online/image-tools">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Image Utility &amp; Format Converter (JPG, PNG, WEBP, PDF) | OptiFile">
+    <meta property="og:description" content="Convert image formats, resize exact pixel dimensions (200x230, 140x60, 550x550), rotate/flip photos, and batch convert images to PDF or ZIP 100% client-side in your browser.">
+    <meta property="og:url" content="https://optifile.online/image-tools">
+    <meta property="og:site_name" content="OptiFile">
+    <meta property="og:image" content="https://optifile.online/logo.png">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Image Utility &amp; Format Converter (JPG, PNG, WEBP, PDF) | OptiFile">
+    <meta name="twitter:description" content="Resize exact pixel dimensions, rotate/flip photos, and bulk convert JPG, PNG, WEBP, and PDF locally in your browser.">
+    <meta name="twitter:image" content="https://optifile.online/logo.png">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "OptiFile Image Utility & Format Converter",
+      "url": "https://optifile.online/image-tools",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "description": "100% free client-side image format converter (JPG, PNG, WEBP, PDF), pixel dimension resizer, and batch photo processor."
+    }
+    </script>
+
+    <script defer src="/optifile-shield.js"></script>
+    <meta name="application-name" content="OptiFile">
+    <meta name="theme-color" content="#0F172A">
+    <meta name="copyright" content="© 2026 OptiFile UtilityHub. All Rights Reserved.">
+
+    <!-- Favicon & App Icons -->
+    <link rel="shortcut icon" type="image/png" href="https://optifile.online/logo.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/logo.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/logo.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/logo.png">
+
+    <!-- Open-Source Client-Side Libraries (MIT / MIT-GPLv3) -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <style>
+        :root {
+            --bg-base: #F8FAFC;
+            --surface-card: #FFFFFF;
+            --primary: #059669; /* Emerald Green for Image Tools */
+            --primary-hover: #047857;
+            --primary-soft: #ECFDF5;
+            --primary-border: #A7F3D0;
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            --border-light: #E2E8F0;
+            --grid-line: rgba(5, 150, 105, 0.04);
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-sans); }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-dark);
+            background-image:
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 20px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Unified OptiFile Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 12px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-left { flex: 0 0 auto; display: flex; align-items: center; gap: 11px; cursor: pointer; text-decoration: none; }
+        .brand-logo-img { width: 42px; height: 42px; object-fit: contain; border-radius: 10px; flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(2, 132, 199, 0.2)); }
+        .brand-text-wrap { display: flex; flex-direction: column; line-height: 1.1; }
+        .brand-main-name { font-weight: 800; font-size: 20px; letter-spacing: -0.5px; color: #0F172A; }
+        .brand-main-name span { background: linear-gradient(90deg, #0284C7, #0D9488); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .brand-sub-tag { font-size: 9.5px; font-weight: 700; letter-spacing: 1.5px; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; }
+
+        .header-center { flex: 1 1 auto; display: flex; justify-content: center; }
+        .header-right { flex: 0 0 auto; display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+
+        nav { display: flex; gap: 9px; flex-wrap: wrap; justify-content: center; }
+        .nav-pill {
+            padding: 8px 14px; border-radius: 50px; font-size: 12.5px; font-weight: 700; text-decoration: none;
+            transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px;
+            border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+        }
+        .pill-home { color: #334155; background: #F1F5F9; border-color: #CBD5E1; }
+        .pill-home:hover { background: #E2E8F0; color: #0F172A; transform: translateY(-1px); }
+        .pill-kb { color: #4F46E5; background: rgba(79, 70, 229, 0.07); border-color: rgba(79, 70, 229, 0.2); }
+        .pill-kb:hover { background: rgba(79, 70, 229, 0.14); transform: translateY(-1px); }
+        .pill-img {
+            color: var(--primary); background: rgba(5, 150, 105, 0.13);
+            box-shadow: 0 0 14px rgba(5, 150, 105, 0.18); border-color: rgba(5, 150, 105, 0.35);
+        }
+        .pill-pdf { color: #0284C7; background: rgba(2, 132, 199, 0.07); border-color: rgba(2, 132, 199, 0.2); }
+        .pill-pdf:hover { background: rgba(2, 132, 199, 0.14); transform: translateY(-1px); }
+        .pill-type { color: #D97706; background: rgba(217, 119, 6, 0.08); border-color: rgba(217, 119, 6, 0.24); }
+        .pill-type:hover { background: rgba(217, 119, 6, 0.16); transform: translateY(-1px); }
+
+        .zero-signup-pill {
+            background: var(--primary-soft); color: var(--primary-hover); border: 1.5px solid var(--primary-border);
+            padding: 7px 13px; border-radius: 50px; font-size: 12px; font-weight: 800;
+            display: flex; align-items: center; gap: 6px; white-space: nowrap;
+        }
+
+        .secure-banner {
+            background-color: var(--primary-soft); border-bottom: 1px solid var(--primary-border);
+            color: #065F46; font-size: 13px; font-weight: 600; text-align: center; padding: 10px 16px;
+        }
+
+        main { max-width: 1080px; margin: 34px auto 64px; padding: 0 20px; width: 100%; flex-grow: 1; }
+
+        /* Tool Header & Black Glance Back Button */
+        .tool-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; flex-wrap: wrap; gap: 14px; }
+        .tool-title h1 { font-size: 27px; font-weight: 800; color: var(--text-dark); margin-bottom: 4px; letter-spacing: -0.4px; }
+        .tool-title p { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+
+        .btn-back {
+            background: #111827; color: #FFFFFF; border: 1px solid transparent; padding: 10px 20px;
+            border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 13px; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 0 15px rgba(17, 24, 39, 0.22);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-back:hover { background: #000000; box-shadow: 0 0 24px rgba(17, 24, 39, 0.36); transform: translateY(-2px); }
+
+        /* Non-blocking Inline Status Alert */
+        .status-banner {
+            display: none; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 12px 16px; border-radius: 12px; margin-bottom: 20px;
+            font-size: 13px; font-weight: 600; border: 1px solid transparent;
+        }
+        .status-banner.error { display: flex; background: #FEF2F2; color: #991B1B; border-color: #FECACA; }
+        .status-banner.warning { display: flex; background: #FFFBEB; color: #92400E; border-color: #FDE68A; }
+        .status-banner.info { display: flex; background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+        .status-close {
+            background: transparent; border: none; color: inherit; font-weight: 800; cursor: pointer;
+            font-size: 15px; padding: 2px 6px; border-radius: 6px;
+        }
+        .status-close:hover { background: rgba(0, 0, 0, 0.06); }
+
+        /* 2-Column Tool Layout */
+        .design6-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+
+        .tool-panel {
+            background: var(--surface-card); border: 1.5px solid var(--border-light); border-radius: 16px;
+            padding: 26px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+            display: flex; flex-direction: column; gap: 16px;
+        }
+
+        .panel-header {
+            font-size: 17px; font-weight: 800; display: flex; align-items: center;
+            justify-content: space-between; border-bottom: 1px solid var(--border-light); padding-bottom: 13px; gap: 10px;
+        }
+        .badge-pill {
+            font-size: 11px; background: var(--primary-soft); color: var(--primary);
+            padding: 4px 10px; border-radius: 20px; font-weight: 700; border: 1px solid var(--primary-border);
+        }
+
+        /* Drop Zone */
+        .drop-zone {
+            position: relative; border: 2px dashed var(--primary-border); background: var(--primary-soft);
+            border-radius: 12px; padding: 28px 18px; text-align: center; cursor: pointer; transition: all 0.2s ease;
+        }
+        .drop-zone:hover, .drop-zone.dragover { background: #D1FAE5; border-color: var(--primary); transform: translateY(-1px); }
+        .drop-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+        .drop-zone h3 { font-size: 15px; color: var(--text-dark); margin-bottom: 5px; font-weight: 700; }
+        .drop-zone p { font-size: 12px; color: var(--text-muted); margin-bottom: 13px; }
+        .btn-upload {
+            background: var(--text-dark); color: #FFFFFF; border: none; padding: 10px 22px;
+            border-radius: 8px; font-weight: 600; font-size: 13px; pointer-events: none;
+        }
+
+        /* Single Image Preview Card */
+        .preview-card {
+            display: none; align-items: center; gap: 14px; background: #F8FAFC;
+            border: 1px solid var(--border-light); padding: 12px; border-radius: 10px;
+        }
+        .preview-thumb-wrap {
+            width: 56px; height: 56px; border-radius: 8px; border: 1px solid #CBD5E1;
+            background: #FFFFFF; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .preview-thumb-wrap img {
+            width: 100%; height: 100%; object-fit: contain; transition: transform 0.2s ease;
+        }
+        .preview-meta { flex-grow: 1; min-width: 0; }
+        .preview-meta strong {
+            display: block; font-size: 13px; color: var(--text-dark);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .preview-meta span { font-size: 11.5px; color: var(--text-muted); font-weight: 500; display: block; margin-top: 2px; }
+        .btn-remove {
+            background: transparent; border: none; color: #EF4444; font-weight: 800;
+            cursor: pointer; font-size: 16px; padding: 4px 8px; border-radius: 6px; flex-shrink: 0;
+        }
+        .btn-remove:hover { background: #FEE2E2; }
+
+        /* Controls */
+        .settings-box {
+            background: #F8FAFC; border: 1px solid var(--border-light); border-radius: 12px;
+            padding: 15px; display: flex; flex-direction: column; gap: 13px;
+        }
+        .setting-row {
+            display: flex; align-items: center; justify-content: space-between;
+            font-size: 13.5px; font-weight: 600; gap: 10px; flex-wrap: wrap;
+        }
+        .setting-divider { border-top: 1px solid var(--border-light); padding-top: 13px; }
+
+        .format-select {
+            padding: 8px 12px; border: 1px solid #CBD5E1; border-radius: 8px;
+            font-size: 13px; font-weight: 700; background: #FFFFFF; color: var(--text-dark);
+            cursor: pointer; min-width: 152px; outline: none;
+        }
+        .format-select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12); }
+
+        .quality-wrap { display: flex; align-items: center; gap: 10px; min-width: 152px; }
+        .quality-slider { accent-color: var(--primary); cursor: pointer; width: 112px; }
+        .quality-val { font-size: 12.5px; font-weight: 800; color: var(--primary-hover); min-width: 36px; text-align: right; }
+
+        .dim-inputs { display: flex; align-items: center; gap: 6px; }
+        .dim-input {
+            width: 74px; padding: 8px 6px; border: 1px solid #CBD5E1; border-radius: 6px;
+            text-align: center; font-size: 13px; font-weight: 700; outline: none; background: #FFFFFF; color: var(--text-dark);
+        }
+        .dim-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12); }
+        .lock-btn {
+            background: #E2E8F0; border: 1px solid transparent; border-radius: 6px;
+            padding: 7px 9px; cursor: pointer; font-size: 13px; transition: 0.2s;
+        }
+        .lock-btn.active { background: #D1FAE5; color: #065F46; border-color: #10B981; }
+
+        /* 1-Click Exam Pixel Presets */
+        .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .preset-chip {
+            background: #FFFFFF; border: 1px solid #CBD5E1; color: #334155;
+            padding: 5px 9px; border-radius: 6px; font-size: 11px; font-weight: 700;
+            cursor: pointer; transition: all 0.18s ease;
+        }
+        .preset-chip:hover { border-color: var(--primary); color: var(--primary-hover); background: var(--primary-soft); }
+        .preset-chip.reset-chip { background: #F1F5F9; color: #475569; }
+
+        /* Rotate & Flip Toolbar */
+        .transform-header {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 11.5px; font-weight: 700; color: var(--text-muted);
+            margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.4px;
+        }
+        .btn-reset-mini {
+            background: transparent; border: none; color: #DC2626; font-size: 11.5px;
+            font-weight: 700; cursor: pointer; display: none; text-transform: none; letter-spacing: 0;
+        }
+        .btn-reset-mini:hover { text-decoration: underline; }
+        .transform-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+        .btn-tool {
+            background: #FFFFFF; border: 1px solid #CBD5E1; padding: 8px 4px; border-radius: 8px;
+            font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; color: var(--text-dark);
+        }
+        .btn-tool:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-hover); }
+        .transform-status {
+            font-size: 11.5px; color: var(--primary-hover); margin-top: 7px; font-weight: 600; display: none;
+        }
+
+        .btn-action {
+            background: var(--primary); color: #FFFFFF; border: none; padding: 14px;
+            border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; width: 100%;
+            transition: all 0.2s ease; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+        }
+        .btn-action:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); }
+        .btn-action:disabled { opacity: 0.65; cursor: not-allowed; }
+
+        /* Bulk List & Queue Toolbar */
+        .bulk-toolbar {
+            display: none; justify-content: space-between; align-items: center;
+            font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: -8px;
+        }
+        .btn-clear-bulk {
+            background: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA;
+            padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+        }
+        .btn-clear-bulk:hover { background: #FECACA; }
+
+        .bulk-list {
+            background: #F8FAFC; border: 1px solid var(--border-light); border-radius: 10px;
+            padding: 12px; min-height: 120px; max-height: 196px; overflow-y: auto;
+            display: flex; flex-direction: column; justify-content: center;
+            color: var(--text-muted); font-size: 12.5px; font-weight: 500; text-align: center;
+        }
+        .bulk-item {
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            background: #FFFFFF; padding: 8px 11px; border-radius: 7px; border: 1px solid var(--border-light);
+            margin-bottom: 6px; font-weight: 600; color: var(--text-dark); text-align: left;
+        }
+        .bulk-item:last-child { margin-bottom: 0; }
+        .bulk-item-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; }
+        .bulk-item-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .bulk-item-size { color: var(--text-muted); font-size: 11.5px; font-weight: 600; }
+        .bulk-item-del {
+            background: transparent; border: none; color: #EF4444; font-weight: 800;
+            cursor: pointer; font-size: 13px; padding: 2px 5px; border-radius: 4px;
+        }
+        .bulk-item-del:hover { background: #FEE2E2; }
+
+        /* Bulk Progress Bar */
+        .progress-wrap { display: none; flex-direction: column; gap: 6px; }
+        .progress-track { width: 100%; height: 8px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #059669, #10B981); transition: width 0.2s ease; }
+        .progress-label { font-size: 12px; font-weight: 700; color: var(--primary-hover); text-align: right; }
+
+        /* Output Results Area */
+        #result-section {
+            display: none; margin-top: 32px; background: #FFFFFF; border: 2px solid var(--primary);
+            border-radius: 16px; padding: 24px; box-shadow: 0 12px 30px rgba(5, 150, 105, 0.1);
+        }
+        .result-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 18px; flex-wrap: wrap; gap: 10px;
+            border-bottom: 1px solid var(--border-light); padding-bottom: 12px;
+        }
+        .result-header h3 { font-size: 18px; font-weight: 800; color: #065F46; display: flex; align-items: center; gap: 8px; }
+        .result-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .btn-zip {
+            background: #111827; color: #FFFFFF; border: none; padding: 9px 16px;
+            border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: none;
+        }
+        .btn-zip:hover:not(:disabled) { background: #000000; }
+        .btn-zip:disabled { opacity: 0.65; cursor: not-allowed; }
+        .btn-clear-results {
+            background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1;
+            padding: 8px 13px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+        }
+        .btn-clear-results:hover { background: #E2E8F0; color: #0F172A; }
+
+        .result-list { display: flex; flex-direction: column; gap: 10px; }
+        .result-card {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #F8FAFC; padding: 12px 16px; border-radius: 10px;
+            border: 1px solid var(--border-light); flex-wrap: wrap; gap: 12px;
+        }
+        .result-info { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+        .result-info img {
+            width: 48px; height: 48px; border-radius: 8px; object-fit: contain;
+            border: 1px solid #CBD5E1; background: #FFFFFF; flex-shrink: 0;
+        }
+        .result-text { min-width: 0; }
+        .result-name {
+            font-size: 14px; font-weight: 700; color: var(--text-dark);
+            display: block; word-break: break-word;
+        }
+        .result-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; display: block; }
+        .result-meta b { color: var(--primary); }
+        .btn-download {
+            background: var(--primary); color: #FFFFFF; text-decoration: none;
+            padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: 700;
+            transition: 0.2s; white-space: nowrap; flex-shrink: 0;
+        }
+        .btn-download:hover { background: var(--primary-hover); }
+
+        /* Unified 5-Column Mega Footer */
+        .mega-footer {
+            background: #111827; color: #F8FAFC; padding: 54px 5% 32px;
+            position: relative; z-index: 2; border-top: 4px solid #0284C7; margin-top: auto;
+        }
+        .mega-footer-container { max-width: 1140px; margin: 0 auto; }
+        .mega-footer-grid {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px;
+            padding-bottom: 38px; border-bottom: 1px solid #1E293B;
+        }
+        .footer-col h5 {
+            font-size: 12.5px; font-weight: 800; letter-spacing: 1.1px;
+            text-transform: uppercase; color: #FFFFFF; margin-bottom: 16px;
+        }
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .footer-col a {
+            color: #94A3B8; text-decoration: none; font-size: 13.5px; font-weight: 500;
+            transition: color 0.2s ease; display: inline-block;
+        }
+        .footer-col a:hover { color: #38BDF8; }
+        .mega-footer-bottom {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-top: 24px; flex-wrap: wrap; gap: 16px;
+        }
+        .lang-selector-btn {
+            display: inline-flex; align-items: center; gap: 8px; background: #1E293B;
+            color: #E2E8F0; border: 1px solid #334155; padding: 8px 16px;
+            border-radius: 8px; font-size: 13px; font-weight: 600;
+        }
+        .footer-copy-wrap { display: flex; flex-direction: column; gap: 6px; text-align: right; }
+        .footer-copy-main { font-size: 13px; color: #94A3B8; font-weight: 600; }
+        .footer-disclaimer { font-size: 11.5px; color: #64748B; max-width: 560px; line-height: 1.5; }
+
+        /* 6-Tab Legal & Privacy Modal */
+        #legalModal {
+            display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(6px); z-index: 9999; align-items: center; justify-content: center; padding: 20px;
+        }
+        .legal-modal-card {
+            background: #FFFFFF; width: 100%; max-width: 760px; max-height: 86vh;
+            border-radius: 20px; border: 1px solid var(--border-light);
+            display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+        .legal-modal-header {
+            padding: 18px 24px; background: #0F172A; color: #FFFFFF;
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+        }
+        .legal-modal-tabs {
+            display: flex; gap: 8px; padding: 12px 24px; background: #F1F5F9;
+            border-bottom: 1px solid #E2E8F0; overflow-x: auto;
+        }
+        .legal-tab-pill {
+            padding: 7px 14px; border-radius: 50px; border: 1px solid #CBD5E1;
+            background: #FFFFFF; color: #334155; font-size: 12.5px; font-weight: 700;
+            cursor: pointer; white-space: nowrap; transition: 0.2s;
+        }
+        .legal-tab-pill:hover { border-color: #0284C7; color: #0284C7; }
+        .legal-tab-pill.active { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+        .legal-modal-body {
+            padding: 24px; overflow-y: auto; font-size: 14px; line-height: 1.7; color: #334155;
+        }
+        .legal-modal-body h4 { font-size: 17px; color: #0F172A; margin-bottom: 12px; font-weight: 800; }
+        .legal-modal-body p { margin-bottom: 12px; }
+        .legal-modal-body ul { margin: 8px 0 14px 20px; display: flex; flex-direction: column; gap: 8px; }
+        .legal-modal-body a { color: #0284C7; font-weight: 700; }
+
+        /* Toast Notification */
+        .toast-msg {
+            position: fixed; bottom: 24px; right: 24px; background: #0F172A; color: #FFFFFF;
+            padding: 12px 20px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.35); border-left: 4px solid var(--primary);
+            display: none; z-index: 10000; max-width: 340px;
+        }
+
+        /* Responsive */
+        @media (max-width: 980px) {
+            .mega-footer-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-copy-wrap { text-align: left; }
+        }
+        @media (max-width: 860px) {
+            .design6-layout { grid-template-columns: 1fr; }
+            header { flex-wrap: wrap; gap: 10px; }
+            .header-center { order: 3; flex: 1 0 100%; }
+        }
+        @media (max-width: 560px) {
+            .mega-footer-grid { grid-template-columns: 1fr; }
+            .transform-bar { grid-template-columns: repeat(2, 1fr); }
+            .zero-signup-pill { display: none; }
+            .tool-panel { padding: 20px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Inline SVG Fallback Logo -->
+    <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+        <defs>
+            <linearGradient id="uh-grad-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0F172A" />
+                <stop offset="50%" stop-color="#0284C7" />
+                <stop offset="100%" stop-color="#0D9488" />
+            </linearGradient>
+            <linearGradient id="uh-grad-cyan" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#1E3A8A" />
+                <stop offset="60%" stop-color="#06B6D4" />
+                <stop offset="100%" stop-color="#F59E0B" />
+            </linearGradient>
+            <symbol id="utilityhub-logo" viewBox="0 0 120 120">
+                <path d="M22 18 L48 18 L60 30 L60 80 L22 65 Z" fill="#FFFFFF" stroke="url(#uh-grad-blue)" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M46 18 L46 31 L60 31" fill="none" stroke="#0284C7" stroke-width="4" stroke-linejoin="round"/>
+                <polyline points="29,36 33,40 40,32" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="45" y1="36" x2="54" y2="36" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round"/>
+                <polyline points="29,49 33,53 40,45" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="45" y1="49" x2="54" y2="49" stroke="#0D9488" stroke-width="3.5" stroke-linecap="round"/>
+                <rect x="68" y="18" width="30" height="26" rx="4" fill="#FFFFFF" stroke="url(#uh-grad-cyan)" stroke-width="4.5"/>
+                <circle cx="89" cy="26" r="3" fill="#F59E0B"/>
+                <path d="M71 41 L79 31 L86 38 L91 34 L96 41 Z" fill="#0D9488"/>
+                <path d="M20 55 C20 92, 55 104, 78 78 C90 65, 96 52, 96 45" fill="none" stroke="url(#uh-grad-blue)" stroke-width="10" stroke-linecap="round"/>
+                <path d="M30 68 C45 96, 86 92, 86 45" fill="none" stroke="url(#uh-grad-cyan)" stroke-width="8" stroke-linecap="round"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <header>
+        <a href="/" class="header-left" aria-label="OptiFile UtilityHub Home">
+            <img src="/logo.png" alt="OptiFile Logo" class="brand-logo-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='logo.png';}else{this.style.display='none';document.getElementById('svgHeaderLogo').style.display='block';}">
+            <svg id="svgHeaderLogo" class="brand-logo-img" style="display:none;" viewBox="0 0 120 120" aria-hidden="true">
+                <use href="#utilityhub-logo"></use>
+            </svg>
+            <div class="brand-text-wrap">
+                <div class="brand-main-name">OPTI<span>FILE</span></div>
+                <div class="brand-sub-tag">UTILITYHUB SUITE</div>
+            </div>
+        </a>
+        <div class="header-center">
+            <nav aria-label="Primary Navigation">
+                <a href="/" class="nav-pill pill-home">← HOME</a>
+                <a href="/compress-image-to-50kb" class="nav-pill pill-kb">🎛️ KB MANAGER</a>
+                <a href="/image-tools" class="nav-pill pill-img" aria-current="page">🖼️ IMG TOOLS</a>
+                <a href="/pdf-tools" class="nav-pill pill-pdf">📄 PDF TOOLS</a>
+                <a href="/typing-test-simulator" class="nav-pill pill-type">⌨️ TYPING LAB</a>
+            </nav>
+        </div>
+        <div class="header-right">
+            <div class="zero-signup-pill">⚡ No Sign-Up • 100% Free</div>
+        </div>
+    </header>
+
+    <div class="secure-banner">🛡️ <span>100% Private Image Utility | Processed locally in your browser — zero server uploads</span></div>
+
+    <main>
+        <div class="tool-header">
+            <div class="tool-title">
+                <h1>Image Utility &amp; Converter</h1>
+                <p>Convert formats (JPG, PNG, WEBP, PDF), resize exact pixel dimensions, and rotate or flip photos locally.</p>
+            </div>
+            <a href="/" class="btn-back">← Back to Home</a>
+        </div>
+
+        <div id="statusBanner" class="status-banner" role="alert" aria-live="polite">
+            <span id="statusBannerText"></span>
+            <button type="button" class="status-close" onclick="hideStatus()" aria-label="Dismiss message">✕</button>
+        </div>
+
+        <div class="design6-layout">
+
+            <!-- LEFT PANEL: Single Image Editor & Converter -->
+            <section class="tool-panel" aria-label="Single Image Editor">
+                <div class="panel-header">
+                    <span>⚡ Single Image Editor</span>
+                    <span class="badge-pill">Resize + Convert</span>
+                </div>
+
+                <div class="drop-zone" id="singleDropZone">
+                    <input type="file" id="singleFileInput" accept="image/*" aria-label="Upload a single image">
+                    <h3>Select or Drag 1 Image Here</h3>
+                    <p>Supports JPG, PNG, WEBP, GIF, BMP, SVG (Max 50 MB)</p>
+                    <button type="button" class="btn-upload">Browse File</button>
+                </div>
+
+                <!-- Live Preview Card -->
+                <div class="preview-card" id="singlePreviewCard">
+                    <div class="preview-thumb-wrap">
+                        <img id="singleThumb" src="" alt="Selected image preview">
+                    </div>
+                    <div class="preview-meta">
+                        <strong id="singleName">image.jpg</strong>
+                        <span id="singleInfo">0 KB • 0 × 0 px</span>
+                    </div>
+                    <button type="button" class="btn-remove" onclick="resetSingle()" title="Remove image" aria-label="Remove image">✕</button>
+                </div>
+
+                <div class="settings-box">
+                    <div class="setting-row">
+                        <label for="singleFormat">Convert Format To:</label>
+                        <select id="singleFormat" class="format-select">
+                            <option value="image/jpeg">JPG (Standard)</option>
+                            <option value="image/png">PNG (Lossless)</option>
+                            <option value="image/webp">WEBP (Modern Web)</option>
+                            <option value="application/pdf">PDF (Document)</option>
+                        </select>
+                    </div>
+
+                    <!-- Output Quality Slider (hidden automatically for lossless PNG) -->
+                    <div class="setting-row setting-divider" id="singleQualityRow">
+                        <label for="singleQuality">Output Quality:</label>
+                        <div class="quality-wrap">
+                            <input type="range" id="singleQuality" class="quality-slider" min="50" max="100" value="92" aria-label="Output image quality percentage">
+                            <span id="singleQualityVal" class="quality-val">92%</span>
+                        </div>
+                    </div>
+
+                    <!-- Resize with Aspect Ratio Lock & Exam Pixel Presets -->
+                    <div class="setting-divider">
+                        <div class="setting-row">
+                            <span>Resize Pixels (W × H):</span>
+                            <div class="dim-inputs">
+                                <input type="number" id="singleWidth" class="dim-input" placeholder="Width" min="10" max="10000" aria-label="Width in pixels">
+                                <button type="button" id="aspectLockBtn" class="lock-btn active" onclick="toggleAspectLock()" title="Lock Aspect Ratio" aria-label="Toggle aspect ratio lock" aria-pressed="true">🔒</button>
+                                <input type="number" id="singleHeight" class="dim-input" placeholder="Height" min="10" max="10000" aria-label="Height in pixels">
+                            </div>
+                        </div>
+                        <div class="preset-row" aria-label="Quick pixel dimension presets">
+                            <button type="button" class="preset-chip" onclick="applyPixelPreset(200, 230)">200×230 Photo</button>
+                            <button type="button" class="preset-chip" onclick="applyPixelPreset(140, 60)">140×60 Sign</button>
+                            <button type="button" class="preset-chip" onclick="applyPixelPreset(550, 550)">550×550 UPSC</button>
+                            <button type="button" class="preset-chip reset-chip" onclick="resetSingleDimensions()">↺ Original</button>
+                        </div>
+                    </div>
+
+                    <!-- Rotate & Flip Tools -->
+                    <div class="setting-divider">
+                        <div class="transform-header">
+                            <span>Rotate &amp; Flip Orientation</span>
+                            <button type="button" id="resetTransformBtn" class="btn-reset-mini" onclick="resetTransforms()">Reset Orientation</button>
+                        </div>
+                        <div class="transform-bar">
+                            <button type="button" class="btn-tool" onclick="rotateSingle(-90)">↺ Left</button>
+                            <button type="button" class="btn-tool" onclick="rotateSingle(90)">↻ Right</button>
+                            <button type="button" class="btn-tool" onclick="flipSingle('H')">⇄ Flip H</button>
+                            <button type="button" class="btn-tool" onclick="flipSingle('V')">⇅ Flip V</button>
+                        </div>
+                        <div id="transformStatus" class="transform-status"></div>
+                    </div>
+                </div>
+
+                <button type="button" id="singleActionBtn" class="btn-action" onclick="processSingleImage()">Process &amp; Download</button>
+            </section>
+
+            <!-- RIGHT PANEL: Bulk Format Converter -->
+            <section class="tool-panel" aria-label="Bulk Format Converter">
+                <div class="panel-header">
+                    <span>🔄 Bulk Format Converter</span>
+                    <span id="bulkCountBadge" class="badge-pill">0 Files</span>
+                </div>
+
+                <div class="drop-zone" id="bulkDropZone" style="padding: 24px 16px;">
+                    <input type="file" id="bulkFileInput" accept="image/*" multiple aria-label="Upload multiple images">
+                    <h3>Drag &amp; Drop Multiple Photos</h3>
+                    <p>Batch convert images or merge them into 1 PDF (Max 50 files)</p>
+                    <button type="button" class="btn-upload" style="background: var(--primary);">Select Multiple Images</button>
+                </div>
+
+                <div class="bulk-toolbar" id="bulkToolbar">
+                    <span id="bulkTotalSize">Total: 0 KB</span>
+                    <button type="button" class="btn-clear-bulk" onclick="clearBulkFiles()">✕ Clear Queue</button>
+                </div>
+
+                <div class="bulk-list" id="bulkListContainer">
+                    No files selected yet. Drag &amp; drop multiple images to convert them all at once.
+                </div>
+
+                <div class="settings-box" style="background: #FFFBEB; border-color: #FDE68A;">
+                    <div class="setting-row">
+                        <label for="bulkFormat" style="color: #92400E;">Convert ALL Files To:</label>
+                        <select id="bulkFormat" class="format-select" style="border-color: #FCD34D;">
+                            <option value="image/jpeg">JPG</option>
+                            <option value="image/png">PNG</option>
+                            <option value="image/webp">WEBP</option>
+                            <option value="pdf-merged">PDF (All in 1 Merged PDF)</option>
+                            <option value="pdf-separate">PDF (Separate PDFs)</option>
+                        </select>
+                    </div>
+                    <div class="setting-row setting-divider" style="border-color: #FDE68A;">
+                        <label for="bulkScale" style="color: #92400E;">Scale Dimensions:</label>
+                        <select id="bulkScale" class="format-select" style="border-color: #FCD34D;">
+                            <option value="1">100% (Original Size)</option>
+                            <option value="0.75">75% (Medium Resize)</option>
+                            <option value="0.5">50% (Half Size)</option>
+                            <option value="0.25">25% (Compact)</option>
+                        </select>
+                    </div>
+                    <div class="setting-row setting-divider" id="bulkQualityRow" style="border-color: #FDE68A;">
+                        <label for="bulkQuality" style="color: #92400E;">Output Quality:</label>
+                        <select id="bulkQuality" class="format-select" style="border-color: #FCD34D;">
+                            <option value="0.92" selected>92% (High Quality)</option>
+                            <option value="0.82">82% (Balanced)</option>
+                            <option value="0.70">70% (Smaller File Size)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="progress-wrap" id="bulkProgressWrap">
+                    <div class="progress-track">
+                        <div class="progress-fill" id="bulkProgressFill"></div>
+                    </div>
+                    <div class="progress-label" id="bulkProgressLabel">0%</div>
+                </div>
+
+                <button type="button" id="bulkActionBtn" class="btn-action" onclick="processBulkImages()">Bulk Convert All Files</button>
+            </section>
+
+        </div>
+
+        <!-- Dynamic Output Section -->
+        <section id="result-section" aria-label="Converted Files Output">
+            <div class="result-header">
+                <h3 id="resultHeading">✅ Conversion Complete! Ready for Download</h3>
+                <div class="result-actions">
+                    <button type="button" id="downloadZipBtn" class="btn-zip" onclick="downloadAllAsZip()">📦 Download All as ZIP</button>
+                    <button type="button" class="btn-clear-results" onclick="clearResults()">Clear Results</button>
+                </div>
+            </div>
+            <div class="result-list" id="resultList"></div>
+        </section>
+    </main>
+
+    <!-- Unified 5-Column Mega Footer -->
+    <footer class="mega-footer">
+        <div class="mega-footer-container">
+            <div class="mega-footer-grid">
+                <div class="footer-col">
+                    <h5>PRODUCT &amp; KB TOOLS</h5>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/typing-test-simulator">Typing Speed Lab</a></li>
+                        <li><a href="/age-calculator">Age Eligibility Calculator</a></li>
+                        <li><a href="/compress-image-to-50kb">Compress Image to 50KB</a></li>
+                        <li><a href="/increase-image-size-in-kb">Increase Image Size in KB</a></li>
+                        <li><a href="/pdf-tools">PDF Tools Suite</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>1-CLICK EXAM FORM SUITES</h5>
+                    <ul>
+                        <li><a href="/sbi-ibps-photo-signature-resizer">SBI &amp; IBPS Banking Exam Form</a></li>
+                        <li><a href="/ssc-photo-resizer-with-name-date">SSC &amp; Railway RRB Exam Form</a></li>
+                        <li><a href="/upsc-photo-resizer-550x550">UPSC &amp; State PSC Exam Form</a></li>
+                        <li><a href="/nta-neet-jee-photo-resizer">NTA NEET / JEE / CUET Form</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>RESOURCES</h5>
+                    <ul>
+                        <li><a href="/fast-formatter">Fast Text Formatter</a></li>
+                        <li><a href="/word-counter">Word &amp; Char Counter</a></li>
+                        <li><a href="/case-converter">Case Converter</a></li>
+                        <li><a href="/image-tools">Image Utility &amp; Converter</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>LEGAL &amp; PRIVACY</h5>
+                    <ul>
+                        <li><a href="#" onclick="openLegalModal('privacy');return false;">Privacy &amp; Zero-Upload Policy</a></li>
+                        <li><a href="#" onclick="openLegalModal('terms');return false;">Terms &amp; Conditions</a></li>
+                        <li><a href="#" onclick="openLegalModal('rules');return false;">Fair Usage Guidelines</a></li>
+                        <li><a href="#" onclick="openLegalModal('copyright');return false;">Copyright Notice</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>COMPANY</h5>
+                    <ul>
+                        <li><a href="#" onclick="openLegalModal('what_we_provide');return false;">About OptiFile</a></li>
+                        <li><a href="#" onclick="openLegalModal('contact');return false;">Contact &amp; Feedback</a></li>
+                        <li><a href="#" onclick="openLegalModal('privacy');return false;">Client-Side Architecture</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mega-footer-bottom">
+                <div class="lang-selector-btn">🌐 English (India)</div>
+                <div class="footer-copy-wrap">
+                    <div class="footer-copy-main">
+                        © OptiFile UtilityHub 2026 — All Rights Reserved • Built for Indian Exam Aspirants
+                    </div>
+                    <div class="footer-disclaimer">
+                        Independent utility tool. Not affiliated with SBI, IBPS, SSC, RRB, UPSC, NTA, or any government body. Always verify requirements on your exam's official notification.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 6-Tab Legal & Privacy Modal -->
+    <div id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle" onclick="if(event.target===this)closeLegalModal()">
+        <div class="legal-modal-card">
+            <div class="legal-modal-header">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <img src="/logo.png" alt="OptiFile Logo" width="28" height="28" style="object-fit:contain;border-radius:6px;" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='logo.png';}else{this.style.display='none';document.getElementById('svgModalLogo').style.display='block';}">
+                    <svg id="svgModalLogo" width="28" height="28" style="display:none;" viewBox="0 0 120 120" aria-hidden="true"><use href="#utilityhub-logo"></use></svg>
+                    <strong id="legalModalTitle" style="font-size:16px;">OptiFile UtilityHub — Legal &amp; Privacy Center</strong>
+                </div>
+                <button type="button" onclick="closeLegalModal()" aria-label="Close legal modal" style="background:transparent;border:1px solid #475569;color:white;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:800;">✕</button>
+            </div>
+            <div class="legal-modal-tabs" role="tablist">
+                <button type="button" class="legal-tab-pill active" id="ltab_privacy" onclick="switchLegalTab('privacy')">🔒 Privacy</button>
+                <button type="button" class="legal-tab-pill" id="ltab_what_we_provide" onclick="switchLegalTab('what_we_provide')">🚀 About</button>
+                <button type="button" class="legal-tab-pill" id="ltab_rules" onclick="switchLegalTab('rules')">⚖️ Fair Usage</button>
+                <button type="button" class="legal-tab-pill" id="ltab_terms" onclick="switchLegalTab('terms')">📄 Terms</button>
+                <button type="button" class="legal-tab-pill" id="ltab_copyright" onclick="switchLegalTab('copyright')">©️ Copyright</button>
+                <button type="button" class="legal-tab-pill" id="ltab_contact" onclick="switchLegalTab('contact')">📬 Contact</button>
+            </div>
+            <div class="legal-modal-body" id="legalModalContent"></div>
+        </div>
+    </div>
+
+    <div id="toastMsg" class="toast-msg" role="status" aria-live="polite">Done!</div>
+
+    <!-- CLEAN CLIENT-SIDE IMAGE PROCESSING ENGINE -->
+    <script>
+    (function (win, doc) {
+        'use strict';
+
+        // Domain Guard (allows optifile.online, vercel previews, localhost & local file:// testing)
+        const host = (win.location.hostname || '').toLowerCase();
+        const proto = win.location.protocol;
+        const allowedHosts = ['optifile.online', 'www.optifile.online', 'localhost', '127.0.0.1', ''];
+        if (
+            win.OPTIFILE_CONFIG === undefined &&
+            proto !== 'file:' &&
+            !allowedHosts.includes(host) &&
+            !host.endsWith('.vercel.app')
+        ) {
+            doc.body.innerHTML = '';
+            throw new Error('Protected by OptiFile.online');
+        }
+
+        const $ = function (id) { return doc.getElementById(id); };
+
+        // Safety Limits
+        const MAX_FILE_BYTES = 50 * 1024 * 1024; // 50 MB per image
+        const MAX_BULK_FILES = 50;
+        const MIN_DIM = 10;
+        const MAX_DIM = 10000;
+        const IMAGE_EXT_RE = /\.(jpe?g|png|webp|gif|bmp|svg|avif|ico)$/i;
+
+        // Application State
+        let singleFile = null;
+        let singleThumbUrl = null;
+        let singleOriginalWidth = 0;
+        let singleOriginalHeight = 0;
+        let aspectLocked = true;
+        let singleRotation = 0; // 0, 90, 180, 270
+        let singleFlipH = 1;
+        let singleFlipV = 1;
+
+        let bulkFiles = [];
+        let generatedOutputs = [];
+        let toastTimer = null;
+
+        // Helpers
+        function formatBytes(bytes) {
+            if (!Number.isFinite(bytes) || bytes < 0) return '0 KB';
+            if (bytes >= 1048576) return (bytes / 1048576).toFixed(2) + ' MB';
+            if (bytes >= 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return bytes + ' B';
+        }
+
+        function isValidImageFile(file) {
+            if (!file) return false;
+            if (file.type && file.type.startsWith('image/')) return true;
+            return IMAGE_EXT_RE.test(file.name || '');
+        }
+
+        function clampDim(val, fallback) {
+            const n = parseInt(val, 10);
+            if (!Number.isFinite(n) || n < MIN_DIM) return Math.min(MAX_DIM, Math.max(MIN_DIM, fallback || MIN_DIM));
+            return Math.min(MAX_DIM, n);
+        }
+
+        function sanitizeBaseName(filename) {
+            const raw = String(filename || 'image').replace(/\.[^/.]+$/, '');
+            const clean = raw.replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '');
+            return (clean || 'image').slice(0, 80);
+        }
+
+        function makeUniqueName(desiredName, usedSet) {
+            if (!usedSet.has(desiredName.toLowerCase())) {
+                usedSet.add(desiredName.toLowerCase());
+                return desiredName;
+            }
+            const dot = desiredName.lastIndexOf('.');
+            const base = dot > 0 ? desiredName.slice(0, dot) : desiredName;
+            const ext = dot > 0 ? desiredName.slice(dot) : '';
+            let counter = 2;
+            let candidate = base + '-' + counter + ext;
+            while (usedSet.has(candidate.toLowerCase())) {
+                counter++;
+                candidate = base + '-' + counter + ext;
+            }
+            usedSet.add(candidate.toLowerCase());
+            return candidate;
+        }
+
+        function showStatus(message, type) {
+            const banner = $('statusBanner');
+            const text = $('statusBannerText');
+            if (!banner || !text) return;
+            text.textContent = message;
+            banner.className = 'status-banner ' + (type || 'error');
+        }
+
+        function hideStatus() {
+            const banner = $('statusBanner');
+            if (banner) banner.className = 'status-banner';
+        }
+
+        function showToast(message) {
+            const el = $('toastMsg');
+            if (!el) return;
+            el.textContent = message;
+            el.style.display = 'block';
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                el.style.display = 'none';
+            }, 3200);
+        }
+
+        function revokeSingleThumb() {
+            if (singleThumbUrl) {
+                URL.revokeObjectURL(singleThumbUrl);
+                singleThumbUrl = null;
+            }
+        }
+
+        function revokeOutputUrls() {
+            for (let i = 0; i < generatedOutputs.length; i++) {
+                const item = generatedOutputs[i];
+                if (item.url && item.url.startsWith('blob:')) {
+                    URL.revokeObjectURL(item.url);
+                }
+                if (item.thumbUrl && item.thumbUrl !== item.url && item.thumbUrl.startsWith('blob:')) {
+                    URL.revokeObjectURL(item.thumbUrl);
+                }
+            }
+            generatedOutputs = [];
+        }
+
+        function loadImageElement(file) {
+            return new Promise(function (resolve, reject) {
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = function () {
+                    URL.revokeObjectURL(url);
+                    if (!img.naturalWidth || !img.naturalHeight) {
+                        reject(new Error('Image has invalid dimensions.'));
+                        return;
+                    }
+                    resolve(img);
+                };
+                img.onerror = function () {
+                    URL.revokeObjectURL(url);
+                    reject(new Error('Could not decode image: ' + (file.name || 'file')));
+                };
+                img.src = url;
+            });
+        }
+
+        function getJsPDFConstructor() {
+            if (win.jspdf && typeof win.jspdf.jsPDF === 'function') {
+                return win.jspdf.jsPDF;
+            }
+            return null;
+        }
+
+        // Drag & Drop Wiring Helper
+        function bindDropZone(zoneEl, onFiles) {
+            if (!zoneEl) return;
+            ['dragenter', 'dragover'].forEach(function (evName) {
+                zoneEl.addEventListener(evName, function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    zoneEl.classList.add('dragover');
+                });
+            });
+            ['dragleave', 'dragend', 'drop'].forEach(function (evName) {
+                zoneEl.addEventListener(evName, function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    zoneEl.classList.remove('dragover');
+                });
+            });
+            zoneEl.addEventListener('drop', function (e) {
+                const files = e.dataTransfer && e.dataTransfer.files;
+                if (files && files.length > 0) {
+                    onFiles(files);
+                }
+            });
+        }
+
+        // --- SINGLE IMAGE LOGIC ---
+        async function handleSingleFileSelect(file) {
+            hideStatus();
+            if (!file) return;
+
+            if (!isValidImageFile(file)) {
+                showStatus('Unsupported file format. Please select a valid image (JPG, PNG, WEBP, GIF, BMP, SVG).', 'error');
+                return;
+            }
+            if (file.size > MAX_FILE_BYTES) {
+                showStatus('File exceeds the 50 MB single-image safety limit (' + formatBytes(file.size) + ').', 'error');
+                return;
+            }
+
+            try {
+                const img = await loadImageElement(file);
+                revokeSingleThumb();
+
+                singleFile = file;
+                singleOriginalWidth = img.naturalWidth;
+                singleOriginalHeight = img.naturalHeight;
+                singleRotation = 0;
+                singleFlipH = 1;
+                singleFlipV = 1;
+
+                $('singleWidth').value = singleOriginalWidth;
+                $('singleHeight').value = singleOriginalHeight;
+
+                singleThumbUrl = URL.createObjectURL(file);
+                $('singleThumb').src = singleThumbUrl;
+                $('singleName').textContent = file.name;
+                $('singleInfo').textContent = formatBytes(file.size) + ' • ' + singleOriginalWidth + ' × ' + singleOriginalHeight + ' px';
+                $('singlePreviewCard').style.display = 'flex';
+
+                updateTransformPreview();
+                showToast('Image loaded: ' + singleOriginalWidth + ' × ' + singleOriginalHeight + ' px');
+            } catch (err) {
+                console.error(err);
+                showStatus('Unable to read "' + file.name + '". The file may be corrupted or an unsupported format (e.g. HEIC).', 'error');
+            }
+        }
+
+        $('singleFileInput').addEventListener('change', function (e) {
+            const file = e.target.files && e.target.files[0];
+            e.target.value = '';
+            if (file) handleSingleFileSelect(file);
+        });
+
+        bindDropZone($('singleDropZone'), function (files) {
+            handleSingleFileSelect(files[0]);
+        });
+
+        $('singleFormat').addEventListener('change', function () {
+            const isPng = this.value === 'image/png';
+            $('singleQualityRow').style.display = isPng ? 'none' : 'flex';
+        });
+
+        $('singleQuality').addEventListener('input', function () {
+            $('singleQualityVal').textContent = this.value + '%';
+        });
+
+        function resetSingle() {
+            revokeSingleThumb();
+            singleFile = null;
+            singleOriginalWidth = 0;
+            singleOriginalHeight = 0;
+            $('singleFileInput').value = '';
+            $('singleThumb').src = '';
+            $('singlePreviewCard').style.display = 'none';
+            $('singleWidth').value = '';
+            $('singleHeight').value = '';
+            singleRotation = 0;
+            singleFlipH = 1;
+            singleFlipV = 1;
+            updateTransformPreview();
+            hideStatus();
+        }
+
+        function setAspectLockState(locked) {
+            aspectLocked = Boolean(locked);
+            const btn = $('aspectLockBtn');
+            btn.classList.toggle('active', aspectLocked);
+            btn.textContent = aspectLocked ? '🔒' : '🔓';
+            btn.setAttribute('aria-pressed', aspectLocked ? 'true' : 'false');
+            btn.title = aspectLocked ? 'Aspect Ratio Locked (click to unlock)' : 'Aspect Ratio Unlocked (click to lock)';
+        }
+
+        function toggleAspectLock() {
+            setAspectLockState(!aspectLocked);
+        }
+
+        function applyPixelPreset(w, h) {
+            if (!singleFile) {
+                showStatus('Please upload an image first before applying a pixel preset.', 'warning');
+                return;
+            }
+            hideStatus();
+            setAspectLockState(false);
+            $('singleWidth').value = w;
+            $('singleHeight').value = h;
+            updateTransformPreview();
+            showToast('Preset applied: ' + w + ' × ' + h + ' px');
+        }
+
+        function resetSingleDimensions() {
+            if (!singleFile || !singleOriginalWidth) return;
+            $('singleWidth').value = singleOriginalWidth;
+            $('singleHeight').value = singleOriginalHeight;
+            setAspectLockState(true);
+            updateTransformPreview();
+            showToast('Dimensions reset to ' + singleOriginalWidth + ' × ' + singleOriginalHeight + ' px');
+        }
+
+        $('singleWidth').addEventListener('input', function (e) {
+            const raw = e.target.value.trim();
+            if (!raw) return;
+            const w = parseInt(raw, 10);
+            if (aspectLocked && singleOriginalWidth > 0 && Number.isFinite(w) && w > 0) {
+                $('singleHeight').value = Math.min(MAX_DIM, Math.max(1, Math.round((w / singleOriginalWidth) * singleOriginalHeight)));
+            }
+            updateTransformPreview();
+        });
+
+        $('singleHeight').addEventListener('input', function (e) {
+            const raw = e.target.value.trim();
+            if (!raw) return;
+            const h = parseInt(raw, 10);
+            if (aspectLocked && singleOriginalHeight > 0 && Number.isFinite(h) && h > 0) {
+                $('singleWidth').value = Math.min(MAX_DIM, Math.max(1, Math.round((h / singleOriginalHeight) * singleOriginalWidth)));
+            }
+            updateTransformPreview();
+        });
+
+        function rotateSingle(deg) {
+            singleRotation = (singleRotation + deg + 360) % 360;
+            updateTransformPreview();
+        }
+
+        function flipSingle(axis) {
+            if (axis === 'H') singleFlipH *= -1;
+            if (axis === 'V') singleFlipV *= -1;
+            updateTransformPreview();
+        }
+
+        function resetTransforms() {
+            singleRotation = 0;
+            singleFlipH = 1;
+            singleFlipV = 1;
+            updateTransformPreview();
+        }
+
+        function updateTransformPreview() {
+            const thumb = $('singleThumb');
+            const el = $('transformStatus');
+            const resetBtn = $('resetTransformBtn');
+            const hasTransform = singleRotation !== 0 || singleFlipH === -1 || singleFlipV === -1;
+
+            if (thumb) {
+                thumb.style.transform = 'rotate(' + singleRotation + 'deg) scale(' + singleFlipH + ', ' + singleFlipV + ')';
+            }
+            if (resetBtn) {
+                resetBtn.style.display = hasTransform ? 'inline-block' : 'none';
+            }
+
+            const parts = [];
+            if (singleRotation !== 0) parts.push('Rotated ' + singleRotation + '°');
+            if (singleFlipH === -1) parts.push('Flipped H');
+            if (singleFlipV === -1) parts.push('Flipped V');
+
+            if (parts.length > 0) {
+                const isSwapped = singleRotation === 90 || singleRotation === 270;
+                const w = clampDim($('singleWidth').value, singleOriginalWidth);
+                const h = clampDim($('singleHeight').value, singleOriginalHeight);
+                const outNote = singleFile ? ' → Output: ' + (isSwapped ? h : w) + ' × ' + (isSwapped ? w : h) + ' px' : '';
+                el.style.display = 'block';
+                el.textContent = 'Active: ' + parts.join(' | ') + outNote;
+            } else {
+                el.style.display = 'none';
+                el.textContent = '';
+            }
+        }
+
+        // Core Canvas + Format + PDF Renderer
+        async function renderImageToOutput(file, targetMime, customW, customH, rotDeg, flipH, flipV, qualityFraction, usedNames) {
+            const img = await loadImageElement(file);
+            const w = clampDim(customW, img.naturalWidth);
+            const h = clampDim(customH, img.naturalHeight);
+            const q = Number.isFinite(qualityFraction) ? Math.min(1, Math.max(0.5, qualityFraction)) : 0.92;
+
+            const isRotated90 = (rotDeg === 90 || rotDeg === 270);
+            const outW = isRotated90 ? h : w;
+            const outH = isRotated90 ? w : h;
+
+            const canvas = doc.createElement('canvas');
+            canvas.width = outW;
+            canvas.height = outH;
+
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+                throw new Error('Browser canvas context unavailable.');
+            }
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+
+            // Fill crisp white background for opaque targets (JPG / PDF) so transparent PNGs never turn black
+            if (targetMime === 'image/jpeg' || targetMime.includes('pdf')) {
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, outW, outH);
+            }
+
+            ctx.save();
+            ctx.translate(outW / 2, outH / 2);
+            ctx.rotate((rotDeg * Math.PI) / 180);
+            ctx.scale(flipH, flipV);
+            ctx.drawImage(img, -w / 2, -h / 2, w, h);
+            ctx.restore();
+
+            const baseName = sanitizeBaseName(file.name);
+
+            // Single / Separate PDF Conversion
+            if (targetMime === 'application/pdf' || targetMime === 'pdf-separate') {
+                const JsPDF = getJsPDFConstructor();
+                if (!JsPDF) {
+                    canvas.width = 0; canvas.height = 0;
+                    throw new Error('PDF library is still loading or unavailable. Please check your internet connection and retry.');
+                }
+                const ptW = Math.max(1, outW * 0.75);
+                const ptH = Math.max(1, outH * 0.75);
+                const orientation = ptW > ptH ? 'l' : 'p';
+                const pdf = new JsPDF({
+                    orientation: orientation,
+                    unit: 'pt',
+                    format: [ptW, ptH],
+                    compress: true
+                });
+
+                const imgData = canvas.toDataURL('image/jpeg', q);
+                pdf.addImage(imgData, 'JPEG', 0, 0, ptW, ptH, undefined, 'FAST');
+                const pdfBlob = pdf.output('blob');
+
+                canvas.width = 0;
+                canvas.height = 0;
+
+                const finalName = usedNames ? makeUniqueName(baseName + '.pdf', usedNames) : baseName + '.pdf';
+                return {
+                    name: finalName,
+                    downloadName: 'optifile-' + finalName,
+                    size: pdfBlob.size,
+                    dimensions: outW + ' × ' + outH + ' px (PDF)',
+                    blob: pdfBlob,
+                    url: URL.createObjectURL(pdfBlob),
+                    thumbUrl: imgData
+                };
+            }
+
+            // Standard Image Formats (JPG, PNG, WEBP)
+            const extMap = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+            const ext = extMap[targetMime] || 'jpg';
+            const qualityArg = targetMime === 'image/png' ? undefined : q;
+
+            const blob = await new Promise(function (resolve) {
+                canvas.toBlob(resolve, targetMime, qualityArg);
+            });
+
+            // Free GPU/RAM canvas buffer immediately
+            canvas.width = 0;
+            canvas.height = 0;
+
+            if (!blob) {
+                throw new Error('Failed to encode output image. Try smaller pixel dimensions or JPG/PNG format.');
+            }
+
+            const url = URL.createObjectURL(blob);
+            const finalName = usedNames ? makeUniqueName(baseName + '.' + ext, usedNames) : baseName + '.' + ext;
+
+            return {
+                name: finalName,
+                downloadName: 'optifile-' + finalName,
+                size: blob.size,
+                dimensions: outW + ' × ' + outH + ' px (' + ext.toUpperCase() + ')',
+                blob: blob,
+                url: url,
+                thumbUrl: url
+            };
+        }
+
+        async function processSingleImage() {
+            hideStatus();
+            if (!singleFile) {
+                showStatus('Please select or drop an image in the Single Image Editor first.', 'warning');
+                return;
+            }
+
+            const btn = $('singleActionBtn');
+            btn.disabled = true;
+            btn.textContent = 'Processing...';
+
+            try {
+                const format = $('singleFormat').value;
+                const w = clampDim($('singleWidth').value, singleOriginalWidth);
+                const h = clampDim($('singleHeight').value, singleOriginalHeight);
+                const quality = (parseInt($('singleQuality').value, 10) || 92) / 100;
+
+                $('singleWidth').value = w;
+                $('singleHeight').value = h;
+
+                const out = await renderImageToOutput(singleFile, format, w, h, singleRotation, singleFlipH, singleFlipV, quality, null);
+                revokeOutputUrls();
+                generatedOutputs = [out];
+                displayResults(generatedOutputs);
+                showToast('Converted successfully! (' + formatBytes(out.size) + ')');
+            } catch (err) {
+                console.error(err);
+                showStatus(err && err.message ? err.message : 'Error processing image. Please try again.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Process & Download';
+            }
+        }
+
+        // --- BULK IMAGE LOGIC ---
+        function renderBulkQueue() {
+            const badge = $('bulkCountBadge');
+            const list = $('bulkListContainer');
+            const toolbar = $('bulkToolbar');
+            const totalSizeEl = $('bulkTotalSize');
+
+            badge.textContent = bulkFiles.length + (bulkFiles.length === 1 ? ' File' : ' Files');
+            list.textContent = '';
+
+            if (bulkFiles.length === 0) {
+                toolbar.style.display = 'none';
+                list.style.justifyContent = 'center';
+                list.textContent = 'No files selected yet. Drag & drop multiple images to convert them all at once.';
+                return;
+            }
+
+            let totalBytes = 0;
+            for (let i = 0; i < bulkFiles.length; i++) {
+                totalBytes += bulkFiles[i].size;
+            }
+            toolbar.style.display = 'flex';
+            totalSizeEl.textContent = 'Queue Total: ' + formatBytes(totalBytes);
+            list.style.justifyContent = 'flex-start';
+
+            bulkFiles.forEach(function (file, index) {
+                const item = doc.createElement('div');
+                item.className = 'bulk-item';
+
+                const nameSpan = doc.createElement('span');
+                nameSpan.className = 'bulk-item-name';
+                nameSpan.textContent = (index + 1) + '. ' + file.name;
+                nameSpan.title = file.name;
+
+                const rightWrap = doc.createElement('div');
+                rightWrap.className = 'bulk-item-right';
+
+                const sizeSpan = doc.createElement('span');
+                sizeSpan.className = 'bulk-item-size';
+                sizeSpan.textContent = formatBytes(file.size);
+
+                const delBtn = doc.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'bulk-item-del';
+                delBtn.textContent = '✕';
+                delBtn.title = 'Remove ' + file.name;
+                delBtn.setAttribute('aria-label', 'Remove ' + file.name);
+                delBtn.addEventListener('click', function () {
+                    removeBulkFile(index);
+                });
+
+                rightWrap.appendChild(sizeSpan);
+                rightWrap.appendChild(delBtn);
+                item.appendChild(nameSpan);
+                item.appendChild(rightWrap);
+                list.appendChild(item);
+            });
+        }
+
+        function addBulkFiles(fileList) {
+            hideStatus();
+            if (!fileList || fileList.length === 0) return;
+
+            const incoming = Array.from(fileList);
+            let skippedInvalid = 0;
+            let skippedLarge = 0;
+            let skippedLimit = 0;
+            let added = 0;
+
+            for (let i = 0; i < incoming.length; i++) {
+                const f = incoming[i];
+                if (!isValidImageFile(f)) {
+                    skippedInvalid++;
+                    continue;
+                }
+                if (f.size > MAX_FILE_BYTES) {
+                    skippedLarge++;
+                    continue;
+                }
+                if (bulkFiles.length >= MAX_BULK_FILES) {
+                    skippedLimit++;
+                    continue;
+                }
+                bulkFiles.push(f);
+                added++;
+            }
+
+            renderBulkQueue();
+
+            const warnings = [];
+            if (skippedInvalid > 0) warnings.push(skippedInvalid + ' non-image file(s) skipped');
+            if (skippedLarge > 0) warnings.push(skippedLarge + ' file(s) over 50 MB skipped');
+            if (skippedLimit > 0) warnings.push('queue limit reached (max ' + MAX_BULK_FILES + ' files)');
+
+            if (warnings.length > 0) {
+                showStatus('Notice: ' + warnings.join(', ') + '.', 'warning');
+            }
+            if (added > 0) {
+                showToast('Added ' + added + ' image' + (added > 1 ? 's' : '') + ' to bulk queue');
+            }
+        }
+
+        function removeBulkFile(index) {
+            if (index >= 0 && index < bulkFiles.length) {
+                bulkFiles.splice(index, 1);
+                renderBulkQueue();
+            }
+        }
+
+        function clearBulkFiles() {
+            bulkFiles = [];
+            $('bulkFileInput').value = '';
+            renderBulkQueue();
+            hideStatus();
+        }
+
+        $('bulkFileInput').addEventListener('change', function (e) {
+            const files = e.target.files;
+            if (files && files.length > 0) {
+                addBulkFiles(files);
+            }
+            e.target.value = '';
+        });
+
+        bindDropZone($('bulkDropZone'), function (files) {
+            addBulkFiles(files);
+        });
+
+        $('bulkFormat').addEventListener('change', function () {
+            const isPng = this.value === 'image/png';
+            $('bulkQualityRow').style.display = isPng ? 'none' : 'flex';
+        });
+
+        function updateBulkProgress(current, total, labelText) {
+            const wrap = $('bulkProgressWrap');
+            const fill = $('bulkProgressFill');
+            const label = $('bulkProgressLabel');
+            if (!wrap || !fill || !label) return;
+
+            if (total <= 0) {
+                wrap.style.display = 'none';
+                fill.style.width = '0%';
+                return;
+            }
+            const pct = Math.min(100, Math.round((current / total) * 100));
+            wrap.style.display = 'flex';
+            fill.style.width = pct + '%';
+            label.textContent = labelText || (pct + '% (' + current + '/' + total + ')');
+        }
+
+        async function processBulkImages() {
+            hideStatus();
+            if (bulkFiles.length === 0) {
+                showStatus('Please select or drop multiple images in the Bulk Converter first.', 'warning');
+                return;
+            }
+
+            const format = $('bulkFormat').value;
+            if (format === 'pdf-merged' || format === 'pdf-separate') {
+                if (!getJsPDFConstructor()) {
+                    showStatus('PDF engine is still loading or unavailable. Please check your connection and try again.', 'error');
+                    return;
+                }
+            }
+
+            const btn = $('bulkActionBtn');
+            btn.disabled = true;
+
+            const scale = parseFloat($('bulkScale').value) || 1;
+            const quality = parseFloat($('bulkQuality').value) || 0.92;
+            const newOutputs = [];
+            const usedNames = new Set();
+            const failedNames = [];
+
+            try {
+                updateBulkProgress(0, bulkFiles.length, 'Starting batch...');
+
+                if (format === 'pdf-merged') {
+                    const JsPDF = getJsPDFConstructor();
+                    let pdf = null;
+                    let firstThumb = '';
+                    let addedPages = 0;
+
+                    for (let i = 0; i < bulkFiles.length; i++) {
+                        btn.textContent = 'Merging Page ' + (i + 1) + '/' + bulkFiles.length + '...';
+                        updateBulkProgress(i, bulkFiles.length, 'Merging page ' + (i + 1) + ' of ' + bulkFiles.length);
+
+                        try {
+                            const img = await loadImageElement(bulkFiles[i]);
+                            const w = clampDim(Math.round(img.naturalWidth * scale), img.naturalWidth);
+                            const h = clampDim(Math.round(img.naturalHeight * scale), img.naturalHeight);
+
+                            const canvas = doc.createElement('canvas');
+                            canvas.width = w;
+                            canvas.height = h;
+                            const ctx = canvas.getContext('2d');
+                            ctx.imageSmoothingEnabled = true;
+                            ctx.imageSmoothingQuality = 'high';
+                            ctx.fillStyle = '#FFFFFF';
+                            ctx.fillRect(0, 0, w, h);
+                            ctx.drawImage(img, 0, 0, w, h);
+
+                            const imgData = canvas.toDataURL('image/jpeg', quality);
+                            canvas.width = 0;
+                            canvas.height = 0;
+
+                            if (addedPages === 0) firstThumb = imgData;
+
+                            const ptW = Math.max(1, w * 0.75);
+                            const ptH = Math.max(1, h * 0.75);
+                            const orient = ptW > ptH ? 'l' : 'p';
+
+                            if (!pdf) {
+                                pdf = new JsPDF({
+                                    orientation: orient,
+                                    unit: 'pt',
+                                    format: [ptW, ptH],
+                                    compress: true
+                                });
+                            } else {
+                                pdf.addPage([ptW, ptH], orient);
+                            }
+                            pdf.addImage(imgData, 'JPEG', 0, 0, ptW, ptH, undefined, 'FAST');
+                            addedPages++;
+                        } catch (fileErr) {
+                            console.error(fileErr);
+                            failedNames.push(bulkFiles[i].name);
+                        }
+                    }
+
+                    if (!pdf || addedPages === 0) {
+                        throw new Error('None of the selected files could be decoded into a PDF.');
+                    }
+
+                    const pdfBlob = pdf.output('blob');
+                    const mergedName = 'merged-' + addedPages + '-pages.pdf';
+                    newOutputs.push({
+                        name: mergedName,
+                        downloadName: 'optifile-' + mergedName,
+                        size: pdfBlob.size,
+                        dimensions: addedPages + ' Page' + (addedPages > 1 ? 's' : '') + ' Merged PDF',
+                        blob: pdfBlob,
+                        url: URL.createObjectURL(pdfBlob),
+                        thumbUrl: firstThumb
+                    });
+                    updateBulkProgress(bulkFiles.length, bulkFiles.length, '100% — Merged PDF ready!');
+                } else {
+                    for (let i = 0; i < bulkFiles.length; i++) {
+                        btn.textContent = 'Converting ' + (i + 1) + '/' + bulkFiles.length + '...';
+                        updateBulkProgress(i, bulkFiles.length, 'Converting ' + (i + 1) + ' of ' + bulkFiles.length);
+
+                        try {
+                            const img = await loadImageElement(bulkFiles[i]);
+                            const w = clampDim(Math.round(img.naturalWidth * scale), img.naturalWidth);
+                            const h = clampDim(Math.round(img.naturalHeight * scale), img.naturalHeight);
+
+                            const out = await renderImageToOutput(bulkFiles[i], format, w, h, 0, 1, 1, quality, usedNames);
+                            newOutputs.push(out);
+                        } catch (fileErr) {
+                            console.error(fileErr);
+                            failedNames.push(bulkFiles[i].name);
+                        }
+                    }
+                    updateBulkProgress(bulkFiles.length, bulkFiles.length, '100% — Complete!');
+                }
+
+                if (newOutputs.length === 0) {
+                    throw new Error('Could not convert the selected images. Please verify the files are valid images.');
+                }
+
+                revokeOutputUrls();
+                generatedOutputs = newOutputs;
+                displayResults(generatedOutputs);
+
+                if (failedNames.length > 0) {
+                    showStatus('Completed with ' + failedNames.length + ' skipped file(s): ' + failedNames.slice(0, 3).join(', '), 'warning');
+                }
+                showToast('Converted ' + newOutputs.length + ' file' + (newOutputs.length > 1 ? 's' : '') + ' successfully!');
+            } catch (err) {
+                console.error(err);
+                showStatus(err && err.message ? err.message : 'Error during bulk conversion.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Bulk Convert All Files';
+                setTimeout(function () { updateBulkProgress(0, 0); }, 1800);
+            }
+        }
+
+        // Safe DOM-based Result Rendering (Zero XSS)
+        function displayResults(items) {
+            const sec = $('result-section');
+            const list = $('resultList');
+            const zipBtn = $('downloadZipBtn');
+            const heading = $('resultHeading');
+
+            list.textContent = '';
+            sec.style.display = 'block';
+            zipBtn.style.display = items.length > 1 ? 'inline-block' : 'none';
+            heading.textContent = '✅ Conversion Complete! (' + items.length + (items.length === 1 ? ' File' : ' Files') + ' Ready)';
+
+            items.forEach(function (item) {
+                const card = doc.createElement('div');
+                card.className = 'result-card';
+
+                const info = doc.createElement('div');
+                info.className = 'result-info';
+
+                const thumb = doc.createElement('img');
+                thumb.src = item.thumbUrl;
+                thumb.alt = 'Converted preview of ' + item.name;
+
+                const textWrap = doc.createElement('div');
+                textWrap.className = 'result-text';
+
+                const titleEl = doc.createElement('strong');
+                titleEl.className = 'result-name';
+                titleEl.textContent = item.name;
+
+                const metaEl = doc.createElement('span');
+                metaEl.className = 'result-meta';
+                metaEl.appendChild(doc.createTextNode('New Size: '));
+                const sizeBold = doc.createElement('b');
+                sizeBold.textContent = formatBytes(item.size);
+                metaEl.appendChild(sizeBold);
+                metaEl.appendChild(doc.createTextNode(' • ' + item.dimensions));
+
+                textWrap.appendChild(titleEl);
+                textWrap.appendChild(metaEl);
+
+                info.appendChild(thumb);
+                info.appendChild(textWrap);
+
+                const dlLink = doc.createElement('a');
+                dlLink.className = 'btn-download';
+                dlLink.href = item.url;
+                dlLink.download = item.downloadName || ('optifile-' + item.name);
+                dlLink.textContent = '⬇ Download';
+
+                card.appendChild(info);
+                card.appendChild(dlLink);
+                list.appendChild(card);
+            });
+
+            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function clearResults() {
+            revokeOutputUrls();
+            $('resultList').textContent = '';
+            $('result-section').style.display = 'none';
+            $('downloadZipBtn').style.display = 'none';
+        }
+
+        async function downloadAllAsZip() {
+            hideStatus();
+            if (generatedOutputs.length === 0) return;
+
+            if (typeof win.JSZip === 'undefined') {
+                showStatus('ZIP library is still loading or unavailable. You can download files individually below.', 'error');
+                return;
+            }
+
+            const zipBtn = $('downloadZipBtn');
+            zipBtn.textContent = 'Creating ZIP...';
+            zipBtn.disabled = true;
+
+            try {
+                const zip = new win.JSZip();
+                const usedZipNames = new Set();
+
+                generatedOutputs.forEach(function (item) {
+                    const uniqueZipName = makeUniqueName(item.name, usedZipNames);
+                    zip.file(uniqueZipName, item.blob);
+                });
+
+                const zipBlob = await zip.generateAsync({ type: 'blob' });
+                const zipUrl = URL.createObjectURL(zipBlob);
+                const link = doc.createElement('a');
+                link.href = zipUrl;
+                link.download = 'optifile-converted-batch.zip';
+                doc.body.appendChild(link);
+                link.click();
+                doc.body.removeChild(link);
+
+                setTimeout(function () {
+                    URL.revokeObjectURL(zipUrl);
+                }, 4000);
+
+                showToast('ZIP archive downloaded (' + formatBytes(zipBlob.size) + ')');
+            } catch (err) {
+                console.error(err);
+                showStatus('Failed to generate ZIP archive. Please try downloading files individually.', 'error');
+            } finally {
+                zipBtn.textContent = '📦 Download All as ZIP';
+                zipBtn.disabled = false;
+            }
+        }
+
+        // --- 6-TAB LEGAL & PRIVACY MODAL ---
+        const LEGAL_CONTENT = {
+            privacy: '<h4>🔒 100% Zero-Server Privacy &amp; Cookie Policy</h4>'
+                + '<p>Unlike traditional online converters that upload your personal photos, IDs, or signatures to remote servers, <strong>OptiFile UtilityHub runs 100% client-side inside your browser</strong> using the HTML5 Canvas API and local browser memory.</p>'
+                + '<ul>'
+                + '<li><strong>Zero File Uploads:</strong> Your images never leave your phone or computer. No file is transmitted to, logged on, or stored by OptiFile servers.</li>'
+                + '<li><strong>Instant Memory Cleanup:</strong> Temporary preview and download URLs are automatically cleared when you reset or close the tab.</li>'
+                + '<li><strong>No Tracking Analytics or Login Walls:</strong> OptiFile does not require registration, accounts, or personal tracking cookies.</li>'
+                + '</ul>',
+            what_we_provide: '<h4>🚀 About OptiFile UtilityHub &amp; Image Utility</h4>'
+                + '<p>OptiFile (<strong>https://optifile.online</strong>) is a free, client-side utility suite built specifically for Indian exam aspirants, students, and everyday productivity:</p>'
+                + '<ul>'
+                + '<li><strong>Single Image Editor:</strong> Resize exact pixel dimensions (including 1-click 200×230 Photo, 140×60 Signature, and 550×550 UPSC presets), rotate/flip orientations, adjust quality, and convert between JPG, PNG, WEBP, and PDF.</li>'
+                + '<li><strong>Bulk Format Converter:</strong> Batch convert up to 50 images at once, scale dimensions, export separate files or a single merged PDF, and download everything as a ZIP archive.</li>'
+                + '<li><strong>Complete Suite:</strong> Companion tools include KB Manager, PDF Tools Suite, Fast Text Formatter, Word Counter, Case Converter, and Typing Speed Lab.</li>'
+                + '</ul>',
+            rules: '<h4>⚖️ Platform Rules &amp; Fair Usage Guidelines</h4>'
+                + '<ul>'
+                + '<li><strong>100% File Ownership:</strong> You retain full ownership and copyright of every photo, signature, or document you process on OptiFile.</li>'
+                + '<li><strong>Authentic Document Responsibility:</strong> Users are solely responsible for verifying that resized photos, signatures, and PDFs comply with the latest official exam or portal notification.</li>'
+                + '<li><strong>Device Safety Limits:</strong> To keep browser tabs responsive, single files are capped at 50 MB and bulk queues at 50 images per run.</li>'
+                + '</ul>',
+            terms: '<h4>📄 Terms &amp; Conditions</h4>'
+                + '<p>By using OptiFile UtilityHub (<strong>https://optifile.online</strong>), you agree to use the tools for lawful personal, academic, or professional purposes.</p>'
+                + '<ul>'
+                + '<li><strong>As-Is Free Service:</strong> All utilities are provided free of charge on an "as-is" basis without warranties of any kind. Always inspect your downloaded files before uploading them to official portals.</li>'
+                + '<li><strong>No Government Affiliation:</strong> OptiFile is an independent utility platform and has no affiliation with SBI, IBPS, SSC, RRB, UPSC, NTA, or any government authority.</li>'
+                + '</ul>',
+            copyright: '<h4>©️ Copyright &amp; Intellectual Property Notice</h4>'
+                + '<p><strong>© 2026 OptiFile UtilityHub. All Rights Reserved.</strong> The OptiFile brand identity, custom logos, UI layouts, and curated preset configurations belong to OptiFile UtilityHub.</p>'
+                + '<p><strong>Open-Source Libraries Used:</strong> Client-side PDF creation uses <strong>jsPDF</strong> (MIT License) and client-side ZIP packaging uses <strong>JSZip</strong> (dual-licensed under MIT License / GPLv3), loaded via cdnjs.cloudflare.com. All image decoding, resizing, rotating, flipping, and format conversion use standard built-in browser Web APIs (HTML5 Canvas).</p>'
+                + '<p>All third-party exam body names (SBI, IBPS, SSC, RRB, UPSC, NTA) are trademarks of their respective owners and are mentioned solely to describe compatibility with standard document formats.</p>',
+            contact: '<h4>📬 Contact &amp; Feedback</h4>'
+                + '<p>Have a feature request, found a bug, or want a new exam pixel preset added to OptiFile?</p>'
+                + '<p>Reach out directly via email: <a href="mailto:optifile.onlinesupport@gmail.com">optifile.onlinesupport@gmail.com</a></p>'
+                + '<p>Please do not email personal ID documents, admit cards, or sensitive photographs — all file processing is designed to happen privately on your own device.</p>'
+        };
+
+        function switchLegalTab(tabKey) {
+            const key = LEGAL_CONTENT[tabKey] ? tabKey : 'privacy';
+            const content = $('legalModalContent');
+            if (content) content.innerHTML = LEGAL_CONTENT[key];
+
+            doc.querySelectorAll('.legal-tab-pill').forEach(function (btn) {
+                btn.classList.toggle('active', btn.id === 'ltab_' + key);
+            });
+        }
+
+        function openLegalModal(tabKey) {
+            const modal = $('legalModal');
+            if (!modal) return;
+            switchLegalTab(tabKey || 'privacy');
+            modal.style.display = 'flex';
+            doc.body.style.overflow = 'hidden';
+        }
+
+        function closeLegalModal() {
+            const modal = $('legalModal');
+            if (!modal) return;
+            modal.style.display = 'none';
+            doc.body.style.overflow = '';
+        }
+
+        doc.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                const modal = $('legalModal');
+                if (modal && modal.style.display === 'flex') {
+                    closeLegalModal();
+                }
+            }
+        });
+
+        // Clean up Blob Object URLs on tab unload
+        win.addEventListener('beforeunload', function () {
+            revokeSingleThumb();
+            revokeOutputUrls();
+        });
+
+        // Expose handlers needed by HTML controls
+        Object.assign(win, {
+            hideStatus: hideStatus,
+            resetSingle: resetSingle,
+            toggleAspectLock: toggleAspectLock,
+            applyPixelPreset: applyPixelPreset,
+            resetSingleDimensions: resetSingleDimensions,
+            rotateSingle: rotateSingle,
+            flipSingle: flipSingle,
+            resetTransforms: resetTransforms,
+            processSingleImage: processSingleImage,
+            clearBulkFiles: clearBulkFiles,
+            processBulkImages: processBulkImages,
+            clearResults: clearResults,
+            downloadAllAsZip: downloadAllAsZip,
+            openLegalModal: openLegalModal,
+            closeLegalModal: closeLegalModal,
+            switchLegalTab: switchLegalTab
+        });
+    })(window, document);
+    </script>
+</body>
+</html>
