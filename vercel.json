@@ -5,15 +5,15 @@
   "rewrites": [
     {
       "source": "/compress-image-to-50kb",
-      "destination": "/kb-manager.html"
+      "destination": "/kb-manager"
     },
     {
       "source": "/compress-image-to-20kb",
-      "destination": "/kb-manager.html"
+      "destination": "/kb-manager"
     },
     {
       "source": "/increase-image-size-in-kb",
-      "destination": "/kb-manager.html"
+      "destination": "/kb-manager"
     }
   ],
   "headers": [
